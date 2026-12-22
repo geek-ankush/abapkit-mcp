@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "abapkit": {
+      "command": "node",
+      "args": ["./dist/src/index.js", "--lean"],
+      "env": {
+        "SAP_URL": "${SAP_URL}",
+        "SAP_CLIENT": "${SAP_CLIENT:-100}",
+        "SAP_SYSNR": "${SAP_SYSNR:-00}",
+        "SAP_USER": "${SAP_USER}",
+        "SAP_PASSWORD": "${SAP_PASSWORD}",
+        "SAP_TLS_VERIFY": "${SAP_TLS_VERIFY:-true}"
+      }
+    }
+  }
+}

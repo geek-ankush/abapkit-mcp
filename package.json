@@ -1,0 +1,31 @@
+{
+  "name": "abapkit-mcp",
+  "version": "1.0.0",
+  "description": "Local-only TypeScript ABAP ADT MCP Server for ABAPKIT",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "abapkit-mcp": "dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "start:lean": "node dist/src/index.js --lean",
+    "test": "node --test dist/test/unit.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.25.0"
+  },
+  "optionalDependencies": {
+    "node-rfc": "^3.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
