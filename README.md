@@ -10,7 +10,7 @@ A local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server written
 
 ## Features
 
-- **127 SAP ADT Tools** (or **59 core + 3 meta-tools** in lean mode via `--lean` / `ABAPKIT_LEAN_TOOLS=true`), plus **6 documentation / web / lint tools** that never touch the SAP system (`SapHelpSearch`, `SapHelpFetch`, `SapCommunitySearch`, `WebFetch`, `AbapFeatureMatrix`, `AbapLint`) and are always visible:
+- **139 SAP ADT Tools** (full reference with purpose, read/write and required args: [docs/TOOLS.md](docs/TOOLS.md)) (or **59 core + 3 meta-tools** in lean mode via `--lean` / `ABAPKIT_LEAN_TOOLS=true`), plus **6 documentation / web / lint tools** that never touch the SAP system (`SapHelpSearch`, `SapHelpFetch`, `SapCommunitySearch`, `WebFetch`, `AbapFeatureMatrix`, `AbapLint`) and are always visible:
   - **Discovery & Reference Tracing:** `SearchObject`, `CodeSearch`, `WhereUsed` (with automatic `CodeSearch` fallback for `Z*`/`Y*`), `GetDependencies` (recursive custom object graph), `CheckReleaseContract` (C1/C2/VDM lifecycle + `api.sap.com` reference).
   - **Source & DDIC CRUD:** Classes, interfaces, programs, includes, function groups/modules, tables, structures, domains, data elements, table types.
   - **Clean Core RAP Stack:** `CreateCDS` / `ModifyCdsSource` / `GetCDS`, `CreateBehaviorDefinition` / `ModifyBehaviorDefinition` / `GetBehaviorDefinition`, `CreateBehaviorImplementation`, `CreateServiceDefinition` / `ModifyServiceDefinition`, `CreateMetadataExtension` (`DDLX/EX`), `CreateDcl` (`DCLS/DL`), `CreateServiceBinding` (**UI** `category="0"` and **Web API** `category="1"`).
@@ -117,3 +117,7 @@ The Eclipse plugin launches `dist/src/index.js` automatically over stdio and sto
 - **`LOCK ... blocked`**: Close the object in any open Eclipse ADT editor or release the lock in `SM12`, then retry.
 - **Ghost object in Eclipse Project Explorer after delete**: Right-click the package/folder and press `F5` (Refresh).
 - **Updated code not reflected in Eclipse**: Run `/reload` in AbapKit AI Chat or restart Eclipse with `-clean`.
+
+## Credits
+
+Several navigation, runtime-diagnostics, enhancement and name-check tools (see `docs/TOOLS.md`) were ported in spirit from [abap-mcp-adt-powerup](https://github.com/babamba2/abap-mcp-adt-powerup) by Paek Seunghyun (MIT License, Copyright (c) 2026 Paek Seunghyun). Endpoints and response shapes were re-implemented in this project's own style; no code was copied wholesale. Parser tests use fixtures modelled on that project's fixtures.
