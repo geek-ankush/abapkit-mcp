@@ -10,7 +10,7 @@ A local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server written
 
 ## Features
 
-- **106 SAP ADT Tools** (or **52 core + 3 meta-tools** in lean mode via `--lean` / `ABAPKIT_LEAN_TOOLS=true`):
+- **106 SAP ADT Tools** (or **59 core + 3 meta-tools** in lean mode via `--lean` / `ABAPKIT_LEAN_TOOLS=true`):
   - **Discovery & Reference Tracing:** `SearchObject`, `CodeSearch`, `WhereUsed` (with automatic `CodeSearch` fallback for `Z*`/`Y*`), `GetDependencies` (recursive custom object graph), `CheckReleaseContract` (C1/C2/VDM lifecycle + `api.sap.com` reference).
   - **Source & DDIC CRUD:** Classes, interfaces, programs, includes, function groups/modules, tables, structures, domains, data elements, table types.
   - **Clean Core RAP Stack:** `CreateCDS` / `ModifyCdsSource` / `GetCDS`, `CreateBehaviorDefinition` / `ModifyBehaviorDefinition` / `GetBehaviorDefinition`, `CreateBehaviorImplementation`, `CreateServiceDefinition` / `ModifyServiceDefinition`, `CreateMetadataExtension` (`DDLX/EX`), `CreateDcl` (`DCLS/DL`), `CreateServiceBinding` (**UI** `category="0"` and **Web API** `category="1"`).
@@ -102,7 +102,7 @@ The Eclipse plugin launches `dist/src/index.js` automatically over stdio and sto
 | `SAP_SNC_QOP` | — | SNC quality of protection (`1`–`9`) |
 | `SAP_SNC_MYNAME` | — | Client SNC name |
 | `SAP_SNC_LIB` | — | Path to SAP Crypto Library (`sapcrypto.dll` / `.so`) |
-| `ABAPKIT_LEAN_TOOLS` | `false` | Set `true` (or pass `--lean`) for 52 core + 3 meta-tools |
+| `ABAPKIT_LEAN_TOOLS` | `false` | Set `true` (or pass `--lean`) for 59 core + 3 meta-tools |
 | `ABAPKIT_CLEANUP_RUNNERS` | `true` | Auto-delete ephemeral `ZCL_AK_RT_*` runner classes |
 | `MCP_WIRE_TRACE` | `false` | Set `true` or `1` to log wire traces to `~/.abapkit/logs/` |
 | `MCP_DEBUG` | `0` | Set `1` for debug logs on stderr |

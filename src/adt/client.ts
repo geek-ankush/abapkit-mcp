@@ -16,6 +16,7 @@ import type { Logger } from "../logger.js";
 import { SapHttpClient } from "../transport/httpClient.js";
 import { RfcAdtClient } from "../transport/rfcClient.js";
 import type { HttpResponse, RetryTrackerState, SapConfig, ShortDumpInfo } from "../types.js";
+import { parseDiscoveryAcceptTypes } from "./discovery.js";
 import {
   parseAbapUnitResults,
   parseAtcFindings,
@@ -905,12 +906,16 @@ export class ADTClient {
   ): Promise<string> {
     const uri = `/sap/bc/adt/acm/dcl/sources${transport ? `?corrNr=${encodeURIComponent(transport)}` : ""}`;
     const body = buildCreateDclXml(name, description, pkg, this.config.user);
-    const attempts = [
+    const guessed = [
       "application/vnd.sap.adt.acm.dcl.source.v1+xml",
       "application/vnd.sap.adt.acm.dclsource.v1+xml",
       "application/vnd.sap.adt.dcl.source.v1+xml",
       "application/xml",
     ];
+    // Ask the system which media types the DCL collection accepts before falling back to guesses.
+    // Systems that reject every guess (415/406) advertise the right one in ADT discovery.
+    const discovered = await this.discoverPostMediaTypes("acm/dcl");
+    const attempts = [...new Set([...discovered, ...guessed])];
     let resp: HttpResponse | null = null;
     for (const ct of attempts) {
       resp = await this.request("POST", uri, body, {
@@ -927,6 +932,19 @@ export class ADTClient {
       await this.modifyDcl(name, source, transport);
     }
     return `Created Access Control (DCL) ${name.toUpperCase()} in ${pkg.toUpperCase()}.`;
+  }
+
+  /** Media types the ADT discovery document lists for POST on the collection matching hrefHint. */
+  private async discoverPostMediaTypes(hrefHint: string): Promise<string[]> {
+    try {
+      const resp = await this.request("GET", "/sap/bc/adt/discovery", undefined, {
+        Accept: "application/atomsvc+xml, application/xml, */*",
+      });
+      if (resp.status < 200 || resp.status >= 300) return [];
+      return parseDiscoveryAcceptTypes(resp.body, hrefHint);
+    } catch {
+      return [];
+    }
   }
 
   async modifyDcl(name: string, source: string, transport?: string): Promise<string> {

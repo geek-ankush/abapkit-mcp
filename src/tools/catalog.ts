@@ -2910,7 +2910,14 @@ export const CORE_TOOL_NAMES: string[] = [
   "CreateServiceBinding",
   "GetServiceBinding",
   "CreateRunnerClass",
-  "RunClass"
+  "RunClass",
+  "CreateMetadataExtension",
+  "GetMetadataExtension",
+  "ModifyMetadataExtension",
+  "CreateDcl",
+  "GetDcl",
+  "ModifyDcl",
+  "PublishServiceBinding"
 ];
 
 /** Exact 3 meta-tools exposed alongside CORE_TOOL_NAMES in lean mode. */
