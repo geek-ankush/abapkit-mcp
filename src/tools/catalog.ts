@@ -2826,6 +2826,34 @@ export const ALL_TOOLS: ToolDefinition[] = [
       },
       "required": ["collection_uri", "content_type", "body"]
     }
+  },
+  {
+    "name": "CreateInterface",
+    "description": "Create an ABAP interface (ZIF_*) in a package, optionally with its initial source. Implemented in the dispatcher but was missing from the catalog until now.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "interface_name": { "type": "string", "description": "Interface name, e.g. ZIF_ORDER_SERVICE" },
+        "description": { "type": "string", "description": "Short description" },
+        "package": { "type": "string", "description": "Target package, e.g. $TMP or a Z* package" },
+        "source_code": { "type": "string", "description": "Optional initial interface source" },
+        "transport": { "type": "string", "description": "Transport request (not needed for $TMP)" }
+      },
+      "required": ["interface_name", "description", "package"]
+    }
+  },
+  {
+    "name": "ModifyInterfaceSource",
+    "description": "Replace the full source of an existing ABAP interface. Read it with GetInterface first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "interface_name": { "type": "string", "description": "Interface name" },
+        "source_code": { "type": "string", "description": "New full interface source" },
+        "transport": { "type": "string", "description": "Transport request (not needed for $TMP)" }
+      },
+      "required": ["interface_name", "source_code"]
+    }
   }
 ];
 
