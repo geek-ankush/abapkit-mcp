@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { parseDiscoveryAcceptTypes } from "../src/adt/discovery.js";
 import http from "node:http";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -70,7 +71,7 @@ describe("config & auth detection", () => {
 describe("tool catalog & aliases", () => {
   it("contains 127 SAP tools with dead cloud stubs removed and new tools added", () => {
     assert.equal(ALL_TOOLS.length, 127);
-    assert.equal(CORE_TOOL_NAMES.length, 52);
+    assert.equal(CORE_TOOL_NAMES.length, 59);
     assert.equal(META_TOOLS.length, 3);
     const names = new Set(ALL_TOOLS.map((t) => t.name));
     for (const core of CORE_TOOL_NAMES) {
@@ -393,7 +394,7 @@ describe("mocked SAP ADT server integration", () => {
     assert.equal(initResp?.result?.serverInfo?.name, "mcp-abap-adt");
 
     const listResp = responses.find((r) => r.id === 2);
-    assert.equal(listResp?.result?.tools?.length, 55); // 52 core + 3 meta
+    assert.equal(listResp?.result?.tools?.length, 62); // 59 core + 3 meta
 
     const callResp = responses.find((r) => r.id === 3);
     assert.match(callResp?.result?.content?.[0]?.text ?? "", /CreateCDS/);
@@ -452,5 +453,34 @@ describe("structured ADT XML parsers & BuildAndVerify tools", () => {
     for (const tool of ["BuildAndVerify", "SetBreakpoint", "DeleteBreakpoint", "GetCallStack", "InspectVariables"]) {
       assert.ok(names.has(tool), `Expected tool ${tool} in ALL_TOOLS`);
     }
+  });
+});
+
+describe("ADT discovery media types", () => {
+  const discovery = `<?xml version="1.0" encoding="utf-8"?>
+<app:service xmlns:app="http://www.w3.org/2007/app" xmlns:atom="http://www.w3.org/2005/Atom">
+  <app:workspace>
+    <app:collection href="/sap/bc/adt/acm/dcl/sources">
+      <atom:title>Access Control</atom:title>
+      <app:accept>application/vnd.sap.adt.acm.dcl.source.v2+xml</app:accept>
+      <app:accept>application/vnd.sap.adt.acm.dcl.source.v1+xml</app:accept>
+    </app:collection>
+    <app:collection href="/sap/bc/adt/ddic/ddl/sources">
+      <atom:title>CDS</atom:title>
+      <app:accept>application/vnd.sap.adt.ddlSource+xml</app:accept>
+    </app:collection>
+  </app:workspace>
+</app:service>`;
+
+  it("returns the media types advertised for the matching collection", () => {
+    assert.deepEqual(parseDiscoveryAcceptTypes(discovery, "acm/dcl"), [
+      "application/vnd.sap.adt.acm.dcl.source.v2+xml",
+      "application/vnd.sap.adt.acm.dcl.source.v1+xml",
+    ]);
+  });
+
+  it("returns an empty list when no collection matches or the hint is blank", () => {
+    assert.deepEqual(parseDiscoveryAcceptTypes(discovery, "srvb"), []);
+    assert.deepEqual(parseDiscoveryAcceptTypes(discovery, "  "), []);
   });
 });
