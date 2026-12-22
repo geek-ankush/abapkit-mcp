@@ -2854,6 +2854,233 @@ export const ALL_TOOLS: ToolDefinition[] = [
       },
       "required": ["interface_name", "source_code"]
     }
+  },
+  {
+    "name": "ListRuntimeDumps",
+    "description": "[read-only][runtime] List ABAP short dumps (ST22) from the ADT runtime dump feed, newest first. Optional user filter, page size and cursor. Returns id, title, exception category, timestamp and author per dump. Use GetRuntimeDumpById for the full text of one dump. Feed paging uses the `to` cursor returned as next_to (the feed does not support $skip).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "type": "string",
+          "description": "Optional ABAP user name filter (letters, digits, _ and / only)."
+        },
+        "top": {
+          "type": "number",
+          "description": "Maximum entries to return (1..200, default 50)."
+        },
+        "to": {
+          "type": "string",
+          "description": "Paging cursor: 14-digit timestamp (YYYYMMDDHHMMSS) taken from next_to of a previous call."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "GetRuntimeDumpById",
+    "description": "[read-only][runtime] Fetch the full ST22 short dump text for one dump id (as returned by ListRuntimeDumps). Returns plain text, clamped to 20000 characters.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "dump_id": {
+          "type": "string",
+          "description": "Dump id from ListRuntimeDumps, e.g. a 32-character SAP dump id."
+        }
+      },
+      "required": [
+        "dump_id"
+      ]
+    }
+  },
+  {
+    "name": "ListRuntimeSystemMessages",
+    "description": "[read-only][runtime] List system messages from the ADT runtime feed (SAP system-wide announcements such as downtime or maintenance notices) with id, title, category, author and timestamp.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "GetPackageContents",
+    "description": "[read-only][navigation] List the direct children of a package (subpackages and repository objects) via the ADT repository node structure. Optional object_type filter (e.g. CLAS/OC, PROG/P, DEVC/K) applied to the result.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "package_name": {
+          "type": "string",
+          "description": "Package name, e.g. ZMY_PACKAGE or $TMP."
+        },
+        "object_type": {
+          "type": "string",
+          "description": "Optional ADT object type filter, e.g. CLAS/OC, PROG/P, DEVC/K."
+        }
+      },
+      "required": [
+        "package_name"
+      ]
+    }
+  },
+  {
+    "name": "GetPackageTree",
+    "description": "[read-only][navigation] Recursive package tree: lists subpackages and their objects down to max_depth levels (1..3, default 2). Stops after 500 nodes and reports truncation. Read-only.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "package_name": {
+          "type": "string",
+          "description": "Root package name, e.g. ZMY_PACKAGE."
+        },
+        "max_depth": {
+          "type": "number",
+          "description": "Levels to expand (1..3, default 2)."
+        }
+      },
+      "required": [
+        "package_name"
+      ]
+    }
+  },
+  {
+    "name": "GetObjectStructure",
+    "description": "[read-only][navigation] Object structure outline of one ADT object (classes: sections, methods, attributes, events; programs: forms, includes and their elements). Returns a depth-indented list of name, type, visibility and URI.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "object_uri": {
+          "type": "string",
+          "description": "ADT object URI, e.g. /sap/bc/adt/oo/classes/zcl_my_class or /sap/bc/adt/programs/programs/zmy_report."
+        }
+      },
+      "required": [
+        "object_uri"
+      ]
+    }
+  },
+  {
+    "name": "ListObjectsByType",
+    "description": "[read-only][navigation] List repository objects of one ADT object type matching a name pattern, optionally limited to one package. Uses the ADT quick search with an object type filter. Examples: CLAS/OC with query ZCL_*, PROG/P with query Z*, DDLS/DF with query ZI_*.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "object_type": {
+          "type": "string",
+          "description": "ADT object type, e.g. CLAS/OC, PROG/P, INTF/OI, FUGR/F, DDLS/DF, DEVC/K."
+        },
+        "query": {
+          "type": "string",
+          "description": "Name pattern (default *), e.g. ZCL_* or ZI_*."
+        },
+        "package_name": {
+          "type": "string",
+          "description": "Optional package filter applied to the results."
+        },
+        "max_results": {
+          "type": "number",
+          "description": "Maximum results (1..1000, default 100)."
+        }
+      },
+      "required": [
+        "object_type"
+      ]
+    }
+  },
+  {
+    "name": "GetObjectVersionSource",
+    "description": "[read-only][navigation] Read one historical source version of an object. Pass the version content URI exactly as listed by GetObjectRevisions (must start with /sap/bc/adt/). Returns the source text.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "version_uri": {
+          "type": "string",
+          "description": "Version content URI from GetObjectRevisions, e.g. /sap/bc/adt/programs/programs/zmy_report/source/main/versions/1/20260101120000/content."
+        }
+      },
+      "required": [
+        "version_uri"
+      ]
+    }
+  },
+  {
+    "name": "GetEnhancementSpot",
+    "description": "[read-only][enhancement] Read an enhancement spot definition (ADT enhancement spot XML: spot name, enhancement sections and their metadata).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "spot_name": {
+          "type": "string",
+          "description": "Enhancement spot name, e.g. ES_SAPMV45A."
+        }
+      },
+      "required": [
+        "spot_name"
+      ]
+    }
+  },
+  {
+    "name": "GetEnhancementImplementation",
+    "description": "[read-only][enhancement] Read the source of an enhancement implementation inside an enhancement spot (ADT source main).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "spot_name": {
+          "type": "string",
+          "description": "Enhancement spot name, e.g. ES_SAPMV45A."
+        },
+        "implementation_name": {
+          "type": "string",
+          "description": "Enhancement implementation name."
+        }
+      },
+      "required": [
+        "spot_name",
+        "implementation_name"
+      ]
+    }
+  },
+  {
+    "name": "ValidateObjectName",
+    "description": "[read-only][name check] Check whether an object name is valid and available before creating it (ADT name validation: name rules, existence, package and description). Supports CLAS, INTF and PROG. Returns valid true/false plus the checklist messages. Does not create anything.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "object_type": {
+          "type": "string",
+          "enum": [
+            "CLAS",
+            "INTF",
+            "PROG"
+          ],
+          "description": "Object type to validate."
+        },
+        "name": {
+          "type": "string",
+          "description": "Proposed object name, e.g. ZCL_MY_CLASS."
+        },
+        "package_name": {
+          "type": "string",
+          "description": "Optional target package (e.g. ZMY_PACKAGE or $TMP)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional description to validate."
+        }
+      },
+      "required": [
+        "object_type",
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "GetSessionInfo",
+    "description": "[read-only][session] Show the current SAP session context: configured user, client, language, auth mode, host (no password), transport mode, and the HTTP status of one discovery probe.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
   }
 ];
 

@@ -34,6 +34,21 @@ function num(args: Record<string, unknown>, key: string, fallback: number): numb
   return typeof v === "number" && Number.isFinite(v) ? v : fallback;
 }
 
+/** SAP package name (incl. $TMP and /NAMESPACE/ prefixes). */
+function isSapPackageName(name: string): boolean {
+  return /^[$/A-Z0-9_]{1,30}$/.test(name);
+}
+
+/** ADT object type such as CLAS/OC, PROG/P, DEVC/K or a bare 4-character type. */
+function isAdtObjectType(type: string): boolean {
+  return /^[A-Z]{4}(\/[A-Z0-9]{1,4})?$/.test(type);
+}
+
+/** SAP object or enhancement name (uppercase letters, digits, _ and namespace /). */
+function isSapEnhancementName(name: string): boolean {
+  return /^[A-Z0-9_/$]{1,40}$/.test(name);
+}
+
 /**
  * Applies find/replace patches in order. The catalog documents `find` / `replace` / `expected_count`;
  * older callers send `old_string` / `new_string` or `search` / `replace`. All spellings are accepted.
@@ -764,6 +779,142 @@ export async function dispatchTool(
 
       case "GetActiveSource":
         return ok(await client.getActiveSource(str(args, "object_uri")));
+
+      // --- Runtime diagnostics, navigation, enhancements, name check, session (read-only) ---
+      case "ListRuntimeDumps": {
+        const user = optStr(args, "user");
+        if (user !== undefined && !/^[A-Za-z0-9_/]{1,12}$/.test(user.trim())) {
+          return fail(`ListRuntimeDumps: invalid user "${user}" (letters, digits, _ and / only, max 12).`);
+        }
+        const to = optStr(args, "to");
+        if (to !== undefined && !/^\d{14}$/.test(to.trim())) {
+          return fail(`ListRuntimeDumps: "to" must be a 14-digit timestamp (YYYYMMDDHHMMSS).`);
+        }
+        const top = Math.min(200, Math.max(1, Math.trunc(num(args, "top", 50))));
+        const page = await client.listRuntimeDumps({ user: user?.trim().toUpperCase(), top, to: to?.trim() });
+        if (page.entries.length === 0) return ok("No runtime dumps found.");
+        const lines = page.entries.map((e) => `- ${e.id} | ${e.title} | ${e.category} | ${e.author} | ${e.published}`);
+        lines.push(`\n${page.entries.length} dump(s)${page.nextTo ? `; next_to: ${page.nextTo}` : ""}`);
+        return ok(lines.join("\n"));
+      }
+
+      case "GetRuntimeDumpById": {
+        const dumpId = str(args, "dump_id");
+        if (!/^[A-Za-z0-9_-]{1,64}$/.test(dumpId)) return fail("GetRuntimeDumpById: dump_id is required (letters, digits, _ and -).");
+        return ok(await client.getRuntimeDumpById(dumpId));
+      }
+
+      case "ListRuntimeSystemMessages": {
+        const messages = await client.listRuntimeSystemMessages();
+        if (messages.length === 0) return ok("No system messages.");
+        return ok(messages.map((m) => `- ${m.id} | ${m.title} | ${m.category} | ${m.author} | ${m.published}`).join("\n"));
+      }
+
+      case "GetPackageContents": {
+        const pkg = str(args, "package_name").toUpperCase();
+        if (!isSapPackageName(pkg)) return fail("GetPackageContents: package_name is required (e.g. ZMY_PACKAGE or $TMP).");
+        const typeFilter = optStr(args, "object_type");
+        if (typeFilter !== undefined && !isAdtObjectType(typeFilter.trim().toUpperCase())) {
+          return fail(`GetPackageContents: invalid object_type "${typeFilter}" (e.g. CLAS/OC, PROG/P, DEVC/K).`);
+        }
+        let nodes = await client.getNodeChildren("DEVC/K", pkg);
+        if (typeFilter) nodes = nodes.filter((n) => n.objectType.toUpperCase() === typeFilter.trim().toUpperCase());
+        if (nodes.length === 0) return ok(`Package ${pkg}: no matching contents.`);
+        return ok(`Package ${pkg}: ${nodes.length} item(s)\n` + nodes.map((n) => `- ${n.objectType} ${n.name}${n.description ? ` | ${n.description}` : ""}${n.expandable ? " [+]" : ""}`).join("\n"));
+      }
+
+      case "GetPackageTree": {
+        const pkg = str(args, "package_name").toUpperCase();
+        if (!isSapPackageName(pkg)) return fail("GetPackageTree: package_name is required (e.g. ZMY_PACKAGE).");
+        const maxDepth = Math.min(3, Math.max(1, Math.trunc(num(args, "max_depth", 2))));
+        const lines: string[] = [`${pkg} (DEVC/K)`];
+        let count = 0;
+        let truncated = false;
+        const walk = async (parent: string, depth: number): Promise<void> => {
+          const children = await client.getNodeChildren("DEVC/K", parent);
+          for (const child of children) {
+            if (count >= 500) {
+              truncated = true;
+              return;
+            }
+            count += 1;
+            lines.push(`${"  ".repeat(depth)}- ${child.objectType} ${child.name}${child.description ? ` | ${child.description}` : ""}`);
+            if (child.objectType.toUpperCase().startsWith("DEVC") && child.expandable && depth < maxDepth) {
+              await walk(child.name, depth + 1);
+            }
+          }
+        };
+        await walk(pkg, 1);
+        if (truncated) lines.push("\n(truncated at 500 nodes)");
+        return ok(lines.join("\n"));
+      }
+
+      case "GetObjectStructure": {
+        const uri = str(args, "object_uri");
+        if (!uri.startsWith("/sap/bc/adt/") || /\s|\.\./.test(uri)) return fail("GetObjectStructure: object_uri must be an ADT URI starting with /sap/bc/adt/.");
+        const nodes = await client.getObjectStructure(uri);
+        if (nodes.length === 0) return ok("No structure elements returned.");
+        return ok(nodes.map((n) => `${"  ".repeat(n.depth)}- ${n.type} ${n.name}${n.visibility ? ` (${n.visibility})` : ""}`).join("\n"));
+      }
+
+      case "ListObjectsByType": {
+        const objectType = str(args, "object_type").toUpperCase();
+        if (!isAdtObjectType(objectType)) return fail(`ListObjectsByType: object_type is required (e.g. CLAS/OC, PROG/P, INTF/OI).`);
+        const query = optStr(args, "query")?.trim() || "*";
+        if (!/^[A-Za-z0-9_*%/$.+-]{1,60}$/.test(query)) return fail(`ListObjectsByType: invalid query "${query}".`);
+        const pkgFilter = optStr(args, "package_name")?.trim().toUpperCase();
+        if (pkgFilter !== undefined && !isSapPackageName(pkgFilter)) return fail(`ListObjectsByType: invalid package_name "${pkgFilter}".`);
+        const maxResults = Math.min(1000, Math.max(1, Math.trunc(num(args, "max_results", 100))));
+        let items = await client.listObjectsByType(objectType, query, maxResults);
+        if (pkgFilter) items = items.filter((i) => (i.packageName ?? "").toUpperCase() === pkgFilter);
+        if (items.length === 0) return ok(`No ${objectType} objects match "${query}".`);
+        return ok(items.map((i) => `- ${i.type} ${i.name}${i.packageName ? ` | ${i.packageName}` : ""}${i.description ? ` | ${i.description}` : ""}`).join("\n"));
+      }
+
+      case "GetObjectVersionSource": {
+        const versionUri = str(args, "version_uri");
+        if (!versionUri.startsWith("/sap/bc/adt/") || /\s|\.\./.test(versionUri)) {
+          return fail("GetObjectVersionSource: version_uri must be a content URI from GetObjectRevisions (starts with /sap/bc/adt/).");
+        }
+        return ok(await client.getObjectVersionSource(versionUri));
+      }
+
+      case "GetEnhancementSpot": {
+        const spot = str(args, "spot_name").toUpperCase();
+        if (!isSapEnhancementName(spot)) return fail("GetEnhancementSpot: spot_name is required (e.g. ES_SAPMV45A).");
+        return ok(await client.getEnhancementSpot(spot));
+      }
+
+      case "GetEnhancementImplementation": {
+        const spot = str(args, "spot_name").toUpperCase();
+        const impl = str(args, "implementation_name").toUpperCase();
+        if (!isSapEnhancementName(spot)) return fail("GetEnhancementImplementation: spot_name is required.");
+        if (!isSapEnhancementName(impl)) return fail("GetEnhancementImplementation: implementation_name is required.");
+        return ok(await client.getEnhancementImplementation(spot, impl));
+      }
+
+      case "ValidateObjectName": {
+        const objectType = str(args, "object_type").toUpperCase();
+        if (objectType !== "CLAS" && objectType !== "INTF" && objectType !== "PROG") {
+          return fail("ValidateObjectName: object_type must be CLAS, INTF or PROG.");
+        }
+        const name = str(args, "name").toUpperCase();
+        if (!isSapEnhancementName(name)) return fail("ValidateObjectName: name is required (letters, digits, _ and /).");
+        const pkg = optStr(args, "package_name")?.trim();
+        if (pkg !== undefined && !isSapPackageName(pkg.toUpperCase())) return fail(`ValidateObjectName: invalid package_name "${pkg}".`);
+        const res = await client.validateObjectName({
+          objectType,
+          name,
+          packageName: pkg,
+          description: optStr(args, "description"),
+        });
+        const head = `Name check ${name} (${objectType}): ${res.valid ? "VALID" : "INVALID"} (HTTP ${res.httpStatus})`;
+        const msgs = res.messages.map((m) => `- [${m.type || "?"}] ${m.text}`);
+        return ok([head, ...msgs].join("\n"));
+      }
+
+      case "GetSessionInfo":
+        return ok(await client.getSessionInfo());
 
       case "RunAtcCheck":
         return ok(await client.runAtcCheck(str(args, "object_uri"), optStr(args, "variant") ?? "DEFAULT"));
