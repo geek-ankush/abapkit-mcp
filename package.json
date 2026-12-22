@@ -11,10 +11,11 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/index.js",
     "start:lean": "node dist/src/index.js --lean",
-    "test": "node --test dist/test/unit.test.js",
+    "test": "node --test dist/test/unit.test.js dist/test/web-tools.test.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@abaplint/core": "^2.120.151",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "zod": "^3.25.0"
   },

@@ -7,17 +7,20 @@ import { loadConfig } from "./config.js";
 import { Logger } from "./logger.js";
 import { ALL_TOOLS, CORE_TOOL_NAMES, META_TOOLS } from "./tools/catalog.js";
 import { dispatchTool } from "./tools/dispatcher.js";
+import { WEB_TOOLS, dispatchWebTool, isWebTool } from "./web/tools.js";
 
 const config = loadConfig();
 const logger = new Logger(config);
 const adtClient = new ADTClient(config, logger);
 
+// Documentation / web / lint tools never need a SAP connection, so they are always visible.
 const visibleTools = config.leanTools
   ? [
       ...ALL_TOOLS.filter((t) => CORE_TOOL_NAMES.includes(t.name)),
       ...META_TOOLS,
+      ...WEB_TOOLS,
     ]
-  : ALL_TOOLS;
+  : [...ALL_TOOLS, ...WEB_TOOLS];
 
 const server = new Server(
   { name: "mcp-abap-adt", version: "1.0.0" },
@@ -32,7 +35,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const toolName = request.params.name;
   const toolArgs = (request.params.arguments ?? {}) as Record<string, unknown>;
   logger.debug(`[MCP] CallTool ${toolName}`);
-  const result = await dispatchTool(adtClient, toolName, toolArgs);
+  const result = isWebTool(toolName)
+    ? await dispatchWebTool(toolName, toolArgs)
+    : await dispatchTool(adtClient, toolName, toolArgs);
   return {
     content: result.content,
     isError: result.isError,
