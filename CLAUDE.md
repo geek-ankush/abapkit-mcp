@@ -1,6 +1,6 @@
 # CLAUDE.md — ABAPKIT MCP Server (`abapkit-mcp`)
 
-Local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server in TypeScript/Node.js. Exposes **106 SAP ADT tools** (or **52 core + 3 meta-tools** with `--lean` / `ABAPKIT_LEAN_TOOLS=true`).
+Local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server in TypeScript/Node.js. Exposes **125 SAP ADT tools** (or **52 core + 3 meta-tools** with `--lean` / `ABAPKIT_LEAN_TOOLS=true`).
 
 ## Quick Commands
 
@@ -20,8 +20,8 @@ Entry point: `dist/src/index.js` (stdio MCP server).
 - `src/transport/rfcClient.ts` — optional `node-rfc` transport with SNC support (`snc_mode=1` drops password requirement)
 - `src/adt/xml.ts` — ADT XML builders (classes, programs, includes, DDIC, CDS, BDEF, SRVD with `srvd:srvdSourceType="S"`, SRVB UI `category="0"` / Web API `category="1"`, DDLX, DCLS, `<del:checkRequest>` / `<del:deletionRequest>`)
 - `src/adt/parsers.ts` — structured parsers for `CheckSyntax`, `RunAtcCheck` (incl. `worklistRun` + `FINDING_STATS`), `RunUnitTests`, `CodeSearch`, `ListBreakpoints`, `CallStack`, `Variables`
-- `src/adt/client.ts` — all ADT operations: discovery, CRUD, `lockObject`/`unlockObject`/`putSourceWithLock` (with `Accept` headers, stale-lock cleanup & auto-retry), `BuildAndVerify`, `Publish`/`Unpublish`/`DeleteServiceBinding`, `CheckReleaseContract`, `GetDumpFullDetail`, `StepDebugger`, `AnalyzeRuntimeError`
-- `src/tools/catalog.ts` — JSON schemas for all 106 tools + 52 `CORE_TOOL_NAMES` + 3 `META_TOOLS`
+- `src/adt/client.ts` — all ADT operations: discovery (`DiscoverObjectTypes`, `CreateGenericAdtObject`), CRUD (incl. `CreatePackage`, `GetObjectProperties`, `ReleaseTransport`, `DeleteTransport`), `lockObject`/`unlockObject`/`putSourceWithLock` (with `Accept` headers, stale-lock cleanup & auto-retry), `BuildAndVerify`, `Publish`/`Unpublish`/`DeleteServiceBinding`, `CheckReleaseContract`, `GetDumpFullDetail`, `StepDebugger`, `AnalyzeRuntimeError`
+- `src/tools/catalog.ts` — JSON schemas for all 125 tools + 52 `CORE_TOOL_NAMES` + 3 `META_TOOLS`
 - `src/tools/dispatcher.ts` — alias normalization, `applyPatches` (literal `$` replacer + uniqueness check), `replaceMethodBody`, loop guard after 3 identical errors
 
 ## SAP ADT & Clean Core Conventions
@@ -38,7 +38,7 @@ Entry point: `dist/src/index.js` (stdio MCP server).
 - **Never** hard-code or commit SAP passwords, API keys, or personal home paths.
 - Keep `SAP_TLS_VERIFY=true` by default; only opt out locally with `SAP_TLS_VERIFY=false` or configure `SAP_CA_FILE`.
 - `MCP_WIRE_TRACE` only activates on `"true"` or `"1"` (never non-empty `"false"`).
-- Always validate SQL identifiers (`validateSqlIdentifier`) and clamp `maxRows` (`1..1000`).
+- Always validate SQL identifiers (`validateSqlIdentifier`) and clamp `maxRows` (`1..100000` in `queryTable`).
 - Never call `DeleteObject` or `DeleteServiceBinding` without explicit `confirm: true`.
 
 ## Coding Rules
@@ -46,3 +46,4 @@ Entry point: `dist/src/index.js` (stdio MCP server).
 - Keep all naming under **AbapKit** (`ABAPKIT_*` / `ZCL_AK_*` / `Z_AK_*`).
 - Do **not** add external proprietary cloud calls or telemetry.
 - Update `test/unit.test.ts` and run `npm run build && npm test` after every change.
+- See `AGENTS.md` for full AI session memory, known audit bugs, and the pending Eclipse ADT 3.62.1 roadmap (`docs/rea-reference/`).
