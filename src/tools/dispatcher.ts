@@ -34,21 +34,39 @@ function num(args: Record<string, unknown>, key: string, fallback: number): numb
   return typeof v === "number" && Number.isFinite(v) ? v : fallback;
 }
 
+/**
+ * Applies find/replace patches in order. The catalog documents `find` / `replace` / `expected_count`;
+ * older callers send `old_string` / `new_string` or `search` / `replace`. All spellings are accepted.
+ */
 function applyPatches(
   source: string,
-  patches: Array<{ old_string?: string; new_string?: string; search?: string; replace?: string; replace_all?: boolean }>,
+  patches: Array<{
+    find?: string;
+    replace?: string;
+    expected_count?: number;
+    old_string?: string;
+    new_string?: string;
+    search?: string;
+    replace_all?: boolean;
+  }>,
 ): string {
   let out = source;
   for (let i = 0; i < patches.length; i++) {
     const p = patches[i];
-    const search = p.old_string ?? p.search ?? "";
-    const replace = p.new_string ?? p.replace ?? "";
+    const search = p.find ?? p.old_string ?? p.search ?? "";
+    const replace = p.replace ?? p.new_string ?? "";
     if (!search) {
-      throw new Error(`Patch #${i + 1} missing old_string/search`);
+      throw new Error(`Patch #${i + 1} missing find (or old_string/search)`);
     }
     const firstIdx = out.indexOf(search);
     if (firstIdx === -1) {
       throw new Error(`Patch #${i + 1} search text not found in source: "${search.slice(0, 80)}"`);
+    }
+    if (typeof p.expected_count === "number") {
+      const count = out.split(search).length - 1;
+      if (count !== p.expected_count) {
+        throw new Error(`Patch #${i + 1} expected ${p.expected_count} match(es) but found ${count}. Make find more specific.`);
+      }
     }
     if (p.replace_all === true) {
       out = out.split(search).join(replace);
@@ -425,7 +443,15 @@ export async function dispatchTool(
 
       case "PatchClassSource": {
         const clsName = str(args, "class_name");
-        const patches = (args.patches ?? []) as Array<{ old_string?: string; new_string?: string; search?: string; replace?: string }>;
+        const patches = (args.patches ?? []) as Array<{
+          find?: string;
+          replace?: string;
+          expected_count?: number;
+          old_string?: string;
+          new_string?: string;
+          search?: string;
+          replace_all?: boolean;
+        }>;
         const current = await client.getClass(clsName);
         const updated = applyPatches(current, patches);
         await client.modifyClassSource(clsName, updated, optStr(args, "transport"));

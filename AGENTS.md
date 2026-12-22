@@ -18,8 +18,8 @@ Persistent technical memory for AI coding agents working on **`abapkit-mcp`**. K
 
 ## Known Audit Bugs & Priority Backlog (Fix Next)
 From the full `src/` audit against Eclipse ADT 3.62.1:
-1. **`PatchClassSource` schema mismatch:** `catalog.ts` defines `patches[].find` and `expected_count`, while `dispatcher.ts` reads `p.old_string ?? p.search` and ignores `expected_count`.
-2. **`CreateInterface` / `ModifyInterfaceSource`:** implemented in `dispatcher.ts` and `client.ts` but **missing from `catalog.ts`** (`ALL_TOOLS` & `CORE_TOOL_NAMES`).
+1. ~~**`PatchClassSource` schema mismatch**~~ — **fixed:** `applyPatches` accepts `find`/`replace`/`expected_count` plus the legacy `old_string`/`search` spellings.
+2. ~~**`CreateInterface` / `ModifyInterfaceSource` missing from catalog**~~ — **fixed:** both added to `ALL_TOOLS` (now 127 tools).
 3. **DDIC create tools drop attributes / post empty shells:** `CreateDomain`, `CreateDataElement`, `CreateStructure`, and `CreateTableType` silently ignore their schema parameters (`data_type`, `length`, `decimals`, `domain_name`, `components`, `line_type`). Replace with full XML/DDL builders from `docs/rea-reference/re_ddic_raw.txt` + `Modify*` tools using existing `putSourceWithLock()`.
 4. **Fake stubbed `CreateDdic*` tools:** `CreateDdicDomain`, `CreateDdicDataElement`, `CreateDdicStructure`, `CreateDdicTableType`, `CreateDdicDbTable` only log payload length via an ephemeral class instead of creating objects.
 5. **`buildDdicFieldsDdl` bugs (`dispatcher.ts`):** ignores `f.length`, `f.decimals`, and camelCase `f.notNull`; hardcodes `#TRANSPARENT`/`#A`/`#NOT_EXTENSIBLE`/`#RESTRICTED`; empty `fields: []` writes dummy `client`/`id` fields.

@@ -68,8 +68,8 @@ describe("config & auth detection", () => {
 });
 
 describe("tool catalog & aliases", () => {
-  it("contains 125 SAP tools with dead cloud stubs removed and new tools added", () => {
-    assert.equal(ALL_TOOLS.length, 125);
+  it("contains 127 SAP tools with dead cloud stubs removed and new tools added", () => {
+    assert.equal(ALL_TOOLS.length, 127);
     assert.equal(CORE_TOOL_NAMES.length, 52);
     assert.equal(META_TOOLS.length, 3);
     const names = new Set(ALL_TOOLS.map((t) => t.name));

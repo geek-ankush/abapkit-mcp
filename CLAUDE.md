@@ -2,6 +2,12 @@
 
 Local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server in TypeScript/Node.js. Exposes **125 SAP ADT tools** (or **52 core + 3 meta-tools** with `--lean` / `ABAPKIT_LEAN_TOOLS=true`).
 
+## Git Workflow (always)
+
+- Remote: `origin` = `https://github.com/geek-ankush/abapkit-mcp.git`, branch `main`.
+- After every change that is verified (`npm run build && npm test` passes), commit and **push to `origin main`**. Do not leave finished work only in the working tree.
+- Never commit secrets (`.env`, credentials, SAP hostnames or passwords).
+
 ## Quick Commands
 
 ```bash
