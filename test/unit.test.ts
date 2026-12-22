@@ -394,7 +394,7 @@ describe("mocked SAP ADT server integration", () => {
     assert.equal(initResp?.result?.serverInfo?.name, "mcp-abap-adt");
 
     const listResp = responses.find((r) => r.id === 2);
-    assert.equal(listResp?.result?.tools?.length, 62); // 59 core + 3 meta
+    assert.equal(listResp?.result?.tools?.length, 68); // 59 core + 3 meta + 6 web
 
     const callResp = responses.find((r) => r.id === 3);
     assert.match(callResp?.result?.content?.[0]?.text ?? "", /CreateCDS/);

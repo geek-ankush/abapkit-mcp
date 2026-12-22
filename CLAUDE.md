@@ -1,6 +1,6 @@
 # CLAUDE.md — ABAPKIT MCP Server (`abapkit-mcp`)
 
-Local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server in TypeScript/Node.js. Exposes **127 SAP ADT tools** (or **59 core + 3 meta-tools** with `--lean` / `ABAPKIT_LEAN_TOOLS=true`).
+Local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server in TypeScript/Node.js. Exposes **127 SAP ADT tools** (or **59 core + 3 meta-tools** with `--lean` / `ABAPKIT_LEAN_TOOLS=true`) plus **6 documentation / web / lint tools** in `src/web/` that need no SAP connection (SAP Help search and fetch, SAP Community search, generic allowlisted web fetch, ABAP feature matrix, local abaplint lint).
 
 ## Git Workflow (always)
 
