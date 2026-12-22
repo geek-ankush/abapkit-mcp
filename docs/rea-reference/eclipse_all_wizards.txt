@@ -1,0 +1,183 @@
+=== CATEGORIES (41) ===
+%category.name.transport_xfld | com.sap.adt.tm.ui.category.transportmanagement
+%category.name_xtxt | com.sap.adt.ui.abap
+%command.category.joule_xtit | com.sap.adt.tools.core.ui.joule.category
+%webdynpro_category.name_xfld | com.sap.adt.wda.ui.wizardCategory
+%wizard.Category | com.sap.adt.iam.wizardCategory
+ABAP Test Cockpit | com.sap.adt.ABAPTestCockpit
+API Management | com.sap.adt.apiManagement
+Application Interface Framework | com.sap.adt.applicationInterfaceFramework
+Application Jobs | com.sap.adt.applicationJobs
+BOPF Business Objects | com.sap.adt.bopf.wizard.category
+Business Configuration Management | com.sap.adt.businessConfigurationManagement
+Business Objects | com.sap.adt.businessobject.ui.commands.bo
+Business Services | com.sap.adt.ui.cds.rap.services
+Change Document Management | com.sap.adt.changeDocumentManagement
+Cloud Communication Management | com.sap.adt.cloud.com.wizardCategory
+Cloud Identity and Access Management | com.sap.adt.cloud.iam.wizardCategory
+Code Composer | com.sap.adt.codeComposer
+Connectivity | com.sap.wbobj.connectivity.wizardCategory
+Connectivity | com.sap.adt.connectivity
+Core Data Services | com.sap.adt.ui.cds
+Dictionary | com.sap.wbobj.dictionary.wizardCategory
+Enhancement | com.sap.adt.enhancement
+Extensibility | com.sap.adt.extensibility
+Fiori User Interface | com.sap.adt.fioriUserInterface
+Form Objects | com.sap.adt.formObjects
+HDI Namespace | com.sap.wbobj.hota.wizardCategory
+Intelligent Scenario Lifecycle Management | com.sap.adt.intelligentScenarioLifecycleManagement
+KTD Editor Commands | com.sap.adt.ktd.ui.category.ktdEditor
+LifeCycle Management | com.sap.adt.lifeCycleManagement
+Notes For Application Object | com.sap.adt.notesForApplicationObject
+Number Range Management | com.sap.adt.numberRangeManagement
+Others | com.sap.adt.others.wizardCategory
+Package | com.sap.adt.Package
+SAP Object Type Management | com.sap.adt.sapObjectTypeManagement
+Schema Definition | com.sap.adt.schemaDefiantion
+SET/GET Parameters | com.sap.adt.setGetParameters
+Situation Handling | com.sap.adt.situationHandling
+Source Code Library | com.sap.adt.sourceCodeLibrary
+Switch Framework | com.sap.adt.switchFramework
+Texts | com.sap.adt.text
+Transformation | com.sap.adt.transformantion
+
+=== WIZARDS (140) ===
+%category.name_xtxt | %wizard.new.name.project_xgrp | com.sap.adt.abapProjectWizard | com.sap.adt.tools.core.ui_3.62.1.jar
+%category.name_xtxt | ABAP Cloud Project | com.sap.adt.a4c.abap.cloud.authentication.ui.abapCloudProjectWizard | com.sap.adt.tools.cloud.authentication.ui_3.62.1.jar
+%category.name_xtxt | ABAP Enum Class | com.sap.adt.oo.ui.newWizards.NewEnumClassWizard | com.sap.adt.oo.ui_3.62.1.jar
+%category.name_xtxt | ABAP Repository Object | com.sap.adt.projectexplorer.ui.newWizards.NewAbapVitObject | com.sap.adt.projectexplorer.ui_3.62.1.jar
+%category.name_xtxt | ABAP Repository Tree | com.sap.adt.projectexplorer.ui.virtualfolders.NewVirtualFolder | com.sap.adt.projectexplorer.ui_3.62.1.jar
+%category.name_xtxt | Package Interface | com.sap.adt.packages.ui.wizards.NewPackageInterfaceWizard | com.sap.adt.packages.ui_3.62.1.jar
+%category.name_xtxt | Transport Request | com.sap.adt.tm.ui.NewTransportRequestWizard | com.sap.adt.tm.ui_3.62.1.jar
+ABAP Test Cockpit | ATC Check | com.sap.wbobj.atc.chkotyp.ui.wizard | com.sap.adt.chk.ui_3.62.1.jar
+ABAP Test Cockpit | ATC Check Category | com.sap.wbobj.atc.chkctyp.ui.wizard | com.sap.adt.chk.ui_3.62.1.jar
+ABAP Test Cockpit | ATC Check Variant | com.sap.wbobj.atc.chkvtyp.ui.wizard | com.sap.adt.chkv.ui_3.62.1.jar
+API Management | API Package | com.sap.adt.com.sod1.ui.wizards.Sod1Wizard | com.sap.adt.com.sod1.ui_3.62.1.jar
+API Management | API Package Assignment | com.sap.adt.com.sod2.ui.wizards.Sod2Wizard | com.sap.adt.com.sod2.ui_3.62.1.jar
+Application Interface Framework | Application Interface | com.sap.adt.application.interface.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Application Interface Framework | Deployment Scenario | com.sap.adt.deployment.scenario.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Application Interface Framework | Namespace | com.sap.adt.namespace.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Application Interface Framework | Recipient | com.sap.adt.recipient.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Application Jobs | Application Job Catalog Entry | com.sap.adt.application.job.catalog.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Application Jobs | Application Job Template | com.sap.adt.application.job.template.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+BOPF Business Objects | %wizard.new.name.extensibleBusinessObject_xgrp | com.sap.adt.bopf.businessobject.ui.newWizards.NewExtensibleBusinessObjectWizard | com.sap.adt.bopf.businessobject.ui_1.214.1.jar
+BOPF Business Objects | Business Object | com.sap.adt.bopf.businessobject.ui.newWizards.NewBusinessObjectWizard | com.sap.adt.bopf.businessobject.ui_1.214.1.jar
+Business Configuration Management | Business Configuration Maintenance Object | com.sap.adt.bct.smbctyp.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Business Configuration Management | Business Configuration Set | com.sap.adt.business.configuration.set.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Change Document Management | Change Document Object | com.sap.adt.change.document.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Cloud Communication Management | Communication Scenario | com.sap.adt.cloud.com.sco1.ui.wizards.Sco1Wizard | com.sap.adt.cloud.com.sco1.ui_3.62.1.jar
+Cloud Communication Management | Outbound Service | com.sap.adt.cloud.com.sco3.ui.wizards.Sco3Wizard | com.sap.adt.cloud.com.sco3.ui_3.62.1.jar
+Cloud Identity and Access Management | Add auth field to auth object | com.sap.adt.iam.suso.ui.wizards.AddAuthFieldWizard | com.sap.adt.iam.suso.ui_3.62.1.jar
+Cloud Identity and Access Management | B. Role Template Catalog Assignment | com.sap.adt.cloud.iam.sia9.ui.wizards.Sia9Wizard | com.sap.adt.cloud.iam.sia9.ui_3.62.1.jar
+Cloud Identity and Access Management | Business Catalog | com.sap.adt.cloud.iam.sia1.ui.wizards.Sia1Wizard | com.sap.adt.cloud.iam.sia1.ui_3.62.1.jar
+Cloud Identity and Access Management | Business Catalog IAM App Assignment | com.sap.adt.cloud.iam.sia7.ui.wizards.Sia7Wizard | com.sap.adt.cloud.iam.sia7.ui_3.62.1.jar
+Cloud Identity and Access Management | Business Role Template | com.sap.adt.cloud.iam.sia8.ui.wizards.Sia8Wizard | com.sap.adt.cloud.iam.sia8.ui_3.62.1.jar
+Cloud Identity and Access Management | IAM App | com.sap.adt.cloud.iam.sia6.ui.wizards.Sia6Wizard | com.sap.adt.cloud.iam.sia6.ui_3.62.1.jar
+Cloud Identity and Access Management | Restriction Field | com.sap.adt.cloud.iam.sia5.ui.wizards.Sia5Wizard | com.sap.adt.cloud.iam.sia5.ui_3.62.1.jar
+Cloud Identity and Access Management | Restriction Type | com.sap.adt.cloud.iam.sia2.ui.wizards.Sia2Wizard | com.sap.adt.cloud.iam.sia2.ui_3.62.1.jar
+Code Composer | Code Composer Template | com.sap.adt.codecomposer.cmpttyp.ui.wizard | com.sap.adt.codecomposer.cmpttyp.ui_3.62.1.jar
+Enhancement | ABAP Enhancement Implementation | com.sap.adt.scp.ui.newWizards.NewEnhancemendImplementationWizard | com.sap.adt.enho.scp.ui_3.62.1.jar
+Enhancement | BAdI Enhancement Implementation | com.sap.adt.enho.badi.ui.wizards.NewBadiImplementationWizard | com.sap.adt.enho.badi.ui_3.62.1.jar
+Enhancement | BAdI Enhancement Spot | com.sap.adt.enhs.badi.ui.wizards.NewBadiDefinitionWizard | com.sap.adt.enhs.badi.ui_3.62.1.jar
+Extensibility | Predefined Field Enabling | com.sap.adt.extensibility.predefinedfield.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Fiori User Interface | Launchpad App Descriptor Item | com.sap.adt.launchpad.app.descriptor.item.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Fiori User Interface | Launchpad Page Template | com.sap.adt.launchpad.page.template.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Fiori User Interface | Launchpad Space Template | com.sap.adt.launchpad.space.template.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Form Objects | Form | com.sap.adt.form.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+%wizard.Category | %wizard.name | com.sap.adt.iam.sush.ui.wizards.SushWizard | com.sap.adt.iam.sush.ui_3.62.1.jar
+%wizard.Category | Authorization Default Variant | com.sap.adt.authorization.default.variant.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+%wizard.Category | Authorization Field | com.sap.adt.iam.auth.ui.wizards.AuthWizard | com.sap.adt.iam.auth.ui_3.62.1.jar
+%wizard.Category | Authorization Object | com.sap.adt.iam.suso.ui.wizards.SusoWizard | com.sap.adt.iam.suso.ui_3.62.1.jar
+%wizard.Category | Transaction | com.sap.adt.transaction.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Intelligent Scenario Lifecycle Management | Intelligent Scenario | com.sap.adt.intelligent.scenario.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Intelligent Scenario Lifecycle Management | Intelligent Scenario Model | com.sap.adt.intelligent.scenario.model.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+LifeCycle Management | Legacy Feature Toggle (Deprecated) | com.sap.adt.featuretoggle.ui.wizard | com.sap.adt.featuretoggle.ui_3.62.1.jar
+Notes For Application Object | Note Type | com.sap.adt.note.type.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Notes For Application Object | Note Type Assignment | com.sap.adt.note.type.assignment.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Number Range Management | Number Range Object | com.sap.adt.number.range.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | ABAP Daemon | com.sap.adt.abap.daemon.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | API Catalog | com.sap.adt.api.catalog.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Application Log Object | com.sap.adt.application.log.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Application Object | com.sap.adt.application.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Archiving Object | com.sap.adt.archiving.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Background Processing Context | com.sap.adt.background.processing.context.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Business Role Templ.- Launchpad Space Templ. Assignment | com.sap.adt.business.role.templ.launchpad.space.templ.assignment.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Communication Target | com.sap.adt.communication.target.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Consistency Check | com.sap.adt.consistency.check.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Consistency Scenario | com.sap.adt.consistency.scenario.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Core Schema Notation Model | com.sap.adt.core.schema.notation.model.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Customer Data Browser Object | com.sap.adt.customer.data.browser.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Data Category | com.sap.adt.data.category.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Data Destruction Object | com.sap.adt.data.destruction.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Email Template | com.sap.adt.email.template.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | HANA Transport Container | com.sap.adt.nhi.core.ui.wizards.NewDeliveryUnitProxyWizard | com.sap.adt.nhi.core.ui_3.62.1.jar
+Others | IDE Action | com.sap.adt.ide.action.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | ILM Object | com.sap.adt.ilm.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Metric Provider | com.sap.adt.metric.provider.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Representation Type | com.sap.adt.representation.type.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Review Booklet | com.sap.adt.review.booklet.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Others | Software Component Relations | com.sap.adt.software.component.relations.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Package | Package | com.sap.adt.packages.ui.wizards.v1.NewPackageWizard | com.sap.adt.packages.ui_3.62.1.jar
+SAP Object Type Management | SAP Object Node Type | com.sap.adt.sap.object.node.type.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+SAP Object Type Management | SAP Object Type | com.sap.adt.sap.object.type.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Schema Definition | Logical Database Schema | com.sap.adt.amsd.ui.wizard | com.sap.adt.amsd.ui_3.62.1.jar
+SET/GET Parameters | SET/GET Parameter | com.sap.adt.setgetparameters.ui.wizards.NewSetGetParameterWizard | com.sap.adt.setgetparameters.ui_3.62.1.jar
+Situation Handling | Situation Object | com.sap.adt.situation.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Source Code Library | ABAP Class | com.sap.adt.oo.ui.newWizards.NewClassWizard | com.sap.adt.oo.ui_3.62.1.jar
+Source Code Library | ABAP Function Group | com.sap.adt.functions.ui.newWizards.NewFunctionGroupWizard | com.sap.adt.functions.ui_3.62.1.jar
+Source Code Library | ABAP Function Group Include | com.sap.adt.functions.ui.newWizards.NewFunctionGroupIncludeWizard | com.sap.adt.functions.ui_3.62.1.jar
+Source Code Library | ABAP Function Module | com.sap.adt.functions.ui.newWizards.NewFunctionModuleWizard | com.sap.adt.functions.ui_3.62.1.jar
+Source Code Library | ABAP Include | com.sap.adt.programs.ui.newWizards.NewIncludeWizard | com.sap.adt.programs.ui_3.62.1.jar
+Source Code Library | ABAP Interface | com.sap.adt.oo.ui.newWizards.NewInterfaceWizard | com.sap.adt.oo.ui_3.62.1.jar
+Source Code Library | ABAP Program | com.sap.adt.programs.ui.newWizards.NewProgramWizard | com.sap.adt.programs.ui_3.62.1.jar
+Switch Framework | Feature Toggle | com.sap.adt.sfw.featuretoggle.ui.wizard | com.sap.adt.featuretoggle.ui_3.62.1.jar
+Texts | Knowledge Transfer Document | com.sap.wbobj.ktd_group.sktdtyp.ui.wizard | com.sap.adt.ktd.ui_3.62.1.jar
+Texts | Message Class | com.sap.adt.messageclass.ui.newWizards.NewMessageClassWizard | com.sap.adt.messageclass.ui_3.62.1.jar
+Transformation | Transformation | com.sap.adt.transformation.ui.wizards.NewTransformationWizard | com.sap.adt.transformation.ui_3.62.1.jar
+Core Data Services | Access Control | com.sap.adt.cds.dcl.ui.newWizards.NewDclWizard | com.sap.adt.cds.dcl.ui_3.62.1.jar
+Core Data Services | Annotation Definition | com.sap.adt.cds.ddla.ui.NewDdlaSourceWizard | com.sap.adt.cds.ddla.ui_3.62.1.jar
+Core Data Services | Aspect | com.sap.adt.cds.aspect.ui.editor.wizard | com.sap.adt.cds.common.ui_3.62.1.jar
+Core Data Services | Behavior Definition | com.sap.wbobj.bo.bdef.ui.wizard | com.sap.adt.cds.behaviordefinition.ui_3.62.1.jar
+Core Data Services | Data Definition | com.sap.adt.cds.ddl.ui.newWizards.NewDdlWizard | com.sap.adt.cds.ddl.ui_3.62.1.jar
+Core Data Services | Dynamic Cache | com.sap.adt.cds.viewcache.ui.editor.wizard | com.sap.adt.cds.common.ui_3.62.1.jar
+Core Data Services | Entity Buffer | com.sap.adt.cds.entitybuffer.ui.editor.wizard | com.sap.adt.cds.common.ui_3.62.1.jar
+Core Data Services | Entity Index | com.sap.adt.cds.entityIndex.ui.editor.wizard | com.sap.adt.cds.common.ui_3.62.1.jar
+Core Data Services | Logical External Schema | com.sap.adt.logical.external.schema.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Core Data Services | Metadata Extension | com.sap.adt.cds.ddlx.ui.editor.wizard | com.sap.adt.cds.ddlx.ui_3.62.1.jar
+Core Data Services | Scalar Function Definition | com.sap.adt.cds.scalarfunction.ui.editor.wizard | com.sap.adt.cds.common.ui_3.62.1.jar
+Core Data Services | Scalar Function Implementation Reference | com.sap.adt.scalar.function.implementation.reference.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Core Data Services | Static Cache | com.sap.adt.cds.viewcache.static.ui.editor.wizard | com.sap.adt.cds.common.ui_3.62.1.jar
+Core Data Services | Type | com.sap.adt.cds.type.ui.editor.wizard | com.sap.adt.cds.common.ui_3.62.1.jar
+Business Services | Event Binding | com.sap.adt.event.binding.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Business Services | Event Consumption Model | com.sap.adt.conn.eventconsumptionmodel.ui.wizard | com.sap.adt.conn.eventconsumptionmodel.ui_3.62.1.jar
+Business Services | Event Object | com.sap.adt.event.object.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Business Services | Service Binding | com.sap.adt.cds.servicebinding.ui.wizard | com.sap.adt.cds.servicebinding.ui_3.62.1.jar
+Business Services | Service Consumption Model | com.sap.adt.conn.serviceconsumptionmodel.ui.wizard | com.sap.adt.conn.serviceconsumptionmodel.ui_3.62.1.jar
+Business Services | Service Definition | com.sap.adt.cds.srvd.ui.NewSrvdSourceWizard | com.sap.adt.cds.srvd.ui_3.62.1.jar
+Business Services | SOAP Provider Model | com.sap.adt.soap.provider.model.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+%webdynpro_category.name_xfld | %newapllconfwizard.name_xtit | com.sap.adt.wda.configuration.ui.applicationconfwizard | com.sap.adt.wda.configuration.ui_1.230.1.jar
+%webdynpro_category.name_xfld | %newcompconfwizard.name_xtit | com.sap.adt.wda.configuration.ui.componentconfwizard | com.sap.adt.wda.configuration.ui_1.230.1.jar
+%webdynpro_category.name_xfld | %viewWizardMenuItemName_xmit | com.sap.adt.wda.view.ui.viewCreationwizard | com.sap.adt.wda.view.ui_1.230.1.jar
+%webdynpro_category.name_xfld | %wizard.name_xtit | com.sap.adt.wda.fpm.app.wizard | com.sap.adt.wda.fpm_1.230.1.jar
+%webdynpro_category.name_xfld | %wizard_componentCreation_xtit | com.sap.adt.wda.view.ui.componentCreationwizard | com.sap.adt.wda.component.ui_1.230.1.jar
+%webdynpro_category.name_xfld | %wizard_componentInterfaceCreation_xtit | com.sap.adt.wda.componentInterface.ui.componentInterfaceCreationwizard | com.sap.adt.wda.componentinterface.ui_1.230.1.jar
+%webdynpro_category.name_xfld | %wizard_customController_xtit | com.sap.adt.wda.controller.ui.customController_Creationwizard | com.sap.adt.wda.controller.ui_1.230.1.jar
+%webdynpro_category.name_xfld | %wizard_interfaceViewCreation_xtit | com.sap.adt.wda.interfaceview.ui.interfaceViewCreationWizard | com.sap.adt.wda.interfaceview.ui_1.230.1.jar
+%webdynpro_category.name_xfld | %wizard_windowCreation_xtit | com.sap.adt.wda.view.ui.windowCreationwizard | com.sap.adt.wda.window.ui_1.230.1.jar
+Connectivity | ABAP Messaging Channel Application | com.sap.adt.conn.amc.ui.wizard | com.sap.adt.conn.amc.ui_3.62.1.jar
+Connectivity | ABAP Push Channel Application | com.sap.adt.conn.uc_object_type_group.sapc.ui.wizard | com.sap.adt.conn.uc_object_type_group.sapc.ui_3.62.1.jar
+Connectivity | HTTP Service | com.sap.adt.http.service.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Dictionary | ABAP Type Group | com.sap.adt.ddic.typegroups.ui.wizards.NewTypeGroupWizard | com.sap.adt.ddic.typegroup.ui_3.62.1.jar
+Dictionary | Data Element | com.sap.wbobj.dictionary.dtelde.ui.wizard | com.sap.adt.ddic.dataelement.ui_3.62.1.jar
+Dictionary | Database Procedure Proxy | com.sap.adt.ddic.sqlscripts.ui.newWizards.NewSqlScriptWizard | com.sap.adt.ddic.sqlscripts.ui_3.62.1.jar
+Dictionary | Database Table | com.sap.wbobj.dictionary.tabldt.ui.wizard | com.sap.adt.ddic.table.ui_3.62.1.jar
+Dictionary | Dependency Rule | com.sap.adt.ddic.dependencyrule.ui.wizards.NewDependencyRuleWizard | com.sap.adt.ddic.dependencyrule.ui_3.62.1.jar
+Dictionary | Dictionary View | com.sap.adt.ddic.view.ui.wizards.NewViewWizard | com.sap.adt.ddic.view.ui_3.62.1.jar
+Dictionary | Domain | com.sap.adt.ddic.domain.ui.wizards.NewDomainWizard | com.sap.adt.ddic.domain.ui_3.62.1.jar
+Dictionary | Extension Index | com.sap.wbobj.dictionary.xinxdtx.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Dictionary | Lock Object | com.sap.adt.ddic.enqu.ui.wizards.NewEnquWizard | com.sap.adt.ddic.enqu.ui_3.62.1.jar
+Dictionary | Structure | com.sap.wbobj.dictionary.tablds.ui.wizard | com.sap.adt.ddic.structure.ui_3.62.1.jar
+Dictionary | Table Index | com.sap.adt.table.index.ui.wizard | com.sap.adt.genericobjecttypes.ui_3.62.1.jar
+Dictionary | Table Type | com.sap.adt.ddic.tabletype.ui.wizards.TableTypeWizard | com.sap.adt.ddic.tabletype.ui_3.62.1.jar
+HDI Namespace | HDI Namespace | com.sap.adt.hta.hdi.ui.newWizards.NewHDINamespaceWizard | com.sap.adt.hta.hdi.ui_3.62.1.jar
+%webdynpro_category.name_xfld | %wizard.name | com.sap.adt.wda.window.ui.newWindowWizard | com.sap.adt.wda.window.ui_1.230.1.jar

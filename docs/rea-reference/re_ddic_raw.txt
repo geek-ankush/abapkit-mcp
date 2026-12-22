@@ -1,0 +1,1375 @@
+=== JAR: com.sap.adt.ddic.domain.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (4185 bytes) ---
+=== JAR: com.sap.adt.ddic.domain_3.62.1.jar ===
+--- ENTRY: model/domain.ecore (21109 bytes) ---
+--- ENTRY: model/domain.xsd (3551 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:doma="http://www.sap.com/dictionary/domain" ecore:package="com.sap.adt.ddic.domain.model"
+	ecore:nsPrefix="doma" targetNamespace="http://www.sap.com/dictionary/domain"
+	elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="domain" type="doma:Domain" />
+
+	<xsd:complexType name="Domain">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element name="content" type="doma:Content" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Content">
+
+		<xsd:sequence>
+			<xsd:element name="typeInformation" type="doma:TypeInformation"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="outputInformation" type="doma:OutputInformation"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="valueInformation" type="doma:ValueInformation" />
+			<xsd:element name="appendInformation" type="doma:AppendInformation"
+				minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+
+	</xsd:complexType>
+
+	<xsd:complexType name="TypeInformation">
+		<xsd:sequence>
+			<xsd:element name="datatype" type="xsd:string" />
+			<xsd:element name="length" type="xsd:int" />
+			<xsd:element name="decimals" type="xsd:int" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="OutputInformation">
+		<xsd:sequence>
+			<xsd:element name="length" type="xsd:int" />
+			<xsd:element name="style" type="xsd:string" />
+			<xsd:element name="conversionExit" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="signExists" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="lowercase" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="ampmFormat" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="ValueInformation">
+		<xsd:sequence>
+			<xsd:element name="valueTableRef" type="adtcore:AdtObjectReference" />
+			<xsd:element name="appendExists" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="fixValues" type="doma:FixValues" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="FixValues">
+		<xsd:sequence>
+			<xsd:element name="fixValue" type="doma:FixValue"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="FixValue">
+		<xsd:sequence>
+			<xsd:element name="position" type="xsd:int" />
+			<xsd:element name="low" type="xsd:string" />
+			<xsd:element name="high" type="xsd:string" />
+			<xsd:element name="text" type="xsd:string" />
+			<xsd:element name="contributingAppendRef" type="adtcore:AdtObjectReference"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="switchRef" type="adtcore:AdtSwitchReference"
+				minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<xsd:complexType name="AppendInformation">
+		<xsd:sequence>
+			<xsd:element name="appendedDomainRef" type="adtcore:AdtObjectReference"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="switchRef" type="adtcore:AdtSwitchReference"
+				minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+</xsd:schema>
+
+--- ENTRY: plugin.xml (2422 bytes) ---
+  uri="http://www.sap.com/dictionary/domain"
+=== JAR: com.sap.adt.ddic.dataelement.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (1766 bytes) ---
+=== JAR: com.sap.adt.ddic.dataelement_3.62.1.jar ===
+--- ENTRY: model/blue.ecore (7851 bytes) ---
+--- ENTRY: model/docustatus.xsd (2066 bytes) ---
+<?xml version="1.0" encoding="UTF-8"?>
+<!--******************************************************************************************* -->
+<!-- if you copy this scheme, then you should adjust the ecore:package path 
+	for the generates, and the name spaces xmlns:asx and targetNamespace! -->
+<!--******************************************************************************************* -->
+<xsd:schema 
+	targetNamespace="http://www.sap.com/adt/dictionary/dataelements/docu/status"
+	ecore:package="com.sap.adt.ddic.dataelement.model.docustatus"
+	ecore:nsPrefix="docustatus" 
+	elementFormDefault="qualified"
+	attributeFormDefault="unqualified" 
+	xmlns:docustatus="http://www.sap.com/adt/dictionary/dataelements/docu/status" 
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" 
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	xmlns:package="http://www.sap.com/adt/dictionary/docustatus">
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for
+			domain-specific content data
+			(related to ASXML)
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="documentationStatus" type="docustatus:DocumentationStatus" />
+
+	<xsd:complexType name="DocumentationStatus">
+		
+		<xsd:sequence>
+			<xsd:element name="statusValues" type="docustatus:StatusValues" minOccurs="1" maxOccurs="1" />
+		</xsd:sequence>
+		
+		<xsd:attribute name="selection" type="xsd:string" use="required" />
+		<xsd:attribute name="uri" type="xsd:string" use="required" />
+		<xsd:attribute name="transportRequest" type="xsd:string" use="optional" />
+				
+	</xsd:complexType>
+	
+	<xsd:complexType name="StatusValues">
+		<xsd:sequence>
+			<xsd:element name="statusValue" type="docustatus:StatusValue" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>		
+	</xsd:complexType>
+	
+	<xsd:complexType name="StatusValue">		
+		<xsd:attribute name="name" type="xsd:string" use="required" />
+		<xsd:attribute name="description" type="xsd:string" use="optional" />
+		<xsd:attribute name="requiresDocumentation" type="xsd:string" use="optional" />
+	</xsd:complexType>
+
+</xsd:schema>
+--- ENTRY: model/blue.xsd (1765 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--******************************************************************************************* -->
+<!-- if you copy this scheme, then you should adjust the ecore:package path 
+	for the generates, and the name spaces xmlns:asx, xmlns:asx and targetNamespace! -->
+<!--******************************************************************************************* -->
+<xsd:schema 
+	xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:dtel="http://www.sap.com/adt/dictionary/dataelements"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:blue="http://www.sap.com/wbobj/dictionary/dtel"
+    ecore:package="com.sap.adt.ddic.dataelement.model.blue"
+    ecore:nsPrefix="blue"
+	targetNamespace="http://www.sap.com/wbobj/dictionary/dtel"
+	elementFormDefault="qualified" 
+	attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<xsd:import namespace="http://www.sap.com/adt/dictionary/dataelements" schemaLocation="dataelements.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Generic schema definition for
+			'blue' Workbench repository object types
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<!-- Top level element -->
+	<xsd:element name="wbobj" type="blue:wbobj" />
+
+	<xsd:complexType name="wbobj">
+
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<!-- this is the reference to the domain-specific data: -->
+					<xsd:element ref="dtel:dataElement" minOccurs="1" maxOccurs="1" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+
+	</xsd:complexType>
+
+</xsd:schema>
+
+--- ENTRY: model/dataelements.ecore (17695 bytes) ---
+--- ENTRY: model/dataelements.xsd (4588 bytes) ---
+<?xml version="1.0" encoding="UTF-8"?>
+<!--******************************************************************************************* -->
+<!-- if you copy this scheme, then you should adjust the ecore:package path 
+	for the generates, and the name spaces xmlns:asx and targetNamespace! -->
+<!--******************************************************************************************* -->
+<xsd:schema targetNamespace="http://www.sap.com/adt/dictionary/dataelements"
+	xmlns:dtel="http://www.sap.com/adt/dictionary/dataelements"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:package="http://www.sap.com/adt/dictionary/dataelements"
+	ecore:package="com.sap.adt.ddic.dataelement.model.dataelements"
+	ecore:nsPrefix="dtel" elementFormDefault="qualified"
+	attributeFormDefault="unqualified">
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for
+			domain-specific content data
+			(related to ASXML)
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="dataElement" type="dtel:DataElement" />
+
+	<xsd:complexType name="DataElement">
+		<xsd:annotation>
+			<xsd:documentation> type scheme for domain-specific data
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="typeKind" type="dtel:TypeKind"
+				minOccurs="1" maxOccurs="1" />
+			<xsd:element name="typeName" type="xsd:string" minOccurs="0"
+				maxOccurs="1" />
+			<xsd:element name="dataType" type="xsd:string" minOccurs="0"
+				maxOccurs="1" />
+			<xsd:element name="dataTypeLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="dataTypeLengthEnabled" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="dataTypeDecimals" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="dataTypeDecimalsEnabled" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="shortFieldLabel" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="shortFieldLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="shortFieldMaxLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="mediumFieldLabel" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="mediumFieldLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="mediumFieldMaxLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="longFieldLabel" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="longFieldLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="longFieldMaxLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="headingFieldLabel" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="headingFieldLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="headingFieldMaxLength" type="xsd:int"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="searchHelp" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="searchHelpParameter" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="setGetParameter" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="defaultComponentName" type="xsd:string"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="deactivateInputHistory" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="changeDocument" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="leftToRightDirection" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="deactivateBIDIFiltering" type="xsd:boolean"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element name="documentationStatus" type="dtel:DocumentationStatus"
+				minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+
+	<xsd:simpleType name="TypeKind">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="domain" />
+			<xsd:enumeration value="predefinedAbapType" />
+			<xsd:enumeration value="refToPredefinedAbapType" />
+			<xsd:enumeration value="refToDictionaryType" />
+			<xsd:enumeration value="refToClifType" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="DocumentationStatus">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="required" />
+			<xsd:enumeration value="notUsedInScreens" />
+			<xsd:enumeration value="explainedByShortText" />
+			<xsd:enumeration value="postponed" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+</xsd:schema>
+--- ENTRY: model/docustatus.ecore (6840 bytes) ---
+--- ENTRY: plugin.xml (4544 bytes) ---
+  objectType="DTEL"
+  uri="http://www.sap.com/adt/dictionary/dataelements"
+  uri="http://www.sap.com/wbobj/dictionary/dtel"
+  uri="http://www.sap.com/adt/dictionary/dataelements/docu/status"
+=== JAR: com.sap.adt.ddic.tabletype.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (1750 bytes) ---
+=== JAR: com.sap.adt.ddic.tabletype_3.62.1.jar ===
+--- ENTRY: model/tabletype.xsd (5102 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ttyp="http://www.sap.com/dictionary/tabletype"
+	ecore:package="com.sap.adt.ddic.tabletype.model" ecore:nsPrefix="ttyp" targetNamespace="http://www.sap.com/dictionary/tabletype" elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="tableType" type="ttyp:TableType" />
+
+	<xsd:complexType name="TableType">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element name="rowType" type="ttyp:RowType" />
+					<xsd:element name="initialRowCount" type="xsd:int" minOccurs="0" maxOccurs="1" />
+					<xsd:element name="accessType" type="xsd:string" />
+					<xsd:element name="primaryKey" type="ttyp:PrimaryKey" />
+					<xsd:element name="secondaryKeys" type="ttyp:SecondaryKeys" />
+					<xsd:element name="valueHelps" type="ttyp:ValueHelps" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="RowType">
+		<xsd:sequence>
+			<xsd:element name="typeKind" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="typeName" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="builtInType" type="ttyp:BuiltInType" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="rangeType" type="xsd:string" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="BuiltInType">
+		<xsd:sequence>
+			<xsd:element name="dataType" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="length" type="xsd:int" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="decimals" type="xsd:int" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="PrimaryKey">
+		<xsd:sequence>
+			<xsd:element name="definition" type="xsd:string" />
+			<xsd:element name="kind" type="xsd:string" />
+			<xsd:element name="components" type="ttyp:KeyComponents" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="alias" type="xsd:string" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" use="optional" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="SecondaryKeys">
+		<xsd:sequence>
+			<xsd:element name="allowed" type="xsd:string" />
+			<xsd:element name="secondaryKey" type="ttyp:SecondaryKey" ecore:name="secondaryKeys" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" use="optional" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="SecondaryKey">
+		<xsd:sequence>
+			<xsd:element name="components" type="ttyp:KeyComponents" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+		<xsd:attribute name="identifier" type="xsd:string" use="optional" />
+		<xsd:attribute name="description" type="xsd:string" use="optional" />
+		<xsd:attribute name="language" type="xsd:string" use="optional" />
+		<xsd:attribute name="access" type="xsd:string" use="optional" />
+		<xsd:attribute name="definition" type="xsd:string" use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="KeyComponents">
+		<xsd:sequence>
+			<xsd:element name="component" type="ttyp:KeyComponent" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="KeyComponent">
+		<xsd:attribute name="name" type="xsd:string" />
+	</xsd:complexType>
+
+	<xsd:complexType name="ValueHelps">
+		<xsd:sequence>
+			<xsd:element name="typeKindValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="keyDefinitionValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="keyKindValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="accessTypeValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="secKeyAccessValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="secKeyDefinitionValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="secKeyAllowedValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="ValueHelpList">
+		<xsd:sequence>
+			<xsd:element name="valueHelp" type="ttyp:ValueHelp" minOccurs="1" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="ValueHelp">
+		<xsd:attribute name="key" type="xsd:string" use="required" />
+		<xsd:attribute name="value" type="xsd:string" use="required" />
+		<xsd:attribute name="description" type="xsd:string" use="optional" />
+	</xsd:complexType>
+	
+</xsd:schema>
+
+--- ENTRY: model/tabletype.ecore (28978 bytes) ---
+--- ENTRY: plugin.xml (2254 bytes) ---
+  uri="http://www.sap.com/dictionary/tabletype"
+=== JAR: com.sap.adt.ddic.table.settings.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (935 bytes) ---
+=== JAR: com.sap.adt.ddic.table.settings_3.62.1.jar ===
+--- ENTRY: model/tablesettings.xsd (5628 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core" 
+			xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" 
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+			xmlns:ts="http://www.sap.com/dictionary/table/settings"
+			ecore:package="com.sap.adt.ddic.table.settings.model" 
+			ecore:nsPrefix="ts" targetNamespace="http://www.sap.com/dictionary/table/settings" 
+			elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="tableSettings" type="ts:TableSettings" />
+	<xsd:element name="loggingAssessment" type="ts:LoggingAssessment" />
+
+	<xsd:complexType name="TableSettings">
+
+		<!-- this is a LIMU object => extend AdtObject and not AdtMainObject -->
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtObject">
+				<xsd:sequence>
+					<xsd:element name="dataClassCategory" type="xsd:string" />
+					<xsd:element name="sizeCategory" type="xsd:string" />
+					<xsd:element name="buffering" type="ts:Buffering" />
+					<xsd:element name="storageType" type="ts:StorageType" />
+					<xsd:element name="sharingType" type="ts:SharingType" />
+					<xsd:element name="loadUnit" type="ts:LoadUnit" />
+					<xsd:element name="translation" type="ts:TranslationSetting" />
+					<xsd:element name="loggingEnabled" type="xsd:boolean" />
+					<xsd:element name="supportsLoggingAssessment" type="xsd:boolean" />
+					<xsd:element name="isWritableByAMDP" type="xsd:boolean" />
+					
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Buffering">
+		<xsd:sequence>
+			<xsd:element name="allowed" type="ts:BufferingAllowed" />
+			<xsd:element name="type" type="ts:BufferingType" />
+			<xsd:element name="areaKeyFields" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="LoggingAssessment">
+		<xsd:sequence>
+			<xsd:element name="allowed" type="xsd:boolean" />
+			<xsd:element name="rating" type="ts:Rating" />
+			<xsd:element name="reason" type="xsd:string" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" />
+		<xsd:attribute name="name" type="xsd:string" />
+	</xsd:complexType>
+
+	<xsd:complexType name="TranslationSetting">
+		<xsd:attribute name="value" type="ts:Translation" />
+		<xsd:attribute name="granularity" type="ts:TranslationGranularity" />
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" />
+	</xsd:complexType>
+	
+	<xsd:simpleType name="BufferingAllowed">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="N" ecore:name="notAllowed" />
+			<xsd:enumeration value="X" ecore:name="switchedOn" />
+			<xsd:enumeration value="A" ecore:name="allowedButSwitchedOff" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="BufferingType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="P" ecore:name="SingleEntries" />
+			<xsd:enumeration value="G" ecore:name="fullWithGenericKey" />
+			<xsd:enumeration value="X" ecore:name="fullTable" />
+			<xsd:enumeration value="" ecore:name="noBuffering" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="StorageType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="R" ecore:name="row" />
+			<xsd:enumeration value="C" ecore:name="column" />
+			<xsd:enumeration value="" ecore:name="Undefined" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="SharingType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="L" ecore:name="tenantSpecific" />
+			<xsd:enumeration value="R" ecore:name="sharedRead" />
+			<xsd:enumeration value="W" ecore:name="separatedUsingKeyRanges" />
+			<xsd:enumeration value="T" ecore:name="separatedUsingTADIR" />
+			<xsd:enumeration value="S" ecore:name="sourceContent" />
+			<xsd:enumeration value="" ecore:name="notClassified" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="Translation">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="X" ecore:name="standardTools" />
+			<xsd:enumeration value="L" ecore:name="loadBased" />
+			<xsd:enumeration value="T" ecore:name="toolBased" />
+			<xsd:enumeration value="N" ecore:name="notTranslationRelevant" />
+			<xsd:enumeration value="" ecore:name="noLanguageKey" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="TranslationGranularity">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="1" ecore:name="Manually" />
+			<xsd:enumeration value="2" ecore:name="Orignal" />
+			<xsd:enumeration value="" ecore:name="Unknown" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="Rating">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="REQUIRED" ecore:name="required" />
+			<xsd:enumeration value="NOT_REQUIRED" ecore:name="notRequired" />
+			<xsd:enumeration value="MAY_BE_REQUIRED" ecore:name="mayBeRequired" />
+			<xsd:enumeration value="UNDEFINED" ecore:name="undefined" />
+			<xsd:enumeration value="" ecore:name="initial" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="LoadUnit">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="" ecore:name="columnLoadable" />
+			<xsd:enumeration value="P" ecore:name="pageLoadable" />
+			<xsd:enumeration value="A" ecore:name="ColumnEnforced" />
+			<xsd:enumeration value="Q" ecore:name="pageEnforced" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+</xsd:schema>
+
+--- ENTRY: model/tablesettings.ecore (25331 bytes) ---
+--- ENTRY: plugin.xml (2181 bytes) ---
+  uri="http://www.sap.com/dictionary/table/settings"
+=== JAR: com.sap.adt.ddic.table.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (5237 bytes) ---
+=== JAR: com.sap.adt.ddic.tabletype.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (1750 bytes) ---
+=== JAR: com.sap.adt.ddic.tabletype_3.62.1.jar ===
+--- ENTRY: model/tabletype.xsd (5102 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:ttyp="http://www.sap.com/dictionary/tabletype"
+	ecore:package="com.sap.adt.ddic.tabletype.model" ecore:nsPrefix="ttyp" targetNamespace="http://www.sap.com/dictionary/tabletype" elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="tableType" type="ttyp:TableType" />
+
+	<xsd:complexType name="TableType">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element name="rowType" type="ttyp:RowType" />
+					<xsd:element name="initialRowCount" type="xsd:int" minOccurs="0" maxOccurs="1" />
+					<xsd:element name="accessType" type="xsd:string" />
+					<xsd:element name="primaryKey" type="ttyp:PrimaryKey" />
+					<xsd:element name="secondaryKeys" type="ttyp:SecondaryKeys" />
+					<xsd:element name="valueHelps" type="ttyp:ValueHelps" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="RowType">
+		<xsd:sequence>
+			<xsd:element name="typeKind" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="typeName" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="builtInType" type="ttyp:BuiltInType" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="rangeType" type="xsd:string" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="BuiltInType">
+		<xsd:sequence>
+			<xsd:element name="dataType" type="xsd:string" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="length" type="xsd:int" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="decimals" type="xsd:int" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="PrimaryKey">
+		<xsd:sequence>
+			<xsd:element name="definition" type="xsd:string" />
+			<xsd:element name="kind" type="xsd:string" />
+			<xsd:element name="components" type="ttyp:KeyComponents" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="alias" type="xsd:string" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" use="optional" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="SecondaryKeys">
+		<xsd:sequence>
+			<xsd:element name="allowed" type="xsd:string" />
+			<xsd:element name="secondaryKey" type="ttyp:SecondaryKey" ecore:name="secondaryKeys" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" use="optional" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="SecondaryKey">
+		<xsd:sequence>
+			<xsd:element name="components" type="ttyp:KeyComponents" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+		<xsd:attribute name="identifier" type="xsd:string" use="optional" />
+		<xsd:attribute name="description" type="xsd:string" use="optional" />
+		<xsd:attribute name="language" type="xsd:string" use="optional" />
+		<xsd:attribute name="access" type="xsd:string" use="optional" />
+		<xsd:attribute name="definition" type="xsd:string" use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="KeyComponents">
+		<xsd:sequence>
+			<xsd:element name="component" type="ttyp:KeyComponent" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="KeyComponent">
+		<xsd:attribute name="name" type="xsd:string" />
+	</xsd:complexType>
+
+	<xsd:complexType name="ValueHelps">
+		<xsd:sequence>
+			<xsd:element name="typeKindValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="keyDefinitionValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="keyKindValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="accessTypeValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="secKeyAccessValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="secKeyDefinitionValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="secKeyAllowedValues" type="ttyp:ValueHelpList" minOccurs="1" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="ValueHelpList">
+		<xsd:sequence>
+			<xsd:element name="valueHelp" type="ttyp:ValueHelp" minOccurs="1" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="ValueHelp">
+		<xsd:attribute name="key" type="xsd:string" use="required" />
+		<xsd:attribute name="value" type="xsd:string" use="required" />
+		<xsd:attribute name="description" type="xsd:string" use="optional" />
+	</xsd:complexType>
+	
+</xsd:schema>
+
+--- ENTRY: model/tabletype.ecore (28978 bytes) ---
+--- ENTRY: plugin.xml (2254 bytes) ---
+  uri="http://www.sap.com/dictionary/tabletype"
+=== JAR: com.sap.adt.ddic.table_3.62.1.jar ===
+--- ENTRY: plugin.xml (4158 bytes) ---
+  objectType="TABL"
+=== JAR: com.sap.adt.ddic.structure.ui_3.62.1.jar ===
+--- ENTRY: templates/structure_templates.xml (3638 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+
+<templates>
+	
+<template
+		name="shortDescription" 
+		id="com.sap.adt.ddic.structure.ui.templates.shortDescription" 
+		description="%Templates-shortDescription_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">@EndUserText.label: '${description}'</template>
+		
+<template
+		name="enhancementCategory" 
+		id="com.sap.adt.ddic.structure.ui.templates.enhancementCategory" 
+		description="%Templates-enhancementCategory_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">@AbapCatalog.enhancementCategory: #${enhancement_category}</template>
+		
+<template
+		name="newComponentDataElement" 
+		id="com.sap.adt.ddic.structure.ui.templates.newComponentDataElement" 
+		description="%Templates-newComponentDataElement_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">${component_name}  : ${data_element};</template>		
+		
+<template
+		name="newComponentPredefinedType" 
+		id="com.sap.adt.ddic.structure.ui.templates.newComponentPredefinedType" 
+		description="%Templates-newComponentPredefinedType_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">${component_name}  : abap.${type}(${length},${decimals});</template>
+		
+<template
+		name="includeStructure" 
+		id="com.sap.adt.ddic.structure.ui.templates.includeStructure" 
+		description="%Templates-includeStructure_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">include ${other_structure_name};</template>					
+
+<template
+		name="quantityUnit" 
+		id="com.sap.adt.ddic.structure.ui.templates.quantityUnit" 
+		description="%Templates-quantityUnit_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">@Semantics.quantity.unitOfMeasure: '${structure_name}.${unit}'
+  ${quantity} : abap.quan(${quantity_length},${decimals});
+  ${unit}     : abap.unit(${unit_length}); </template>	
+  
+<template
+		name="currencyKey" 
+		id="com.sap.adt.ddic.structure.ui.templates.currencyKey" 
+		description="%Templates-currencyKey_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">@Semantics.amount.currencyCode: '${structure_name}.${currency_key}'
+  ${amount}       : abap.curr(${length},${decimals});
+  ${currency_key} : abap.cuky; </template>	
+
+<template
+		name="searchHelp" 
+		id="com.sap.adt.ddic.structure.ui.templates.searchHelp" 
+		description="%Templates-searchHelp_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">with value help ${search_help_name} 
+                    where ${search_help_field_1} = ${structure_name}.${structure_field} and
+                          ${search_help_field_2} = '${constant}';</template>	
+
+<template
+		name="foreignKey" 
+		id="com.sap.adt.ddic.structure.ui.templates.foreignKey" 
+		description="%Templates-foreignKey_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">with foreign key ${key_table} 
+                    where ${table_field_1} = syst.mandt and
+                          ${table_field_2} = ${structure_name}.${structure_field};</template>	 
+                          
+<template
+		name="appendStructure" 
+		id="com.sap.adt.ddic.structure.ui.templates.appendStructure" 
+		description="%Templates-appendStructure_xtxt" 
+		context="SBD_STRUCTURES" 
+		autoinsert="true" 
+		deleted="false" 
+		enabled="true">extend type ${appending_structure_name} with ${structure_name} {
+		${cursor}
+		}</template>	                           
+
+</templates>
+--- ENTRY: plugin.xml (7360 bytes) ---
+=== JAR: com.sap.adt.ddic.structure_3.62.1.jar ===
+--- ENTRY: plugin.xml (3501 bytes) ---
+=== JAR: com.sap.adt.messageclass.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (3509 bytes) ---
+=== JAR: com.sap.adt.messageclass_3.62.1.jar ===
+--- ENTRY: model/messageclass.ecore (12560 bytes) ---
+--- ENTRY: model/messageclass.xsd (2115 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:mc="http://www.sap.com/adt/MessageClass"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="qualified"
+	ecore:nsPrefix="mc" ecore:package="com.sap.adt.messageclass.model.messageclass"
+	elementFormDefault="qualified" targetNamespace="http://www.sap.com/adt/MessageClass"
+	xml:lang="en">
+
+	<xsd:import namespace="http://www.sap.com/adt/core"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Message Class extends from ADT core main object
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="messageClass" type="mc:MessageClass" />
+	<xsd:complexType name="MessageClass">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" maxOccurs="unbounded" name="messages"
+						type="mc:Message" />
+					<xsd:element minOccurs="0" maxOccurs="unbounded" name="deletedmessages"
+						type="mc:Message" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Message">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtObject">
+				<xsd:attribute name="msgno" type="xsd:string" use="optional" />
+				<xsd:attribute name="msgtext" type="xsd:string" use="optional" />
+				<xsd:attribute default="true" name="selfexplainatory"
+					type="xsd:boolean" use="optional" />
+				<xsd:attribute default="false" name="documented" type="xsd:boolean"
+					use="optional" />
+				<xsd:attribute name="lockhandle" type="xsd:string"
+					use="optional" />
+				<xsd:attribute name="corrno" type="xsd:string" use="optional" />
+				<xsd:attribute name="lockedby" type="xsd:string" use="optional" />
+				<xsd:attribute name="lastChangedby" type="xsd:string" use="optional" />
+				<xsd:attribute name="lastmodified" type="xsd:date" use="optional" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+</xsd:schema>
+
+--- ENTRY: plugin.xml (4401 bytes) ---
+  /sap/bc/adt/messageclass
+  uri="http://www.sap.com/adt/MessageClass"
+  /sap/bc/adt/messageclass/.+
+  objectType="MSAG"
+=== JAR: com.sap.adt.packages.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (11033 bytes) ---
+=== JAR: com.sap.adt.packages_3.62.1.jar ===
+--- ENTRY: model/settings.ecore (3749 bytes) ---
+--- ENTRY: model/packagesV2.ecore (19417 bytes) ---
+--- ENTRY: model/packagesV2.xsd (3524 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema 
+	xmlns:adtcore="http://www.sap.com/adt/core" 
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" 
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	xmlns:package="http://www.sap.com/adt/pak/packages" 
+	ecore:nsPrefix="package"
+	ecore:package="com.sap.adt.packages.model.packages.v2" 
+	targetNamespace="http://www.sap.com/adt/pak/packages" 
+	elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<xsd:element name="adtPackageCommon" type="package:AdtPackageCommon" />
+	<xsd:element name="adtPackage" type="package:AdtPackage" />
+
+	<xsd:complexType name="AdtPackageCommon">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element name="superPackage" type="adtcore:AdtPackageReference" minOccurs="0" maxOccurs="1" />
+				</xsd:sequence>
+				<xsd:attribute name="applicationComponent" type="xsd:string" use="optional" />
+				<xsd:attribute name="softwareComponent" type="xsd:string" use="required" />
+				<xsd:attribute name="transportLayer" type="xsd:string" use="optional" />
+				<xsd:attribute name="level" type="package:PackageLevel" use="required" />
+				<xsd:attribute name="packageCategory" type="package:PackageCategory" use="optional" />
+				<xsd:attribute name="dclEnabled" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="vclEnabled" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="allowAddingObjects" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="translationRelevance" type="xsd:string" use="optional" />
+				<xsd:attribute name="encapsulation" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="recordChanges" type="xsd:boolean" use="optional" />
+
+				<xsd:attribute name="applicationComponentVisible" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="softwareComponentEditable" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="transportLayerEditable" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="levelEditable" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="encapsulationEditable" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="allowAddingObjectsEditable" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="recordChangesEditable" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="translationRelevanceVisible" type="xsd:boolean" use="optional" />
+				<xsd:attribute name="superPackageEditable" type="xsd:boolean" use="optional" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="AdtPackage">
+		<xsd:complexContent>
+			<xsd:extension base="package:AdtPackageCommon">
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:simpleType name="PackageCategory">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="legacyPackage" />
+			<xsd:enumeration value="convertedLegacyPackage" />
+			<xsd:enumeration value="package" />
+			<xsd:enumeration value="enhancementAppendPackage" />
+			<xsd:enumeration value="localGenerationAppendPackage" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="PackageLevel">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="development" />
+			<xsd:enumeration value="main" />
+			<xsd:enumeration value="structure" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+</xsd:schema>
+--- ENTRY: model/package_interfaces.xsd (4534 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core" 
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" 
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	xmlns:pinf="http://www.sap.com/adt/package/interfaces" ecore:nsPrefix="pinf"
+	ecore:package="com.sap.adt.packages.model.interfaces" 
+	targetNamespace="http://www.sap.com/adt/package/interfaces" 
+	elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="packageInterface" type="pinf:PackageInterface" />
+
+	<xsd:complexType name="PackageInterface">
+		<xsd:complexContent>
+			<!-- TADIR attributes are inherited from AdtMainObject -->
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<!-- restrict access to the exposed elements of the package interface -->				
+					<xsd:element name="isAccessRestricted" type="pinf:Restriction"/> 
+					<!-- Adding further objects to package interface not possible -->
+					<xsd:element name="isFinalized" type="pinf:Final"/> 
+					<xsd:element name="accessControls" type="pinf:AccessControls" minOccurs="0" maxOccurs="1"/>
+					<xsd:element name="elements" type="pinf:Elements" minOccurs="0" maxOccurs="1" />
+				</xsd:sequence>
+				<xsd:attribute name="packageInterfaceType" type="pinf:PackageInterfaceType" />
+				<xsd:attribute name="packageInterfaceTypeDescription" type="xsd:string" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:simpleType name="PackageInterfaceType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="X" ecore:name='default' />
+			<xsd:enumeration value="S" ecore:name='filter' />
+			<xsd:enumeration value="V" ecore:name='virtualDefault' />
+			<xsd:enumeration value="" ecore:name='initial' />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:complexType name="Restriction">
+		<xsd:attribute name="value" type="xsd:boolean" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="Final">
+		<xsd:attribute name="value" type="xsd:boolean" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="AccessControls">
+		<xsd:sequence>
+			<xsd:element name="accessControl" type="pinf:AccessControl" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="AccessControl">
+		<xsd:sequence>
+			<xsd:element name="ref" type="adtcore:AdtObjectReference" />
+		</xsd:sequence>
+		<xsd:attribute name="withSubpackages" type="xsd:boolean" />
+		<xsd:attribute name="pointToPoint" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="Elements">
+		<xsd:sequence>
+			<xsd:element name="element" type="pinf:Element" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="Element">
+		<xsd:sequence>
+			<xsd:element name="ref" type="adtcore:AdtObjectReference" />
+			<xsd:element name="replacementObjectRef" type="pinf:ReplacementObject" minOccurs="0" maxOccurs="1"/>
+		</xsd:sequence>
+		<xsd:attribute name="deprecationLevel" type="pinf:DeprecationLevel" default=""/>
+		<xsd:attribute name="deprecationKind" type="pinf:DeprecationKind" default=""/>
+	</xsd:complexType>
+
+	<xsd:complexType name="ReplacementObject">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtObjectReference">
+				<xsd:attribute name="freetext" type="xsd:string" />
+				<xsd:attribute name="subObjectType" type="xsd:string" />
+				<xsd:attribute name="subObjectName" type="xsd:string" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	
+	<xsd:simpleType name="DeprecationLevel">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="" ecore:name='initial' />
+			<xsd:enumeration value="E" ecore:name='error' />
+			<xsd:enumeration value="W" ecore:name='warning' />
+			<xsd:enumeration value="I" ecore:name='information' />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="DeprecationKind">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="" ecore:name='initial' />
+			<xsd:enumeration value="MAIN_OBJECT" ecore:name='mainobject' />
+			<xsd:enumeration value="SUB_OBJECT" ecore:name='subobject' />
+			<xsd:enumeration value="FREETEXT" ecore:name='freetext' />
+			<xsd:enumeration value="NO_REPLACEMENT" ecore:name='noReplacement' />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+</xsd:schema>
+--- ENTRY: model/package_interfaces.ecore (21722 bytes) ---
+--- ENTRY: model/packagesV1.ecore (41549 bytes) ---
+--- ENTRY: model/packagesV1.xsd (7214 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core" 
+			xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" 
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+			xmlns:pak="http://www.sap.com/adt/packages" 
+			ecore:nsPrefix="pak"
+			ecore:package="com.sap.adt.packages.model.packages.v1" 
+			targetNamespace="http://www.sap.com/adt/packages" 
+			elementFormDefault="qualified" 
+			attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<xsd:element name="package" type="pak:Package" />
+	<xsd:element name="packageTree" type="pak:PackageTree" />
+
+	<xsd:complexType name="Package">
+
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element name="attributes" type="pak:Attributes" />
+					<xsd:element name="superPackage" type="adtcore:AdtPackageReference" minOccurs="0" maxOccurs="1" />
+					<xsd:element name="extensionAlias" type="pak:ExtensionAlias" />
+					<xsd:element name="switch" type="adtcore:AdtSwitchReference" />
+					<xsd:element name="applicationComponent" type="pak:ApplicationComponent" minOccurs="0" maxOccurs="1" />
+					<xsd:element name="transport" type="pak:TransportProperties" />
+					<xsd:element name="translation" type="pak:Translation" minOccurs="0" maxOccurs="1" />
+					<xsd:element name="useAccesses" type="pak:UseAccesses" />
+					<xsd:element name="packageInterfaces" type="pak:PackageInterfaces" />
+					<xsd:element name="subPackages" type="pak:SubPackages" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+
+	</xsd:complexType>
+
+	<xsd:simpleType name="PackageType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="structure" />
+			<xsd:enumeration value="main" />
+			<xsd:enumeration value="development" />
+			<xsd:enumeration value="" ecore:name='initial' />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="Severity">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="none" />
+			<xsd:enumeration value="error" />
+			<xsd:enumeration value="warning" />
+			<xsd:enumeration value="information" />
+			<xsd:enumeration value="obsolet" />
+			<xsd:enumeration value="" ecore:name='initial' />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:complexType name="Attributes">
+		<xsd:attribute name="packageType" type="pak:PackageType" use="required" />
+
+		<xsd:attribute name="isPackageTypeEditable" type="xsd:boolean" />
+
+		<xsd:attribute name="isAddingObjectsAllowed" type="xsd:boolean" />
+		<xsd:attribute name="isAddingObjectsAllowedEditable" type="xsd:boolean" />
+
+		<xsd:attribute name="isEncapsulated" type="xsd:boolean" />
+		<xsd:attribute name="isEncapsulationEditable" type="xsd:boolean" />
+		<xsd:attribute name="isEncapsulationVisible" type="xsd:boolean" />
+
+		<xsd:attribute name="recordChanges" type="xsd:boolean" />
+		<xsd:attribute name="isRecordChangesEditable" type="xsd:boolean" />
+
+		<xsd:attribute name="isSwitchVisible" type="xsd:boolean" />
+
+		<xsd:attribute name="languageVersion" type="pak:ABAPLanguageVersion" use="optional" />
+		<xsd:attribute name="isLanguageVersionEditable" type="xsd:boolean" use="optional" />
+		<xsd:attribute name="isLanguageVersionVisible" type="xsd:boolean" use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="TransportProperties">
+		<xsd:sequence>
+			<xsd:element name="softwareComponent" type="pak:SoftwareComponent" minOccurs="0" maxOccurs="1" />
+			<xsd:element name="transportLayer" type="pak:TransportLayer" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="SoftwareComponent">
+		<xsd:attribute name="name" type="xsd:string" />
+		<xsd:attribute name="description" type="xsd:string" />
+		<xsd:attribute name="type" type="xsd:string" />
+		<xsd:attribute name="typeDescription" type="xsd:string" />
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="TransportLayer">
+		<xsd:attribute name="name" type="xsd:string" />
+		<xsd:attribute name="description" type="xsd:string" />
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="ApplicationComponent">
+		<xsd:attribute name="name" type="xsd:string" />
+		<xsd:attribute name="description" type="xsd:string" />
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="ExtensionAlias">
+		<xsd:attribute name="name" type="xsd:string" />
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+		<xsd:attribute name="isEditable" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="Translation">
+		<xsd:attribute name="relevance" type="xsd:string" />
+		<xsd:attribute name="relevanceDescription" type="xsd:string" />
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="UseAccesses">
+		<xsd:sequence>
+			<xsd:element name="useAccess" type="pak:UseAccess" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="UseAccess">
+		<xsd:sequence>
+			<xsd:element name="packageInterfaceRef" type="adtcore:AdtObjectReference" />
+			<xsd:element name="packageRef" type="adtcore:AdtPackageReference" />
+		</xsd:sequence>
+		<xsd:attribute name="severity" type="pak:Severity" />
+	</xsd:complexType>
+
+	<xsd:complexType name="PackageInterfaces">
+		<xsd:sequence>
+			<xsd:element name="packageInterfaceRef" type="adtcore:AdtObjectReference" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="isVisible" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="SubPackages">
+		<xsd:sequence>
+			<xsd:element name="packageRef" type="adtcore:AdtObjectReference" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="PackageTree">
+		<xsd:sequence>
+			<xsd:element name="treeNode" type="pak:TreeNode" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="isSuperTree" type="xsd:boolean" />
+	</xsd:complexType>
+
+	<xsd:complexType name="TreeNode">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtObjectReference">
+				<xsd:sequence>
+					<xsd:element name="superPackageRef" type="adtcore:AdtObjectReference" />
+					<xsd:element name="packageInterfaces" type="pak:PackageInterfaces" />
+				</xsd:sequence>
+				<xsd:attribute name="isEncapsulated" type="xsd:boolean" />
+				<xsd:attribute name="hasSubpackages" type="xsd:boolean" />
+				<xsd:attribute name="hasInterfaces" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:simpleType name="ABAPLanguageVersion">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="" ecore:name='Standard' />
+			<xsd:enumeration value="2" ecore:name="KeyUser" />
+			<xsd:enumeration value="5" ecore:name="CloudDevelopment" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+</xsd:schema>
+--- ENTRY: model/settings.xsd (723 bytes) ---
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:pkcs="http://www.sap.com/adt/packages/settings"
+	targetNamespace="http://www.sap.com/adt/packages/settings"
+	ecore:nsPrefix="settings" ecore:package="com.sap.adt.packages.model.settings"
+	elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<!-- Top level elements -->
+	<xsd:element name="settings" type="pkcs:PackageCheckSettings" />
+
+	<xsd:complexType name="PackageCheckSettings">
+		<xsd:attribute name="showPackageCheckErrors" type="xsd:boolean" />
+		<xsd:attribute name="ignoreReleasedObjects" type="xsd:boolean" />
+	</xsd:complexType>
+
+</xsd:schema>
+--- ENTRY: plugin.xml (9129 bytes) ---
+  /sap/bc/adt/pak/packages
+  objectType="PINF"
+  objectType="DEVC"
+  uri="http://www.sap.com/adt/packages"
+  uri="http://www.sap.com/adt/package/interfaces"
+  uri="http://www.sap.com/adt/pak/packages"
+  uri="http://www.sap.com/adt/packages/settings"
+=== JAR: com.sap.adt.ddic.enqu.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (1493 bytes) ---
+=== JAR: com.sap.adt.ddic.enqu_3.62.1.jar ===
+--- ENTRY: model/enqu.xsd (2718 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:enqu="http://www.sap.com/adt/ddic/enqu" ecore:package="com.sap.adt.ddic.enqu.model.enqu"
+	ecore:nsPrefix="enqu" targetNamespace="http://www.sap.com/adt/ddic/enqu"
+	elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="lockobject" type="enqu:LockObject" />
+
+	<xsd:complexType name="LockObject">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element name="content" type="enqu:Content" />
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Content">
+
+		<xsd:sequence>
+			<xsd:element name="allowRFC" type="xsd:boolean" />
+			<xsd:element name="primaryTable" type="enqu:LockTable" />
+			<xsd:element name="secondaryTables" type="enqu:SecondaryTables" />
+			<xsd:element name="lockParameters" type="enqu:LockParameters" />
+			<xsd:element name="lockModules" type="enqu:LockModules" />
+		</xsd:sequence>
+
+	</xsd:complexType>
+
+	<xsd:complexType name="LockTable">
+		<xsd:sequence>
+			<xsd:element name="tableName" type="xsd:string" default="" />
+			<xsd:element name="lockMode" type="xsd:string" default="" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="SecondaryTables">
+		<xsd:sequence>
+			<xsd:element name="secondaryTable" type="enqu:LockTable"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="LockParameter">
+		<xsd:sequence>
+			<xsd:element name="parameterWanted" type="xsd:boolean" />
+			<xsd:element name="parameterName" type="xsd:string"
+				default="" />
+			<xsd:element name="tableName" type="xsd:string" default="" />
+			<xsd:element name="fieldName" type="xsd:string" default="" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="LockParameters">
+		<xsd:sequence>
+			<xsd:element name="lockParameter" type="enqu:LockParameter"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="LockModules">
+		<xsd:sequence>
+			<xsd:element name="lockModule" type="enqu:LockModule"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="LockModule">
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtObjectReference">
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+</xsd:schema>
+
+--- ENTRY: model/enqu.ecore (16192 bytes) ---
+--- ENTRY: plugin.xml (3073 bytes) ---
+  objectType="ENQU"
+  uri="http://www.sap.com/adt/ddic/enqu"
+=== JAR: com.sap.adt.ddic.view.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (1520 bytes) ---
+=== JAR: com.sap.adt.ddic.view_3.62.1.jar ===
+--- ENTRY: plugin.xml (2235 bytes) ---
+  uri="http://www.sap.com/adt/ddic/view"
+  /sap/bc/adt/ddic/views/

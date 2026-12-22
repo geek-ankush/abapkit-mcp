@@ -1,0 +1,516 @@
+=== GENERIC OBJECT WIZARDS (53) ===
+AIFD/TYP => com.sap.adt.genericobjecttypes.ui.aifd.internal.wizards.DeploymentScenarioWizard
+AIFI/TYP => com.sap.adt.genericobjecttypes.ui.aifi.internal.wizards.ApplicationInterfaceWizard
+AIFN/TYP => com.sap.adt.genericobjecttypes.ui.aifn.internal.wizards.NamespaceWizard
+AIFR/TYP => com.sap.adt.genericobjecttypes.ui.aifr.internal.wizards.RecipientWizard
+AOBJ/TYP => com.sap.adt.genericobjecttypes.ui.aobj.internal.wizards.ArchivingObjectWizard
+APIC/TYP => com.sap.adt.genericobjecttypes.ui.apic.internal.wizards.ApiCatalogWizard
+APLO/TYP => com.sap.adt.genericobjecttypes.ui.aplo.internal.wizards.ApplicationLogObjectWizard
+APOB/TYP => com.sap.adt.genericobjecttypes.ui.apob.internal.wizards.ApplicationObjectWizard
+BGQC/TYP => com.sap.adt.genericobjecttypes.ui.bgqc.internal.wizards.BackgroundProcessingContextWizard
+CDBO => com.sap.adt.genericobjecttypes.ui.cdbo.internal.wizards.CustomerDataBrowserObjectWizard
+CHDO/CHD => com.sap.adt.genericobjecttypes.ui.chdo.internal.wizards.ChangeDocumentObjectWizard
+COTA/TYP => com.sap.adt.genericobjecttypes.ui.cota.internal.wizards.CommunicationTargetWizard
+CSNM/TYP => com.sap.adt.genericobjecttypes.ui.csnm.internal.wizards.CoreSchemaNotationModelWizard
+DCAT/TYP => com.sap.adt.genericobjecttypes.ui.dcat.internal.wizards.DataCategoryWizard
+DESD/TYP => com.sap.adt.genericobjecttypes.ui.desd.internal.wizards.LogicalExternalSchemaWizard
+DMON => com.sap.adt.genericobjecttypes.ui.dmon.internal.wizards.AbapDaemonWizard
+DOBJ/DST => com.sap.adt.genericobjecttypes.ui.dobj.internal.wizards.DataDestructionObjectWizard
+DSFI/SFI => com.sap.adt.genericobjecttypes.ui.dsfi.internal.wizards.ScalarFunctionImplementationReferenceWizard
+EDCC/TYP => com.sap.adt.genericobjecttypes.ui.edcc.internal.wizards.ConsistencyScenarioWizard
+EDCK/TYP => com.sap.adt.genericobjecttypes.ui.edck.internal.wizards.ConsistencyCheckWizard
+EDCR/TYP => com.sap.adt.genericobjecttypes.ui.edcr.internal.wizards.RepresentationTypeWizard
+EVTB/EVB => com.sap.adt.genericobjecttypes.ui.evtb.internal.wizards.EventBindingWizard
+EVTO/EVO => com.sap.adt.genericobjecttypes.ui.evto.internal.wizards.EventObjectWizard
+GSMP => com.sap.adt.genericobjecttypes.ui.gsmp.internal.wizards.MetricProviderWizard
+HTTP => com.sap.adt.genericobjecttypes.ui.http.internal.wizards.HttpServiceWizard
+ILMB/IRM => com.sap.adt.genericobjecttypes.ui.ilmb.internal.wizards.IlmObjectWizard
+INTM/INM => com.sap.adt.genericobjecttypes.ui.intm.internal.wizards.IntelligentScenarioModelWizard
+INTS/INS => com.sap.adt.genericobjecttypes.ui.ints.internal.wizards.IntelligentScenarioWizard
+NONT/NOT => com.sap.adt.genericobjecttypes.ui.nont.internal.wizards.SapObjectNodeTypeWizard
+NROB/NRO => com.sap.adt.genericobjecttypes.ui.nrob.internal.wizards.NumberRangeObjectWizard
+NTTA/TYP => com.sap.adt.genericobjecttypes.ui.ntta.internal.wizards.NoteTypeAssignmentWizard
+NTTY/TYP => com.sap.adt.genericobjecttypes.ui.ntty.internal.wizards.NoteTypeWizard
+PCFN/PCF => com.sap.adt.genericobjecttypes.ui.pcfn.internal.wizards.PredefinedFieldWizard
+RONT/ROT => com.sap.adt.genericobjecttypes.ui.ront.internal.wizards.SapObjectTypeWizard
+RVBC/TYP => com.sap.adt.genericobjecttypes.ui.rvbc.internal.wizards.ReviewBookletWizard
+SAIA/TYP => com.sap.adt.genericobjecttypes.ui.saia.internal.wizards.IdeActionWizard
+SAJC => com.sap.adt.genericobjecttypes.ui.sajc.internal.wizards.ApplicationJobCatalogWizard
+SAJT => com.sap.adt.genericobjecttypes.ui.sajt.internal.wizards.ApplicationJobTemplateWizard
+SCP1/BCS => com.sap.adt.genericobjecttypes.ui.scp1.internal.wizards.BusinessConfigurationSetWizard
+SFPF/5F => com.sap.adt.genericobjecttypes.ui.sfpf.internal.wizards.FormWizard
+SIAD => com.sap.adt.genericobjecttypes.ui.siad.internal.wizards.BusinessRoleTemplLaunchpadSpaceTemplAssignmentWizard
+SITO/TYP => com.sap.adt.genericobjecttypes.ui.sito.internal.wizards.SituationObjectWizard
+SMBC/TYP => com.sap.adt.genericobjecttypes.ui.smbc.internal.wizards.BusinessConfigurationMaintenanceObjectWizard
+SMTG => com.sap.adt.genericobjecttypes.ui.smtg.internal.wizards.EmailTemplateWizard
+SPRV/TYP => com.sap.adt.genericobjecttypes.ui.sprv.internal.wizards.SoapProviderModelWizard
+SUCO/TYP => com.sap.adt.genericobjecttypes.ui.suco.internal.wizards.AuthorizationDefaultVariantWizard
+SWCR/TYP => com.sap.adt.genericobjecttypes.ui.swcr.internal.wizards.SoftwareComponentRelationsWizard
+TABL/DTI => com.sap.adt.genericobjecttypes.ui.tabldti.internal.wizards.TableIndexWizard
+TRAN/T => com.sap.adt.genericobjecttypes.ui.tran.internal.wizards.TransactionWizard
+UIAD/TYP => com.sap.adt.genericobjecttypes.ui.uiad.internal.wizards.LaunchpadAppDescriptorItemWizard
+UIPG/TYP => com.sap.adt.genericobjecttypes.ui.uipg.internal.wizards.LaunchpadPageTemplateWizard
+UIST/TOP => com.sap.adt.genericobjecttypes.ui.uist.internal.wizards.LaunchpadSpaceTemplateWizard
+XINX/DTX => com.sap.adt.genericobjecttypes.ui.xinx.internal.wizards.ExtensionIndexWizard
+
+=== com.sap.adt.blues.core.ui.wizards.GenericCreationUtil ===
+
+public class com.sap.adt.blues.core.ui.wizards.GenericCreationUtil {
+  private static final java.lang.String UTF_8;
+  private static final java.lang.String ENCODING_BASE64;
+  private com.sap.adt.blues.core.ui.wizards.WizardGenericUIConfiguration genericUIConfiguration;
+  private java.lang.String contentType;
+         1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+  public com.sap.adt.blues.core.ui.wizards.GenericCreationUtil();
+         1: invokestatic  #30                 // Method com/sap/adt/genericrenderer/ui/GenericFormUIApi.getGenericFormU
+IInstance:()Lcom/sap/adt/genericrenderer/ui/IGenericFormUI;
+         4: invokespecial #36                 // Method "<init>":(Lcom/sap/adt/genericrenderer/ui/IGenericFormUI;)V
+  public void init(org.eclipse.core.resources.IProject, java.lang.String, 
+com.sap.adt.tools.core.model.adtcore.IAdtPackageReference, java.lang.String);
+         3: putfield      #40                 // Field contentType:Ljava/lang/String;
+        16: invokespecial #44                 // Method com/sap/adt/blues/core/ui/wizards/WizardGenericUIConfiguration.
+"<init>":(Lorg/eclipse/core/resources/IProject;Ljava/lang/String;Lcom/sap/adt/tools/core/model/adtcore/IAdtPackageRefer
+ence;Ljava/lang/String;)V
+  public void setEditingDomain(org.eclipse.emf.edit.domain.EditingDomain);
+         5: invokevirtual #55                 // Method com/sap/adt/blues/core/ui/wizards/WizardGenericUIConfiguration.
+setEditingDomain:(Lorg/eclipse/emf/edit/domain/EditingDomain;)V
+  public void setDataBindingContext(org.eclipse.emf.databinding.EMFDataBindingContext);
+         5: invokevirtual #61                 // Method com/sap/adt/blues/core/ui/wizards/WizardGenericUIConfiguration.
+setDatabindingContext:(Lorg/eclipse/emf/databinding/EMFDataBindingContext;)V
+  public boolean hasDataBindingContext();
+         4: invokevirtual #68                 // Method com/sap/adt/blues/core/ui/wizards/WizardGenericUIConfiguration.
+getDataBindingContext:()Lorg/eclipse/emf/databinding/EMFDataBindingContext;
+  public com.sap.adt.genericrenderer.ui.IGenericUIConfiguration getGenericUIConfiguration();
+  public java.lang.String writeContentToJson(org.eclipse.emf.ecore.EObject);
+         2: invokestatic  #77                 // Method 
+com/sap/adt/util/jsontoemf/JsonAffEmfModelUtil.serializeContent:(Lorg/eclipse/emf/ecore/EObject;Z)Ljava/lang/String;
+  public void createControlsForGenericCreation(org.eclipse.swt.widgets.Composite, org.eclipse.emf.ecore.EClass);
+        10: invokeinterface #87,  4           // InterfaceMethod com/sap/adt/genericrenderer/ui/IGenericFormUI.createCo
+ntrols:(Lorg/eclipse/swt/widgets/Composite;Lorg/eclipse/emf/ecore/EClass;Lcom/sap/adt/genericrenderer/ui/IGenericUIConf
+iguration;)V
+  public void createBindingsForGenericCreation(com.sap.adt.tools.core.model.adtcore.IAdtMainObject, 
+org.eclipse.emf.ecore.EObject);
+        10: invokeinterface #99,  2           // InterfaceMethod 
+com/sap/adt/genericrenderer/ui/IGenericFormUI.setInput:(Ljava/lang/Object;)V
+        20: invokevirtual #68                 // Method com/sap/adt/blues/core/ui/wizards/WizardGenericUIConfiguration.
+getDataBindingContext:()Lorg/eclipse/emf/databinding/EMFDataBindingContext;
+        25: invokevirtual #103                // Method bindJsonContentIntoSource:(Lorg/eclipse/core/databinding/DataBi
+ndingContext;Lcom/sap/adt/tools/core/model/adtcore/IAdtMainObject;Lorg/eclipse/emf/ecore/EObject;)V
+  public void dispose();
+         4: invokeinterface #111,  1          // InterfaceMethod 
+com/sap/adt/genericrenderer/ui/IGenericFormUI.dispose:()V
+  private void bindJsonContentIntoSource(org.eclipse.core.databinding.DataBindingContext, 
+com.sap.adt.tools.core.model.adtcore.IAdtMainObject, org.eclipse.emf.ecore.EObject);
+         6: getstatic     #115                // Field 
+com/sap/adt/blues/core/model/IBlueSourceFactory.eINSTANCE:Lcom/sap/adt/blues/core/model/IBlueSourceFactory;
+         9: invokeinterface #121,  1          // InterfaceMethod com/sap/adt/blues/core/model/IBlueSourceFactory.create
+AdditionalCreationProperties:()Lcom/sap/adt/blues/core/model/IAdditionalCreationProperties;
+        16: getstatic     #125                // Field 
+com/sap/adt/tools/core/model/adtcore/IAdtCoreFactory.eINSTANCE:Lcom/sap/adt/tools/core/model/adtcore/IAdtCoreFactory;
+        19: invokeinterface #130,  1          // InterfaceMethod com/sap/adt/tools/core/model/adtcore/IAdtCoreFactory.c
+reateAdtContent:()Lcom/sap/adt/tools/core/model/adtcore/IAdtContent;
+        29: getfield      #40                 // Field contentType:Ljava/lang/String;
+        32: invokeinterface #134,  2          // InterfaceMethod 
+com/sap/adt/tools/core/model/adtcore/IAdtContent.setType:(Ljava/lang/String;)V
+        41: invokevirtual #140                // Method 
+setBackendDataIntoContent:(Lorg/eclipse/emf/ecore/EObject;Lcom/sap/adt/tools/core/model/adtcore/IAdtContent;)V
+        48: invokeinterface #144,  2          // InterfaceMethod com/sap/adt/blues/core/model/IAdditionalCreationProper
+ties.setContent:(Lcom/sap/adt/tools/core/model/adtcore/IAdtContent;)V
+        57: invokeinterface #150,  2          // InterfaceMethod com/sap/adt/blues/core/model/IBlueSource.setAdditional
+CreationProperties:(Lcom/sap/adt/blues/core/model/IAdditionalCreationProperties;)V
+        63: invokeinterface #154,  1          // InterfaceMethod 
+org/eclipse/emf/ecore/EObject.eAdapters:()Lorg/eclipse/emf/common/util/EList;
+        76: invokespecial #162                // Method com/sap/adt/blues/core/ui/wizards/GenericCreationUtil$1."<init>
+":(Lcom/sap/adt/blues/core/ui/wizards/GenericCreationUtil;Lorg/eclipse/emf/ecore/EObject;Lcom/sap/adt/tools/core/model/
+adtcore/IAdtContent;)V
+        79: invokeinterface #165,  2          // InterfaceMethod 
+org/eclipse/emf/common/util/EList.add:(Ljava/lang/Object;)Z
+  private void setBackendDataIntoContent(org.eclipse.emf.ecore.EObject, 
+com.sap.adt.tools.core.model.adtcore.IAdtContent);
+         2: invokevirtual #178                // Method 
+writeContentToJson:(Lorg/eclipse/emf/ecore/EObject;)Ljava/lang/String;
+         7: invokestatic  #180                // Method java/util/Base64.getEncoder:()Ljava/util/Base64$Encoder;
+        11: ldc           #8                  // String UTF-8
+        13: invokevirtual #186                // Method java/lang/String.getBytes:(Ljava/lang/String;)[B
+        16: invokevirtual #192                // Method java/util/Base64$Encoder.encodeToString:([B)Ljava/lang/String;
+        19: invokeinterface #198,  2          // InterfaceMethod 
+com/sap/adt/tools/core/model/adtcore/IAdtContent.setValue:(Ljava/lang/String;)V
+        25: ldc           #11                 // String base64
+        27: invokeinterface #201,  2          // InterfaceMethod 
+com/sap/adt/tools/core/model/adtcore/IAdtContent.setEncoding:(Ljava/lang/String;)V
+        38: invokeinterface #198,  2          // InterfaceMethod 
+com/sap/adt/tools/core/model/adtcore/IAdtContent.setValue:(Ljava/lang/String;)V
+        45: invokeinterface #201,  2          // InterfaceMethod 
+com/sap/adt/tools/core/model/adtcore/IAdtContent.setEncoding:(Ljava/lang/String;)V
+  public void setFocusInAdditionalControls();
+         4: invokeinterface #208,  1          // InterfaceMethod 
+com/sap/adt/genericrenderer/ui/IGenericFormUI.setFocus:()V
+
+
+
+
+=== com.sap.adt.blues.core.genericui.ServerDrivenUiContentTypeUtil ===
+
+public class com.sap.adt.blues.core.genericui.ServerDrivenUiContentTypeUtil {
+  private static final java.lang.String FALLBACK_INPUT_CONTENT_TYPE;
+  private static final java.util.Map<java.lang.String, java.lang.String> RESULT_TO_INPUT_CONTENT_TYPE;
+  static {};
+         0: ldc           #19                 // String application/vnd.sap.adt.serverdriven.valuehelp.result.v1+xml
+         2: ldc           #21                 // String application/vnd.sap.adt.serverdriven.valuehelp.input.v1+xml
+         4: invokestatic  #23                 // InterfaceMethod 
+java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+         7: putstatic     #29                 // Field RESULT_TO_INPUT_CONTENT_TYPE:Ljava/util/Map;
+  public com.sap.adt.blues.core.genericui.ServerDrivenUiContentTypeUtil();
+         1: invokespecial #34                 // Method java/lang/Object."<init>":()V
+  public static java.lang.String negotiateSchemaContentType(java.lang.String) throws 
+com.sap.adt.compatibility.exceptions.OutDatedClientException;
+         0: ldc           #43                 // String application/vnd.sap.adt.serverdriven.schema.v1+json
+         2: invokestatic  #45                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+         8: invokestatic  #50                 // Method 
+negotiateContentType:(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+  public static java.lang.String negotiateConfigurationContentType(java.lang.String) throws 
+com.sap.adt.compatibility.exceptions.OutDatedClientException;
+         0: ldc           #60                 // String application/vnd.sap.adt.serverdriven.configuration.v1+json
+         2: invokestatic  #45                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+         8: invokestatic  #50                 // Method 
+negotiateContentType:(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+  public static java.lang.String negotiateContentContentType(java.lang.String) throws 
+com.sap.adt.compatibility.exceptions.OutDatedClientException;
+         0: ldc           #63                 // String application/vnd.sap.adt.serverdriven.content.v1+json
+         2: invokestatic  #45                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+         8: invokestatic  #50                 // Method 
+negotiateContentType:(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+  public static java.lang.String negotiateValueHelpResultContentType(java.lang.String) throws 
+com.sap.adt.compatibility.exceptions.OutDatedClientException;
+         0: ldc           #19                 // String application/vnd.sap.adt.serverdriven.valuehelp.result.v1+xml
+         2: invokestatic  #45                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+         8: invokestatic  #50                 // Method 
+negotiateContentType:(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+  public static java.lang.String getLatestSchemaContentType(java.lang.String);
+         0: ldc           #43                 // String application/vnd.sap.adt.serverdriven.schema.v1+json
+         3: invokestatic  #68                 // Method 
+buildFrameworkContentType:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  public static java.lang.String getLatestConfigurationContentType(java.lang.String);
+         0: ldc           #60                 // String application/vnd.sap.adt.serverdriven.configuration.v1+json
+         3: invokestatic  #68                 // Method 
+buildFrameworkContentType:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  public static java.lang.String getLatestContentContentType(java.lang.String);
+         0: ldc           #63                 // String application/vnd.sap.adt.serverdriven.content.v1+json
+         3: invokestatic  #68                 // Method 
+buildFrameworkContentType:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  public static java.lang.String getValueHelpInputContentType(java.lang.String);
+         1: invokestatic  #76                 // Method getBaseContentType:(Ljava/lang/String;)Ljava/lang/String;
+         5: getstatic     #29                 // Field RESULT_TO_INPUT_CONTENT_TYPE:Ljava/util/Map;
+         9: ldc           #8                  // String application/json
+        11: invokeinterface #79,  3           // InterfaceMethod 
+java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        16: checkcast     #83                 // class java/lang/String
+  private static java.lang.String buildFrameworkContentType(java.lang.String, java.lang.String);
+         2: invokedynamic #86,  0             // InvokeDynamic 
+#0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  private static java.lang.String negotiateContentType(java.lang.String, java.util.List<java.lang.String>);
+         1: invokestatic  #76                 // Method getBaseContentType:(Ljava/lang/String;)Ljava/lang/String;
+         7: invokeinterface #90,  2           // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+        19: invokestatic  #94                 // Method 
+getMessage:(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+        29: invokespecial #97                 // Method 
+com/sap/adt/compatibility/exceptions/OutDatedClientException."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+  private static java.lang.String getBaseContentType(java.lang.String);
+         1: ldc           #102                // String ;
+         3: invokevirtual #104                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+  private static java.lang.String getMessage(java.lang.String, java.util.List<java.lang.String>);
+         0: ldc           #108                // String Content type %s is not supported, supported types: %s
+        14: invokevirtual #110                // Method 
+java/lang/String.formatted:([Ljava/lang/Object;)Ljava/lang/String;
+
+
+
+
+=== com.sap.adt.blues.core.objecttype.adapter.creation.BlueObjectCreationValidationUtil ===
+
+public class com.sap.adt.blues.core.objecttype.adapter.creation.BlueObjectCreationValidationUtil {
+  private static final java.lang.String PACKAGE_NAME_BINDING;
+  public com.sap.adt.blues.core.objecttype.adapter.creation.BlueObjectCreationValidationUtil();
+         1: invokespecial #13                 // Method java/lang/Object."<init>":()V
+  public org.eclipse.core.runtime.IStatus 
+validate(com.sap.adt.tools.core.objecttype.adapter.creation.AbstractObjectPropertiesFieldGroupAdapter$DiscoveryKey, 
+com.sap.adt.tools.core.objecttype.creationadapter.DefaultObjectProperties, org.eclipse.core.resources.IProject, 
+org.eclipse.core.runtime.IProgressMonitor);
+         5: invokevirtual #21                 // Method validatePackage:(Lcom/sap/adt/tools/core/objecttype/creationada
+pter/DefaultObjectProperties;Lorg/eclipse/core/resources/IProject;Lorg/eclipse/core/runtime/IProgressMonitor;)Lorg/ecli
+pse/core/runtime/IStatus;
+        12: invokeinterface #25,  1           // InterfaceMethod org/eclipse/core/runtime/IStatus.isOK:()Z
+        29: invokevirtual #31                 // Method validateName:(Lcom/sap/adt/tools/core/objecttype/adapter/creati
+on/AbstractObjectPropertiesFieldGroupAdapter$DiscoveryKey;Lcom/sap/adt/tools/core/objecttype/creationadapter/DefaultObj
+ectProperties;Lorg/eclipse/core/resources/IProject;Lorg/eclipse/core/runtime/IProgressMonitor;)Lorg/eclipse/core/runtim
+e/IStatus;
+  public org.eclipse.core.runtime.IStatus 
+validatePackage(com.sap.adt.tools.core.objecttype.creationadapter.DefaultObjectProperties, 
+org.eclipse.core.resources.IProject, org.eclipse.core.runtime.IProgressMonitor);
+         4: invokespecial #47                 // Method 
+com/sap/adt/ris/search/objectcreation/util/AdtObjectCreationPackageValidationUtil."<init>":()V
+        10: invokevirtual #48                 // Method com/sap/adt/ris/search/objectcreation/util/AdtObjectCreationPac
+kageValidationUtil.packageCheck:(Lcom/sap/adt/tools/core/objecttype/creationadapter/DefaultObjectProperties;Lorg/eclips
+e/core/resources/IProject;Lorg/eclipse/core/runtime/IProgressMonitor;)Lorg/eclipse/core/runtime/IStatus;
+  protected org.eclipse.core.runtime.IStatus validateName(com.sap.adt.tools.core.objecttype.adapter.creation.AbstractOb
+jectPropertiesFieldGroupAdapter$DiscoveryKey, 
+com.sap.adt.tools.core.objecttype.creationadapter.DefaultObjectProperties, org.eclipse.core.resources.IProject, 
+org.eclipse.core.runtime.IProgressMonitor);
+         1: ldc           #51                 // class com/sap/adt/tools/core/project/IAbapProject
+         3: invokeinterface #53,  2           // InterfaceMethod 
+org/eclipse/core/resources/IProject.getAdapter:(Ljava/lang/Class;)Ljava/lang/Object;
+        11: invokeinterface #59,  1           // InterfaceMethod 
+com/sap/adt/tools/core/project/IAbapProject.getDestinationId:()Ljava/lang/String;
+        18: invokestatic  #63                 // Method 
+com/sap/adt/blues/core/plugin/BluesCorePlugin.getDefault:()Lcom/sap/adt/blues/core/plugin/IBluesCorePlugin;
+        23: invokeinterface #69,  2           // InterfaceMethod com/sap/adt/blues/core/plugin/IBluesCorePlugin.createC
+heckNameService:(Ljava/lang/String;)Lcom/sap/adt/blues/core/check/ICheckNameService;
+        32: getfield      #75                 // Field 
+com/sap/adt/tools/core/objecttype/creationadapter/DefaultObjectProperties.packageName:Ljava/lang/String;
+        35: invokevirtual #79                 // Method 
+getQueryParameters:(Ljava/lang/String;)[Lcom/sap/adt/communication/resources/IQueryParameter;
+        41: invokevirtual #83                 // Method com/sap/adt/tools/core/objecttype/adapter/creation/AbstractObje
+ctPropertiesFieldGroupAdapter$DiscoveryKey.scheme:()Ljava/lang/String;
+        47: getstatic     #88                 // Field 
+org/eclipse/core/runtime/Status.OK_STATUS:Lorg/eclipse/core/runtime/IStatus;
+        54: getfield      #93                 // Field 
+com/sap/adt/tools/core/objecttype/creationadapter/DefaultObjectProperties.name:Ljava/lang/String;
+        58: getfield      #96                 // Field 
+com/sap/adt/tools/core/objecttype/creationadapter/DefaultObjectProperties.description:Ljava/lang/String;
+        64: invokevirtual #83                 // Method com/sap/adt/tools/core/objecttype/adapter/creation/AbstractObje
+ctPropertiesFieldGroupAdapter$DiscoveryKey.scheme:()Ljava/lang/String;
+        68: invokevirtual #99                 // Method com/sap/adt/tools/core/objecttype/adapter/creation/AbstractObje
+ctPropertiesFieldGroupAdapter$DiscoveryKey.term:()Ljava/lang/String;
+        75: invokeinterface #102,  8          // InterfaceMethod com/sap/adt/blues/core/check/ICheckNameService.check:(
+Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/eclipse/core/runtime/IPr
+ogressMonitor;[Lcom/sap/adt/communication/resources/IQueryParameter;)Lorg/eclipse/core/runtime/IStatus;
+  protected com.sap.adt.communication.resources.IQueryParameter[] getQueryParameters(java.lang.String);
+         4: invokespecial #118                // Method java/util/ArrayList."<init>":()V
+        17: ldc           #8                  // String packageName
+        20: invokespecial #121                // Method 
+com/sap/adt/communication/resources/QueryParameter."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+        23: invokeinterface #124,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        30: invokedynamic #130,  0            // InvokeDynamic #0:apply:()Ljava/util/function/IntFunction;
+        35: invokeinterface #134,  2          // InterfaceMethod 
+java/util/List.toArray:(Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+  private static com.sap.adt.communication.resources.IQueryParameter[] lambda$0(int);
+
+
+
+
+=== com.sap.adt.blues.core.objecttype.adapter.creation.ServerDrivenObjectCreationModelDrivenHandler ===
+
+  static final java.lang.String METADATA;
+  private static final java.lang.String UI_MODEL_EXTENSION;
+  private static final java.lang.String PATH_PREFIX;
+  private static final java.lang.String FIELD_NAME;
+  private static final java.lang.String FIELD_DESCRIPTION;
+  private static final java.lang.String FIELD_PACKAGE_NAME;
+  private static final java.lang.String METADATA_PATH_PREFIX;
+  private static final java.lang.String JSON_KEY_SECTIONS;
+  private static final java.lang.String JSON_KEY_PROPERTIES;
+  private static final java.lang.String JSON_KEY_ADDITIONAL_PROPERTIES;
+  private static final java.lang.String CONTEXT_KEY_PACKAGE;
+  private static final java.util.Map<java.lang.String, java.lang.String> CLIENT_TO_ABAP_PATH;
+  private final org.eclipse.core.resources.IProject project;
+  private final java.lang.String globalWorkbenchType;
+  private java.lang.Boolean genericCreationSupported;
+  static {};
+         0: ldc           #52                 // String $.name
+         2: ldc           #54                 // String $.metadata.name
+         4: ldc           #56                 // String $.description
+         6: ldc           #58                 // String $.metadata.description
+         8: ldc           #60                 // String $.packageName
+        10: ldc           #62                 // String $.metadata.package
+        12: invokestatic  #64                 // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;
+Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+        15: putstatic     #70                 // Field CLIENT_TO_ABAP_PATH:Ljava/util/Map;
+  com.sap.adt.blues.core.objecttype.adapter.creation.ServerDrivenObjectCreationModelDrivenHandler(com.sap.adt.tools.cor
+e.objecttype.creationadapter.IAdtObjectCreationAdapter<com.sap.adt.blues.core.objecttype.adapter.creation.ServerDrivenO
+bjectProperties>, org.eclipse.core.resources.IProject, java.lang.String);
+         2: invokespecial #77                 // Method com/sap/adt/tools/core/objecttype/adapter/creation/AdtObjectCre
+ationModelDrivenHandler."<init>":(Lcom/sap/adt/tools/core/objecttype/creationadapter/IAdtObjectCreationAdapter;)V
+        12: putfield      #82                 // Field globalWorkbenchType:Ljava/lang/String;
+  public com.sap.adt.tools.core.objecttype.creationadapter.IAdtObjectCreationModelDrivenHandler$SideEffectsResult<com.s
+ap.adt.blues.core.objecttype.adapter.creation.ServerDrivenObjectProperties> runSideEffects(com.sap.adt.tools.core.objec
+ttype.creationadapter.AdapterSideEffectParams<com.sap.adt.blues.core.objecttype.adapter.creation.ServerDrivenObjectProp
+erties>, org.eclipse.core.runtime.IProgressMonitor);
+         3: invokevirtual #93                 // Method shouldCallServer:(Lcom/sap/adt/tools/core/objecttype/creationad
+apter/AdapterSideEffectParams;Lorg/eclipse/core/runtime/IProgressMonitor;)Z
+        12: invokespecial #97                 // Method com/sap/adt/tools/core/objecttype/adapter/creation/AdtObjectCre
+ationModelDrivenHandler.runSideEffects:(Lcom/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams;Lorg
+/eclipse/core/runtime/IProgressMonitor;)Lcom/sap/adt/tools/core/objecttype/creationadapter/IAdtObjectCreationModelDrive
+nHandler$SideEffectsResult;
+        17: invokevirtual #99                 // Method isGenericCreationSupported:()Z
+        26: invokespecial #97                 // Method com/sap/adt/tools/core/objecttype/adapter/creation/AdtObjectCre
+ationModelDrivenHandler.runSideEffects:(Lcom/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams;Lorg
+/eclipse/core/runtime/IProgressMonitor;)Lcom/sap/adt/tools/core/objecttype/creationadapter/IAdtObjectCreationModelDrive
+nHandler$SideEffectsResult;
+        33: invokevirtual #103                // Method callServer:(Lcom/sap/adt/tools/core/objecttype/creationadapter/
+AdapterSideEffectParams;Lorg/eclipse/core/runtime/IProgressMonitor;)Lcom/sap/adt/tools/core/objecttype/creationadapter/
+IAdtObjectCreationModelDrivenHandler$SideEffectsResult;
+        39: invokevirtual #106                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        42: invokestatic  #112                // Method 
+com/sap/adt/logging/AdtLogging.getLogger:(Ljava/lang/Class;)Lcom/sap/adt/logging/IAdtLogger;
+        47: getfield      #82                 // Field globalWorkbenchType:Ljava/lang/String;
+        50: invokedynamic #118,  0            // InvokeDynamic 
+#0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        59: invokeinterface #122,  4          // InterfaceMethod 
+com/sap/adt/logging/IAdtLogger.warning:(Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+        67: invokespecial #97                 // Method com/sap/adt/tools/core/objecttype/adapter/creation/AdtObjectCre
+ationModelDrivenHandler.runSideEffects:(Lcom/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams;Lorg
+/eclipse/core/runtime/IProgressMonitor;)Lcom/sap/adt/tools/core/objecttype/creationadapter/IAdtObjectCreationModelDrive
+nHandler$SideEffectsResult;
+  private boolean shouldCallServer(com.sap.adt.tools.core.objecttype.creationadapter.AdapterSideEffectParams<com.sap.ad
+t.blues.core.objecttype.adapter.creation.ServerDrivenObjectProperties>, org.eclipse.core.runtime.IProgressMonitor);
+         1: invokevirtual #139                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.determination:()Ljava/lang/String;
+         8: invokevirtual #145                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.featureControl:()Ljava/lang/String;
+        17: invokevirtual #148                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.path:()Ljava/lang/String;
+        20: invokestatic  #151                // Method isAdditionalPropertiesPath:(Ljava/lang/String;)Z
+        29: invokevirtual #155                // Method 
+getFieldGroup:()Lcom/sap/adt/blues/core/objecttype/adapter/creation/ServerDrivenPropertiesFieldGroup;
+        33: invokevirtual #148                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.path:()Ljava/lang/String;
+        36: invokevirtual #159                // Method com/sap/adt/blues/core/objecttype/adapter/creation/ServerDriven
+PropertiesFieldGroup.hasServerSideEffectForPath:(Ljava/lang/String;)Z
+  static boolean isAdditionalPropertiesPath(java.lang.String);
+         7: ldc           #14                 // String $.
+         9: invokevirtual #164                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        17: invokevirtual #169                // Method java/lang/String.substring:(I)Ljava/lang/String;
+        26: ldc           #17                 // String name
+        28: invokevirtual #173                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        35: ldc           #20                 // String description
+        37: invokevirtual #173                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        44: ldc           #23                 // String packageName
+        46: invokevirtual #173                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        53: ldc           #26                 // String metadata.
+        55: invokevirtual #164                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+  private com.sap.adt.blues.core.objecttype.adapter.creation.ServerDrivenPropertiesFieldGroup<com.sap.adt.blues.core.ob
+jecttype.adapter.creation.ServerDrivenObjectProperties> getFieldGroup();
+         1: invokevirtual #179                // Method 
+getAdapter:()Lcom/sap/adt/tools/core/objecttype/creationadapter/IAdtObjectCreationAdapter;
+         9: invokevirtual #185                // Method com/sap/adt/blues/core/objecttype/adapter/creation/ServerDriven
+ObjectCreationAdapter.getFieldGroupAdapters:()Ljava/util/Map;
+  static java.lang.String toAbapPath(java.lang.String);
+         0: getstatic     #70                 // Field CLIENT_TO_ABAP_PATH:Ljava/util/Map;
+         5: invokeinterface #196,  3          // InterfaceMethod 
+java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #165                // class java/lang/String
+  private com.sap.adt.tools.core.objecttype.creationadapter.IAdtObjectCreationModelDrivenHandler$SideEffectsResult<com.
+sap.adt.blues.core.objecttype.adapter.creation.ServerDrivenObjectProperties> callServer(com.sap.adt.tools.core.objectty
+pe.creationadapter.AdapterSideEffectParams<com.sap.adt.blues.core.objecttype.adapter.creation.ServerDrivenObjectPropert
+ies>, org.eclipse.core.runtime.IProgressMonitor);
+         3: invokespecial #201                // Method com/sap/adt/tools/core/objecttype/adapter/creation/AdtObjectCre
+ationModelDrivenHandler.runSideEffectsDetermination:(Lcom/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffe
+ctParams;Lorg/eclipse/core/runtime/IProgressMonitor;)Lcom/sap/adt/tools/core/objecttype/creationadapter/DefaultObjectPr
+operties;
+        14: invokespecial #209                // Method 
+com/sap/adt/blues/core/objecttype/adapter/creation/ServerDrivenObjectModelBuilder."<init>":()V
+        18: invokevirtual #211                // Method com/sap/adt/blues/core/objecttype/adapter/creation/ServerDriven
+ObjectModelBuilder.buildCreationContentJson:(Lcom/sap/adt/blues/core/objecttype/adapter/creation/ServerDrivenObjectProp
+erties;)Ljava/lang/String;
+        27: getfield      #215                // Field 
+com/sap/adt/blues/core/objecttype/adapter/creation/ServerDrivenObjectProperties.packageName:Ljava/lang/String;
+        33: getstatic     #217                // Field com/sap/adt/tools/core/model/genericui/IGenericUIFactory.eINSTAN
+CE:Lcom/sap/adt/tools/core/model/genericui/IGenericUIFactory;
+        36: invokeinterface #223,  1          // InterfaceMethod com/sap/adt/tools/core/model/genericui/IGenericUIFacto
+ry.createContext:()Lcom/sap/adt/tools/core/model/genericui/IContext;
+        45: invokeinterface #227,  1          // InterfaceMethod 
+com/sap/adt/tools/core/model/genericui/IContext.getContextEntries:()Lorg/eclipse/emf/common/util/EMap;
+        50: ldc           #38                 // String PACKAGE
+        53: getfield      #215                // Field 
+com/sap/adt/blues/core/objecttype/adapter/creation/ServerDrivenObjectProperties.packageName:Ljava/lang/String;
+        56: invokeinterface #233,  3          // InterfaceMethod 
+org/eclipse/emf/common/util/EMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        62: getstatic     #238                // Field 
+com/sap/adt/util/uimodel/IUiModelFactory.eINSTANCE:Lcom/sap/adt/util/uimodel/IUiModelFactory;
+        65: invokeinterface #243,  1          // InterfaceMethod 
+com/sap/adt/util/uimodel/IUiModelFactory.createSideEffectEvent:()Lcom/sap/adt/util/uimodel/ISideEffectEvent;
+        73: invokevirtual #139                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.determination:()Ljava/lang/String;
+        82: invokevirtual #139                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.determination:()Ljava/lang/String;
+        85: invokestatic  #247                // Method com/sap/adt/util/uimodel/SideEffectDetermination.get:(Ljava/lan
+g/String;)Lcom/sap/adt/util/uimodel/SideEffectDetermination;
+        88: invokeinterface #253,  2          // InterfaceMethod 
+com/sap/adt/util/uimodel/ISideEffectEvent.setDetermination:(Lcom/sap/adt/util/uimodel/SideEffectDetermination;)V
+        94: invokevirtual #145                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.featureControl:()Ljava/lang/String;
+       103: invokevirtual #145                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.featureControl:()Ljava/lang/String;
+       106: invokestatic  #259                // Method com/sap/adt/util/uimodel/SideEffectFeatureControl.get:(Ljava/la
+ng/String;)Lcom/sap/adt/util/uimodel/SideEffectFeatureControl;
+       109: invokeinterface #264,  2          // InterfaceMethod 
+com/sap/adt/util/uimodel/ISideEffectEvent.setFeatureControl:(Lcom/sap/adt/util/uimodel/SideEffectFeatureControl;)V
+       127: getfield      #82                 // Field globalWorkbenchType:Ljava/lang/String;
+       131: getfield      #215                // Field 
+com/sap/adt/blues/core/objecttype/adapter/creation/ServerDrivenObjectProperties.packageName:Ljava/lang/String;
+       135: invokevirtual #155                // Method 
+getFieldGroup:()Lcom/sap/adt/blues/core/objecttype/adapter/creation/ServerDrivenPropertiesFieldGroup;
+       138: invokevirtual #272                // Method 
+com/sap/adt/blues/core/objecttype/adapter/creation/ServerDrivenPropertiesFieldGroup.getContentType:()Ljava/lang/String;
+       141: invokespecial #275                // Method com/sap/adt/blues/core/wizard/DataProviderGenericWizard."<init>
+":(Lorg/eclipse/core/resources/IProject;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+       144: invokespecial #278                // Method 
+com/sap/adt/genericrenderer/dataprovider/EventHandler."<init>":(Lcom/sap/adt/tools/core/dataprovider/IDataProvider;)V
+       156: invokevirtual #148                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.path:()Ljava/lang/String;
+       159: invokestatic  #281                // Method toAbapPath:(Ljava/lang/String;)Ljava/lang/String;
+       166: invokevirtual #283                // Method com/sap/adt/genericrenderer/dataprovider/EventHandler.runSideEf
+fect:(Lcom/sap/adt/util/uimodel/ISideEffectEvent;Ljava/lang/String;Ljava/lang/String;ZLorg/eclipse/core/runtime/IProgre
+ssMonitor;Lcom/sap/adt/tools/core/model/genericui/IContext;)Lcom/sap/adt/tools/core/model/sideeffects/ISideeffectResult
+;
+       179: invokespecial #97                 // Method com/sap/adt/tools/core/objecttype/adapter/creation/AdtObjectCre
+ationModelDrivenHandler.runSideEffects:(Lcom/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams;Lorg
+/eclipse/core/runtime/IProgressMonitor;)Lcom/sap/adt/tools/core/objecttype/creationadapter/IAdtObjectCreationModelDrive
+nHandler$SideEffectsResult;
+       187: invokevirtual #139                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.determination:()Ljava/lang/String;
+       195: invokeinterface #287,  1          // InterfaceMethod com/sap/adt/tools/core/model/sideeffects/ISideeffectRe
+sult.getModelInstance:()Lcom/sap/adt/tools/core/model/genericui/IModelInstance;
+       205: invokeinterface #287,  1          // InterfaceMethod com/sap/adt/tools/core/model/sideeffects/ISideeffectRe
+sult.getModelInstance:()Lcom/sap/adt/tools/core/model/genericui/IModelInstance;
+       210: invokeinterface #293,  1          // InterfaceMethod 
+com/sap/adt/tools/core/model/genericui/IModelInstance.getSource:()Lcom/sap/adt/tools/core/model/genericui/ISource;
+       220: invokeinterface #287,  1          // InterfaceMethod com/sap/adt/tools/core/model/sideeffects/ISideeffectRe
+sult.getModelInstance:()Lcom/sap/adt/tools/core/model/genericui/IModelInstance;
+       225: invokeinterface #293,  1          // InterfaceMethod 
+com/sap/adt/tools/core/model/genericui/IModelInstance.getSource:()Lcom/sap/adt/tools/core/model/genericui/ISource;
+       230: invokeinterface #299,  1          // InterfaceMethod 
+com/sap/adt/tools/core/model/genericui/ISource.getContent:()Lcom/sap/adt/tools/core/model/adtcore/IAdtContent;
+       235: invokeinterface #305,  1          // InterfaceMethod 
+com/sap/adt/tools/core/model/adtcore/IAdtContent.getDecodedContent:()Ljava/lang/String;
+       245: invokestatic  #310                // Method parseServerDeterminationContent:(Ljava/lang/String;Lcom/sap/adt
+/blues/core/objecttype/adapter/creation/ServerDrivenObjectProperties;)Lcom/sap/adt/blues/core/objecttype/adapter/creati
+on/ServerDrivenObjectProperties;
+       255: invokeinterface #314,  1          // InterfaceMethod com/sap/adt/tools/core/model/sideeffects/ISideeffectRe
+sult.getFeatureControl:()Lcom/sap/adt/tools/core/model/sideeffects/IFeatureControl;
+       265: invokeinterface #314,  1          // InterfaceMethod com/sap/adt/tools/core/model/sideeffects/ISideeffectRe
+sult.getFeatureControl:()Lcom/sap/adt/tools/core/model/sideeffects/IFeatureControl;
+       270: invokeinterface #318,  1          // InterfaceMethod com/sap/adt/tools/core/model/sideeffects/IFeatureContr
+ol.getContent:()Lcom/sap/adt/tools/core/model/adtcore/IAdtContent;
+       280: invokeinterface #314,  1          // InterfaceMethod com/sap/adt/tools/core/model/sideeffects/ISideeffectRe
+sult.getFeatureControl:()Lcom/sap/adt/tools/core/model/sideeffects/IFeatureControl;
+       285: invokeinterface #318,  1          // InterfaceMethod com/sap/adt/tools/core/model/sideeffects/IFeatureContr
+ol.getContent:()Lcom/sap/adt/tools/core/model/adtcore/IAdtContent;
+       290: invokeinterface #305,  1          // InterfaceMethod 
+com/sap/adt/tools/core/model/adtcore/IAdtContent.getDecodedContent:()Ljava/lang/String;
+       304: invokevirtual #321                // Method java/lang/String.isBlank:()Z
+       312: ldc           #29                 // String sections
+       314: invokevirtual #324                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+       323: invokevirtual #328                // Method getFallbackFieldGroupSections:(Lcom/sap/adt/tools/core/objectty
+pe/creationadapter/AdapterSideEffectParams;Lorg/eclipse/core/runtime/IProgressMonitor;)[Lcom/sap/adt/tools/core/objectt
+ype/creationadapter/FieldGroupSection;
+       343: invokevirtual #332                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/FieldGroupSection.fieldGroupName:()Ljava/lang/String;
+       349: ldc_w         #337                // String
+       367: invokevirtual #339                // Method 
+com/sap/adt/tools/core/objecttype/creationadapter/AdapterSideEffectParams.fieldGroup:()Ljava/lang/Integer;
+       372: invokespecial #343                // Method com/sap/adt/tools/core/objecttype/creationadapter/FieldGroupSec
+tion."<init>":(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+
+
+

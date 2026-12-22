@@ -1,0 +1,2058 @@
+=== JAR: com.sap.adt.cds.ddl_3.62.1.jar ===
+--- ENTRY: com/sap/adt/cds/ddl/internal/templates/templates.xml (10095 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<templates>
+
+<template
+		name="defineViewEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineViewEntity"
+		description="%template_defineViewEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.view.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ${ddl_source_name} as select from ${data_source_name}
+{
+	${data_source_elements}${cursor}
+}</template>
+
+<template
+		name="defineRootViewEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineRootViewEntity"
+		description="%template_defineRootViewEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.view.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define root view entity ${ddl_source_name} as select from ${data_source_name}
+composition of ${target_data_source_name} as ${_association_name}
+{
+	${data_source_elements}${cursor}
+	${_association_name} // Make association public
+}</template>
+
+<template
+		name="defineViewEntityWithToParentAssociation"
+		id="com.sap.adt.cds.ddl.ui.template.defineViewEntityWithParentAssociation"
+		description="%template_defineViewEntityWithToParentAssociation_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.view.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ${ddl_source_name} as select from ${data_source_name}
+association to parent ${target_data_source_name} as ${_association_name}
+	on $$projection.${element_name} = ${_association_name}.${target_element_name}
+{
+	${data_source_elements}${cursor}
+	${_association_name} // Make association public
+}</template>
+
+<template
+		name="defineView"
+		id="com.sap.adt.cds.ddl.ui.template.defineView"
+		description="%template_defineView_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.view.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AbapCatalog.sqlViewName: '${sql_view_name}'
+@AbapCatalog.compiler.compareFilter: true
+@AbapCatalog.preserveKey: true
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define view ${ddl_source_name_editable} as select from ${data_source_name}
+{
+	${data_source_elements}${cursor}
+}</template>
+
+<template
+		name="defineProjectionView"
+		id="com.sap.adt.cds.ddl.ui.template.defineProjectionView"
+		description="%template_defineProjectionView_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.projectionview.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ${ddl_source_name} as projection on ${data_source_name}
+{
+	${data_source_elements}${cursor}
+}</template>
+<template
+		name="defineAnalyticalProjectionView"
+		id="com.sap.adt.cds.ddl.ui.template.defineAnalyticalProjectionView"
+		description="%template_defineAnalyticalProjectionView_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.projectionview.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_ALLOWED
+@EndUserText.label: '${ddl_source_description}'
+@ObjectModel.modelingPattern: #ANALYTICAL_QUERY
+@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]
+define transient view entity ${ddl_source_name}
+provider contract analytical_query
+as projection on ${data_source_name}
+{
+	${data_source_elements}${cursor}
+}</template>
+
+<template
+		name="extendViewEntity"
+		id="com.sap.adt.cds.ddl.ui.template.extendViewEntity"
+		description="%template_extendViewEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.extend.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">extend view entity ${view_name} with {
+	${base_data_source_name}.${element_name}
+}</template>
+
+<template
+		name="extendView"
+		id="com.sap.adt.cds.ddl.ui.template.extendView"
+		description="%template_extendView_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.extend.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AbapCatalog.sqlViewAppendName: '${sql_view_append_name}'
+@EndUserText.label: '${ddl_source_description}'
+extend view ${view_name} with ${ddl_source_name_editable}
+{
+	${base_data_source_name}.${element_name}
+}</template>
+
+<template
+		name="defineTableFunctionWithParameters"
+		id="com.sap.adt.cds.ddl.ui.template.defineTableFunctionWithParamteres"
+		description="%template_defineTableFunctionWithParameters_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.tablefunction.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@EndUserText.label: '${ddl_source_description}'
+define table function ${ddl_source_name_editable}
+with parameters ${parameter_name} : ${parameter_type}
+returns {
+  ${client_element_name} : abap.clnt;
+  ${element_name} : ${element_type};
+  ${cursor}
+}
+implemented by method ${class_name}=>${method_name};</template>
+
+<template
+		name="defineAbstractEntityWithParameters"
+		id="com.sap.adt.cds.ddl.ui.template.defineAbstractEntityWithParameters"
+		description="%template_defineAbstractEntityWithParameters_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.abstractentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@EndUserText.label: '${ddl_source_description}'
+define abstract entity ${ddl_source_name}
+  with parameters ${parameter_name} : ${parameter_type}
+{
+    ${element_name} : ${element_type};
+    ${cursor}
+}</template>
+
+<template
+		name="extendAbstractEntity"
+		id="com.sap.adt.cds.ddl.ui.template.extendAbstractEntity"
+		description="%template_extendAbstractEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.extend.abstractEntity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">extend abstract entity ${entity_name} with
+{
+    ${element_name} : ${element_type};
+}</template>
+
+<template
+		name="defineHierarchy"
+		id="com.sap.adt.cds.ddl.ui.template.defineHierarchy"
+		description="%template_defineHierarchy_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.hierarchy.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+define hierarchy ${ddl_source_name}
+  as parent child hierarchy (
+    source ${data_source_name}
+    child to parent association ${_association_name}
+    start where ${element_name} = ${value}
+    siblings order by ${order_by_element_name}
+  )
+{
+    ${element_name}
+    ${cursor}
+}</template>
+
+<template
+		name="defineCustomEntityWithParameters"
+		id="com.sap.adt.cds.ddl.ui.template.defineCustomEntityWithParameters"
+		description="%template_defineCustomEntityWithParameters_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.customentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@EndUserText.label: '${ddl_source_description}'
+define custom entity ${ddl_source_name}
+ with parameters ${parameter_name} : ${parameter_type}
+{
+  key ${key_element_name} : ${key_element_type};
+  ${element_name} : ${element_type};
+  ${cursor}
+}</template>
+
+<template
+		name="extendCustomEntity"
+		id="com.sap.adt.cds.ddl.ui.template.extendCustomEntity"
+		description="%template_extendCustomEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.extend.customEntity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">extend custom entity ${entity_name} with
+{
+    ${element_name} : ${element_type};
+}</template>
+
+<template
+		name="defineExternalEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineExternalEntity"
+		description="%template_defineExternalEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.externalentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+define external entity ${ddl_source_name} external name ${external_entity_name}
+{
+  key ${key_element_name} : ${key_element_type} external name ${key_element_external_name};
+      ${element_name}     : ${element_type}     external name ${element_external_name};
+      ${cursor}
+} with federated data
+  provided at runtime</template>
+
+<template
+		name="defineStaticExternalEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineStaticExternalEntity"
+		description="%template_defineStaticExternalEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.externalentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+define external entity ${ddl_source_name} external name ${external_entity_name}
+{
+  key ${key_element_name} : ${key_element_type} external name ${key_element_external_name};
+      ${element_name}     : ${element_type}     external name ${element_external_name};
+      ${cursor}
+} with federated data
+  provided by ${logical_external_schema} </template>
+
+<template
+		name="defineTableEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineTableEntity"
+		description="%template_defineTableEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.tableentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@ClientHandling.type: #CLIENT_DEPENDENT
+@AbapCatalog.deliveryClass: #APPLICATION_DATA
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+define table entity ${ddl_source_name}
+{
+  key ${key_element_name} : ${key_element_type};
+      ${element_name}     : ${element_type};
+      ${cursor}
+}</template>
+
+</templates>
+
+--- ENTRY: ddlsources.xsd (2059 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:abapsource="http://www.sap.com/adt/abapsource"
+	xmlns:ddl="http://www.sap.com/adt/ddic/ddlsources" 
+	targetNamespace="http://www.sap.com/adt/ddic/ddlsources"
+	ecore:nsPrefix="ddl" 
+	ecore:package="com.sap.adt.cds.ddl.model.ddlsources"
+	elementFormDefault="qualified" 
+	attributeFormDefault="qualified" xmlns:Q1="http://www.w3.org/2005/Atom">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for CDS DDL Source
+			Author: SAP SE
+			Copyright (c) 2016 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="ddlSource" type="ddl:DdlSource"/>
+
+	<xsd:complexType name="DdlSource">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				CDS DDL source
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="ddl:CdsSource">				
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:element name="cdsSource" type="ddl:CdsSource"/>
+	<xsd:complexType name="CdsSource">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				CDS source
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceMainObject">
+				<xsd:attribute name="source_origin" type="xsd:string"></xsd:attribute>
+				<xsd:attribute name="source_origin_description" type="xsd:string"></xsd:attribute>
+				<xsd:attribute name="source_type" type="xsd:string"></xsd:attribute>
+				<xsd:attribute name="source_type_description" type="xsd:string"></xsd:attribute>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	
+</xsd:schema>
+
+--- ENTRY: plugin.xml (6416 bytes) ---
+  /sap/bc/adt/ddic/ddl/sources
+  /sap/bc/adt/ddic/ddl/sources/.+
+  /sap/bc/adt/ddic/ddl/[%\w_/]+/source/main#name=.+
+  objectType="DDLS"
+=== JAR: com.sap.adt.cds.ddl.ui_3.62.1.jar ===
+--- ENTRY: templates/templates.xml (10095 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<templates>
+
+<template
+		name="defineViewEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineViewEntity"
+		description="%template_defineViewEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.view.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ${ddl_source_name} as select from ${data_source_name}
+{
+	${data_source_elements}${cursor}
+}</template>
+
+<template
+		name="defineRootViewEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineRootViewEntity"
+		description="%template_defineRootViewEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.view.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define root view entity ${ddl_source_name} as select from ${data_source_name}
+composition of ${target_data_source_name} as ${_association_name}
+{
+	${data_source_elements}${cursor}
+	${_association_name} // Make association public
+}</template>
+
+<template
+		name="defineViewEntityWithToParentAssociation"
+		id="com.sap.adt.cds.ddl.ui.template.defineViewEntityWithParentAssociation"
+		description="%template_defineViewEntityWithToParentAssociation_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.view.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ${ddl_source_name} as select from ${data_source_name}
+association to parent ${target_data_source_name} as ${_association_name}
+	on $$projection.${element_name} = ${_association_name}.${target_element_name}
+{
+	${data_source_elements}${cursor}
+	${_association_name} // Make association public
+}</template>
+
+<template
+		name="defineView"
+		id="com.sap.adt.cds.ddl.ui.template.defineView"
+		description="%template_defineView_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.view.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AbapCatalog.sqlViewName: '${sql_view_name}'
+@AbapCatalog.compiler.compareFilter: true
+@AbapCatalog.preserveKey: true
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define view ${ddl_source_name_editable} as select from ${data_source_name}
+{
+	${data_source_elements}${cursor}
+}</template>
+
+<template
+		name="defineProjectionView"
+		id="com.sap.adt.cds.ddl.ui.template.defineProjectionView"
+		description="%template_defineProjectionView_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.projectionview.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+@Metadata.ignorePropagatedAnnotations: true
+define view entity ${ddl_source_name} as projection on ${data_source_name}
+{
+	${data_source_elements}${cursor}
+}</template>
+<template
+		name="defineAnalyticalProjectionView"
+		id="com.sap.adt.cds.ddl.ui.template.defineAnalyticalProjectionView"
+		description="%template_defineAnalyticalProjectionView_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.projectionview.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_ALLOWED
+@EndUserText.label: '${ddl_source_description}'
+@ObjectModel.modelingPattern: #ANALYTICAL_QUERY
+@ObjectModel.supportedCapabilities: [#ANALYTICAL_QUERY]
+define transient view entity ${ddl_source_name}
+provider contract analytical_query
+as projection on ${data_source_name}
+{
+	${data_source_elements}${cursor}
+}</template>
+
+<template
+		name="extendViewEntity"
+		id="com.sap.adt.cds.ddl.ui.template.extendViewEntity"
+		description="%template_extendViewEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.extend.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">extend view entity ${view_name} with {
+	${base_data_source_name}.${element_name}
+}</template>
+
+<template
+		name="extendView"
+		id="com.sap.adt.cds.ddl.ui.template.extendView"
+		description="%template_extendView_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.extend.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AbapCatalog.sqlViewAppendName: '${sql_view_append_name}'
+@EndUserText.label: '${ddl_source_description}'
+extend view ${view_name} with ${ddl_source_name_editable}
+{
+	${base_data_source_name}.${element_name}
+}</template>
+
+<template
+		name="defineTableFunctionWithParameters"
+		id="com.sap.adt.cds.ddl.ui.template.defineTableFunctionWithParamteres"
+		description="%template_defineTableFunctionWithParameters_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.tablefunction.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@EndUserText.label: '${ddl_source_description}'
+define table function ${ddl_source_name_editable}
+with parameters ${parameter_name} : ${parameter_type}
+returns {
+  ${client_element_name} : abap.clnt;
+  ${element_name} : ${element_type};
+  ${cursor}
+}
+implemented by method ${class_name}=>${method_name};</template>
+
+<template
+		name="defineAbstractEntityWithParameters"
+		id="com.sap.adt.cds.ddl.ui.template.defineAbstractEntityWithParameters"
+		description="%template_defineAbstractEntityWithParameters_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.abstractentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@EndUserText.label: '${ddl_source_description}'
+define abstract entity ${ddl_source_name}
+  with parameters ${parameter_name} : ${parameter_type}
+{
+    ${element_name} : ${element_type};
+    ${cursor}
+}</template>
+
+<template
+		name="extendAbstractEntity"
+		id="com.sap.adt.cds.ddl.ui.template.extendAbstractEntity"
+		description="%template_extendAbstractEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.extend.abstractEntity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">extend abstract entity ${entity_name} with
+{
+    ${element_name} : ${element_type};
+}</template>
+
+<template
+		name="defineHierarchy"
+		id="com.sap.adt.cds.ddl.ui.template.defineHierarchy"
+		description="%template_defineHierarchy_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.hierarchy.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+define hierarchy ${ddl_source_name}
+  as parent child hierarchy (
+    source ${data_source_name}
+    child to parent association ${_association_name}
+    start where ${element_name} = ${value}
+    siblings order by ${order_by_element_name}
+  )
+{
+    ${element_name}
+    ${cursor}
+}</template>
+
+<template
+		name="defineCustomEntityWithParameters"
+		id="com.sap.adt.cds.ddl.ui.template.defineCustomEntityWithParameters"
+		description="%template_defineCustomEntityWithParameters_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.customentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@EndUserText.label: '${ddl_source_description}'
+define custom entity ${ddl_source_name}
+ with parameters ${parameter_name} : ${parameter_type}
+{
+  key ${key_element_name} : ${key_element_type};
+  ${element_name} : ${element_type};
+  ${cursor}
+}</template>
+
+<template
+		name="extendCustomEntity"
+		id="com.sap.adt.cds.ddl.ui.template.extendCustomEntity"
+		description="%template_extendCustomEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.extend.customEntity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">extend custom entity ${entity_name} with
+{
+    ${element_name} : ${element_type};
+}</template>
+
+<template
+		name="defineExternalEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineExternalEntity"
+		description="%template_defineExternalEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.externalentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+define external entity ${ddl_source_name} external name ${external_entity_name}
+{
+  key ${key_element_name} : ${key_element_type} external name ${key_element_external_name};
+      ${element_name}     : ${element_type}     external name ${element_external_name};
+      ${cursor}
+} with federated data
+  provided at runtime</template>
+
+<template
+		name="defineStaticExternalEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineStaticExternalEntity"
+		description="%template_defineStaticExternalEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.externalentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+define external entity ${ddl_source_name} external name ${external_entity_name}
+{
+  key ${key_element_name} : ${key_element_type} external name ${key_element_external_name};
+      ${element_name}     : ${element_type}     external name ${element_external_name};
+      ${cursor}
+} with federated data
+  provided by ${logical_external_schema} </template>
+
+<template
+		name="defineTableEntity"
+		id="com.sap.adt.cds.ddl.ui.template.defineTableEntity"
+		description="%template_defineTableEntity_xmit"
+		context="com.sap.adt.cds.ddl.ui.template.context.type.tableentity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@ClientHandling.type: #CLIENT_DEPENDENT
+@AbapCatalog.deliveryClass: #APPLICATION_DATA
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '${ddl_source_description}'
+define table entity ${ddl_source_name}
+{
+  key ${key_element_name} : ${key_element_type};
+      ${element_name}     : ${element_type};
+      ${cursor}
+}</template>
+
+</templates>
+
+=== JAR: com.sap.adt.cds.behaviordefinition.ui_3.62.1.jar ===
+--- ENTRY: templates/templates.xml (441 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<templates>
+<template
+		name="defineBehaviorFor"
+		id="com.sap.adt.cds.behaviordefinition.ui.template.defineBehaviorFor"
+		description="%template_defineBehaviorFor_xmit"
+		context="com.sap.adt.cds.behaviordefinition.ui.template.context.type.bdef"
+		autoinsert="true"
+		deleted="false"
+		enabled="true">define behavior for ${entity} alias ${alias} {
+	${cursor}
+}
+</template>
+</templates>
+--- ENTRY: plugin.xml (13788 bytes) ---
+=== JAR: com.sap.adt.cds.behaviordefinition_3.62.1.jar ===
+--- ENTRY: plugin.xml (6551 bytes) ---
+  objectType="BDEF"
+=== JAR: com.sap.adt.cds.ddlx.ui_3.62.1.jar ===
+--- ENTRY: templates/templates.xml (1729 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<templates>
+
+<template
+		name="annotateEntity"
+		id="com.sap.adt.cds.ddlx.ui.template.annotateEntity"
+		description="%template_annotateEntity_xmit"
+		context="com.sap.adt.cds.ddlx.ui.template.context.type.annotateEntity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@Metadata.layer: ${layer}
+annotate entity ${entity_name}
+	with 
+{
+	${element_name};
+	${cursor}
+}</template>
+
+<template
+		name="annotateEntityWithParameters"
+		id="com.sap.adt.cds.ddlx.ui.template.annotateEntityWithParameters"
+		description="%template_annotateEntityWithParameters_xmit"
+		context="com.sap.adt.cds.ddlx.ui.template.context.type.annotateEntity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@Metadata.layer: ${layer}
+annotate entity ${entity_name}
+	with parameters
+		${parameter_name}
+{
+	${element_name};
+	${cursor}
+}</template>
+
+<template
+		name="annotateView"
+		id="com.sap.adt.cds.ddlx.ui.template.annotateView"
+		description="%template_annotateView_xmit"
+		context="com.sap.adt.cds.ddlx.ui.template.context.type.annotateView.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@Metadata.layer: ${layer}
+annotate view ${view_name}
+	with 
+{
+	${element_name};
+	${cursor}
+}</template>
+
+<template
+		name="annotateViewWithParameters"
+		id="com.sap.adt.cds.ddlx.ui.template.annotateViewWithParameters"
+		description="%template_annotateViewWithParameters_xmit"
+		context="com.sap.adt.cds.ddlx.ui.template.context.type.annotateView.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@Metadata.layer: ${layer}
+annotate view ${view_name}
+	with parameters
+		${parameter_name}
+{
+	${element_name};
+	${cursor}
+}</template>
+
+</templates>
+
+--- ENTRY: plugin.xml (14431 bytes) ---
+  objectType="com.sap.adt.cds.ddlx"
+=== JAR: com.sap.adt.cds.ddlx_3.62.1.jar ===
+--- ENTRY: com/sap/adt/cds/ddlx/internal/templates/templates.xml (670 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Non-UI templates used for VS Code creation wizard (IAdtObjectCreationAdapter#generateTemplateContent).
+     Keep in sync with the Eclipse UI templates in com.sap.adt.cds.ddlx.ui/templates/templates.xml. -->
+<templates>
+<template
+		name="annotateEntity"
+		id="com.sap.adt.cds.ddlx.template.annotateEntity"
+		description="%template_annotateEntity_xmit"
+		context="com.sap.adt.cds.ddlx.ui.template.context.type.annotateEntity.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@Metadata.layer: ${layer}
+annotate entity ${entity_name}
+	with 
+{
+	${element_name};
+	${cursor}
+}</template>
+</templates>
+
+--- ENTRY: plugin.xml (4481 bytes) ---
+  objectType="com.sap.adt.cds.ddlx"
+  /sap/bc/adt/ddic/ddlx/sources/[%\w_/]+/source/main#name=.+
+  /sap/bc/adt/ddic/ddlx/sources/.+
+  objectType="DDLX"
+=== JAR: com.sap.adt.cds.dcl.ui_3.62.1.jar ===
+--- ENTRY: templates/templates.xml (3962 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<templates>
+<template autoinsert="false"
+		id="com.sap.adt.cds.dcl.ui.template.defineSimpleConditionsRole"  
+		context="com.sap.adt.cds.dcl.ui.template.context.type.dcl.creation"
+		deleted="false" description="%template_defineSimpleConditionsRole_xmit" enabled="true"
+		name="defineRoleWithSimpleConditions">@EndUserText.label: '${dcl_source_description}'
+@MappingRole: true
+define role ${dcl_source_name} {
+	grant
+		select
+			on
+				${cds_entity}
+					where
+						${entity_element_1} = '${literal_value}'
+						or ${entity_element_2} = aspect user;
+						${cursor}
+}</template>
+<template autoinsert="false"
+		id="com.sap.adt.cds.dcl.ui.template.definePFCGAspectRole" 
+		context="com.sap.adt.cds.dcl.ui.template.context.type.dcl.creation"
+		deleted="false" description="%template_definePFCGAspectRole_xmit" 
+		enabled="true"
+		name="defineRoleWithPFCGAspect">@EndUserText.label: '${dcl_source_description}'
+@MappingRole: true
+define role ${dcl_source_name} {
+	grant 
+		select
+			on
+				${cds_entity}
+					where
+						(${entity_element_1}, ${entity_element_2}) = aspect pfcg_auth(${authorization_object}, ${authorization_field_1}, ${authorization_field_2}, ${filter_field_1} = '${filter_value_1}');
+						${cursor}
+}</template>
+<template autoinsert="false"
+		id="com.sap.adt.cds.dcl.ui.template.defineInheritedRole" 
+		context="com.sap.adt.cds.dcl.ui.template.context.type.dcl.creation"
+		deleted="false" description="%template_defineInheritedRole_xmit"
+		enabled="true"
+		name="defineRoleWithInheritedConditions">@EndUserText.label: '${dcl_source_description}'
+@MappingRole: true
+define role ${dcl_source_name} {
+	grant
+		select
+			on
+				${cds_entity}
+					where
+						inheriting conditions from entity ${cds_source_entity};
+						${cursor}
+}</template>
+<template autoinsert="false"
+		id="com.sap.adt.cds.dcl.ui.template.defineGenericAspectUsageRole" 
+		context="com.sap.adt.cds.dcl.ui.template.context.type.dcl.creation"
+		deleted="false" description="%template_defineGenericAspectUsageRole_xmit"
+		enabled="true"
+		name="defineRoleWithGenericAspect">@EndUserText.label: '${dcl_source_description}'
+@MappingRole: true
+define role ${dcl_source_name} {
+	grant
+		select
+			on
+				${cds_entity}
+					where
+						(${entity_element_1}, ${entity_element_2}) = aspect ${aspect_name};
+						${cursor}	
+}</template>
+<template autoinsert="false"
+		id="com.sap.adt.cds.dcl.ui.template.defineGenericAspectDefinitionAccesspolicy" 
+		context="com.sap.adt.cds.dcl.ui.template.context.type.dcl.creation"
+		deleted="false" description="%template_defineGenericAspectDefinitionAccesspolicy_xmit"
+		enabled="true"
+		name="defineGenericAspect">define accesspolicy ${dcl_source_name} {
+	@EndUserText.label: '${dcl_source_description}'
+	define aspect ${dcl_source_name} as
+		select from ${cds_entity} with user element ${user_element}
+			{
+				${entity_element_1},
+				${entity_element_2} bypass when = '${bypass_value}'
+			}
+			${cursor}
+}</template>
+<template autoinsert="false"
+		id="com.sap.adt.cds.dcl.ui.template.defineUnrestrictedAccessRole" 
+		context="com.sap.adt.cds.dcl.ui.template.context.type.dcl.creation"
+		deleted="false" description="%template_defineUnrestrictedAccessRole_xmit"
+		enabled="true"
+		name="defineRoleWithUnrestrictedAccess">@EndUserText.label: '${dcl_source_description}'
+@MappingRole: true
+define role ${dcl_source_name} {
+	grant
+		select
+			on
+				${cds_entity}; 
+				${cursor}
+}</template>
+<template autoinsert="false"
+		id="com.sap.adt.cds.dcl.ui.template.definePrivilegedAcessRole" 
+		context="com.sap.adt.cds.dcl.ui.template.context.type.dcl.creation"
+		deleted="false" description="%template_definePrivilegedAccessOnlyRole_xmit"
+		enabled="true"
+		name="defineRoleWithPrivilegedAccess">@EndUserText.label: '${dcl_source_description}'
+@MappingRole: true
+define role ${dcl_source_name} {
+	grant
+		select
+			on
+				${cds_entity}
+					where
+						false;
+						${cursor}
+}</template>
+</templates>
+--- ENTRY: plugin.xml (5356 bytes) ---
+=== JAR: com.sap.adt.cds.dcl_3.62.1.jar ===
+--- ENTRY: dclsources.xsd (1399 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:abapsource="http://www.sap.com/adt/abapsource" xmlns:dcl="http://www.sap.com/adt/acm/dclsources"
+	targetNamespace="http://www.sap.com/adt/acm/dclsources"
+	ecore:nsPrefix="dcl" ecore:package="com.sap.adt.cds.dcl.model.dclsources"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:Q1="http://www.w3.org/2005/Atom">
+
+	<xsd:import namespace="http://www.sap.com/adt/core"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/abapsource"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for
+			CDS DCL Source
+			Author: SAP AG
+			Copyright (c) 2009 by SAP AG
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="dclSource" type="dcl:DclSource" />
+
+	<xsd:complexType name="DclSource">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				CDS DCL source
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceMainObject">
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>
+
+--- ENTRY: plugin.xml (4775 bytes) ---
+  /sap/bc/adt/acm/dcl/sources/.+
+  /sap/bc/adt/acm/dcl/sources
+  objectType="DCLS"
+=== JAR: com.sap.adt.cds.srvd.ui_3.62.1.jar ===
+--- ENTRY: templates/templates.xml (848 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<templates>
+
+<template
+		name="defineService"
+		id="com.sap.adt.cds.srvd.ui.template.defineService"
+		description="%template_defineService_xmit"
+		context="com.sap.adt.cds.srvd.ui.template.context.type.srvd.service.definition.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">@EndUserText.label: '${source_description}'
+define service ${source_name}
+{
+	expose ${entity_name};
+	${cursor}
+}</template>
+
+<template
+		name="extendService"
+		id="com.sap.adt.cds.srvd.ui.template.extendService"
+		description="%template_extendService_xmit"
+		context="com.sap.adt.cds.srvd.ui.template.context.type.srvd.service.extend.creation"
+		autoinsert="false"
+		deleted="false"
+		enabled="true">extend service ${service_name} with
+{
+	expose ${entity_name};
+	${cursor}
+}</template>
+ 
+</templates>
+
+--- ENTRY: plugin.xml (8653 bytes) ---
+=== JAR: com.sap.adt.cds.srvd_3.62.1.jar ===
+--- ENTRY: model/srvdsources.xsd (1733 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema targetNamespace="http://www.sap.com/adt/ddic/srvdsources"
+	ecore:nsPrefix="srvd" ecore:package="com.sap.adt.cds.srvd.model.srvdsources"
+	elementFormDefault="qualified" attributeFormDefault="qualified" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:adtcore="http://www.sap.com/adt/core" xmlns:abapsource="http://www.sap.com/adt/abapsource" xmlns:Q1="http://www.w3.org/2005/Atom" xmlns:srvd="http://www.sap.com/adt/ddic/srvdsources">
+
+	<xsd:import namespace="http://www.sap.com/adt/core"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/abapsource"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			CDS Annotation Definition Source
+			Author: SAP SE
+			Copyright (c) 2016 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="srvdSource" type="srvd:SrvdSource" />
+
+	<xsd:complexType name="SrvdSource">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Service Definition Source
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceMainObject">
+				<xsd:attribute name="sourceOrigin" type="xsd:string"></xsd:attribute>
+				<xsd:attribute name="sourceOriginDescription" type="xsd:string"></xsd:attribute>
+				<xsd:attribute name="srvdSourceType" type="xsd:string"></xsd:attribute>
+				<xsd:attribute name="srvdSourceTypeDescription" type="xsd:string"></xsd:attribute>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>
+
+--- ENTRY: plugin.xml (4551 bytes) ---
+  /sap/bc/adt/ddic/srvd/sources
+  /sap/bc/adt/ddic/srvd/sources/.+
+  objectType="SRVD"
+=== JAR: com.sap.adt.cds.servicebinding.ui_3.62.1.jar ===
+--- ENTRY: plugin.xml (4690 bytes) ---
+=== JAR: com.sap.adt.cds.servicebinding_3.62.1.jar ===
+--- ENTRY: model/odatav2testclass.xsd (1239 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema
+	xmlns:this="http:///adt.tools.cds_com.sap.adt.cds.servicebinding/model/odatav2testclass.xsd"
+	xmlns:tc="http://www.sap.com/categories/testclass"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.sap.com/categories/odatav2/testclass"
+	xmlns:odatav2tc="http://www.sap.com/categories/odatav2/testclass"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	ecore:package="com.sap.adt.cds.odatav2testclass.model"
+	ecore:nsPrefix="odatav2testclass">
+
+
+	<xsd:import
+		namespace="http://www.sap.com/categories/testclass"
+		schemaLocation="testclass.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en"> Service Binding
+			Author:
+			SAP SE Copyright (c) 2018 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="oDataV2TestClass"
+		type="odatav2tc:ODataV2TestClass" />
+		
+	<xsd:complexType name="ODataV2TestClass">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				ODataV2 Test Class
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="tc:TestClass" />
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>
+--- ENTRY: model/serviceinformation.xsd (2572 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema
+	xmlns:this="http:///adt.tools.cds_com.sap.adt.cds.servicebinding/model/serviceinformation.xsd"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.sap.com/categories/serviceinformation"
+	xmlns:serviceInfo="http://www.sap.com/categories/serviceinformation" ecore:package="com.sap.adt.cds.serviceinformation.model"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" ecore:nsPrefix="serviceInfo">
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Service Binding
+			Author:
+			SAP SE
+			Copyright (c) 2018 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="serviceInformation" type="serviceInfo:ServiceInformation" />
+
+
+	<xsd:complexType name="ServiceInformation">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Service
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="serviceInfo:NamedElement">
+				<xsd:sequence>
+					<xsd:element name="collection" type="serviceInfo:Collection"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+				<xsd:attribute name="version" type="xsd:integer" />
+				<xsd:attribute name="url" type="xsd:string" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Collection">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Collection
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="serviceInfo:NamedElement">
+				<xsd:sequence>
+					<xsd:element name="navigation" type="serviceInfo:Navigation"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:string" />
+				<xsd:attribute name="type" type="xsd:string" />
+				<xsd:attribute name="isRoot" type="xsd:boolean" />
+				<xsd:attribute name="isLeading" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Navigation">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Navigation
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="serviceInfo:NamedElement">
+				<xsd:attribute name="target" type="xsd:string" />
+				<xsd:attribute name="targetType" type="xsd:string" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	
+	<xsd:complexType abstract="true" name="NamedElement">
+		<xsd:attribute name="name" type="xsd:string" use="required" />
+	</xsd:complexType>
+
+</xsd:schema>
+
+--- ENTRY: model/applicationdetails.xsd (1282 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core"
+	targetNamespace="http://www.sap.com/categories/applicationdetails"
+	ecore:nsPrefix="applicationdetails"
+	xmlns:applicationdetails="http://www.sap.com/categories/applicationdetails"
+	ecore:package="com.sap.adt.cds.applicationdetails.model"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:Q1="http://www.w3.org/2005/Atom">
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			RAP based OData V2
+			SAP SE
+			Copyright (c) 2025 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+
+	<xsd:complexType name="ApplicationDetails">
+		<xsd:attribute name="applicationState"
+			type="applicationdetails:applicationState" />
+		<xsd:attribute name="applicationDescription"
+			type="xsd:string" />
+		<xsd:attribute name="applicationId" type="xsd:string" />
+	</xsd:complexType>
+
+	<xsd:simpleType name="applicationState">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="NOT_DEPLOYED" />
+			<xsd:enumeration value="QUICK_FIORI_APPLICATION" />
+			<xsd:enumeration value="FULL_DEPLOY" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+
+</xsd:schema>
+--- ENTRY: model/odatav4testclass.xsd (1236 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema
+	xmlns:this="http:///adt.tools.cds_com.sap.adt.cds.servicebinding/model/odatav4testclass.xsd"
+	xmlns:tc="http://www.sap.com/categories/testclass"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.sap.com/categories/odatav4/testclass"
+	xmlns:odatav4tc="http://www.sap.com/categories/odatav4/testclass"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	ecore:package="com.sap.adt.cds.odatav4testclass.model"
+	ecore:nsPrefix="odatav4testclass">
+	<xsd:import
+		namespace="http://www.sap.com/categories/testclass"
+		schemaLocation="testclass.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en"> Service Binding
+			Author:
+			SAP SE Copyright (c) 2018 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="oDataV4TestClass"
+		type="odatav4tc:ODataV4TestClass" />
+
+	<xsd:complexType name="ODataV4TestClass">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				ODataV4 Test Class
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="tc:TestClass" />
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>
+
+--- ENTRY: model/servicebinding.xsd (4671 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core"
+	targetNamespace="http://www.sap.com/adt/ddic/ServiceBindings"
+	ecore:nsPrefix="srvb"
+	xmlns:srvb="http://www.sap.com/adt/ddic/ServiceBindings"
+	ecore:package="com.sap.adt.cds.servicebinding.model"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:Q1="http://www.w3.org/2005/Atom">
+
+	<xsd:import namespace="http://www.sap.com/adt/core"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+
+	<xsd:import namespace="http://www.w3.org/2005/Atom"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/atom.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Service Binding
+			Author:
+			SAP SE
+			Copyright (c) 2017 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="serviceBinding"
+		type="srvb:ServiceBinding" />
+
+	<xsd:complexType name="ServiceBinding">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Service Binding
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element name="serviceDefinition"
+						type="adtcore:AdtObjectReference" minOccurs="1" maxOccurs="1" />
+					<xsd:element name="services" type="srvb:Service"
+						minOccurs="1" maxOccurs="unbounded" />
+					<xsd:element minOccurs="1" maxOccurs="1" name="binding"
+						type="srvb:Binding" />
+				</xsd:sequence>
+				<xsd:attribute name="contract" type="xsd:string" />
+				<xsd:attribute name="releaseSupported"
+					type="xsd:boolean" />
+				<xsd:attribute name="published" type="xsd:boolean" />
+				<xsd:attribute name="repair" type="xsd:boolean" />
+				<xsd:attribute name="bindingCreated"
+					type="xsd:boolean" />
+				<xsd:attribute name="allowedAction" type="xsd:string"
+					use="optional" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Service">
+		<xsd:sequence>
+			<xsd:element name="content" type="srvb:ServiceContent"
+				minOccurs="1" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="name" type="xsd:string"
+			use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="ServiceContent">
+		<xsd:sequence>
+			<xsd:element name="serviceDefinition"
+				type="adtcore:AdtObjectReference" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="bindingTypeData"
+				type="srvb:BindingTypeData" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+		<xsd:attribute name="version" type="xsd:string"
+			use="optional" />
+		<xsd:attribute name="minorVersion" type="xsd:int"
+			use="optional" />
+		<xsd:attribute name="patchVersion" type="xsd:int"
+			use="optional" />
+		<xsd:attribute name="buildVersion" type="xsd:string"
+			use="optional" />
+		<xsd:attribute name="releaseState" type="xsd:string"
+			use="optional" />
+	</xsd:complexType>
+
+	<xsd:complexType name="Binding">
+		<xsd:sequence>
+			<xsd:element name="implementation"
+				type="adtcore:AdtObjectReference" minOccurs="1" maxOccurs="1" />
+		</xsd:sequence>
+		<xsd:attribute name="type" type="xsd:string"
+			use="optional" />
+		<xsd:attribute name="version" type="xsd:string"
+			use="optional" />
+		<xsd:attribute name="category" type="xsd:string"
+			use="optional" />
+		<xsd:attribute ecore:changeable="false"
+			ecore:derived="true" ecore:transient="true" ecore:volatile="true"
+			name="calculatedType" type="xsd:string" />
+	</xsd:complexType>
+
+	<xsd:complexType name="BindingTypeData">
+		<xsd:sequence>
+			<xsd:element ref="adtcore:content"
+				minOccurs="0" maxOccurs="1" />
+			<xsd:element ref="Q1:link" minOccurs="0"
+				maxOccurs="unbounded" ecore:name="links" />
+		</xsd:sequence>
+	</xsd:complexType>
+	
+	<xsd:simpleType name="BindingType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="odataV4" />
+			<xsd:enumeration value="odataV2" />
+			<xsd:enumeration value="INA" />
+			<xsd:enumeration value="SQL1" />
+			<xsd:enumeration value="SQL" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:simpleType name="ReleaseState">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="RELEASED" />
+			<xsd:enumeration value="NOT_RELEASED" />
+			<xsd:enumeration value="DEPRECATED" />
+			<xsd:enumeration value="DECOMMISSIONED" />
+			<xsd:enumeration value="REVOKED" />
+			<xsd:enumeration value="RELEASED_KU" />
+			<xsd:enumeration value="NOT_TO_BE_RELEASED" />
+			<xsd:enumeration value="NOT_TO_BE_RELEASED_STABLE" />
+			<xsd:enumeration value="RELEASED_WITH_FEATURE_TOGGLE" />
+		</xsd:restriction>
+	</xsd:simpleType>
+</xsd:schema>
+
+--- ENTRY: model/fiorielementspreview.xsd (2495 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema
+	xmlns:this="http:///adt.tools.cds_com.sap.adt.cds.servicebinding/model/fioriElementsPreview.xsd"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.sap.com/categories/odatav2/fiorielementspreview"
+	xmlns:odatav2preview="http://www.sap.com/categories/odatav2/fiorielementspreview" ecore:package="com.sap.adt.cds.fiorielementspreview.model"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" ecore:nsPrefix="odatav2preview">
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Service Binding
+			Author:
+			SAP SE
+			Copyright (c) 2018 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="oDataV2Service" type="odatav2preview:ODataV2Service" />
+
+
+	<xsd:complexType name="ODataV2Service">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Service
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="odatav2preview:NamedElement">
+				<xsd:sequence>
+					<xsd:element name="collection" type="odatav2preview:Collection"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+				<xsd:attribute name="version" type="xsd:integer" />
+				<xsd:attribute name="url" type="xsd:string" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Collection">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Collection
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="odatav2preview:NamedElement">
+				<xsd:sequence>
+					<xsd:element name="navigation" type="odatav2preview:Navigation"
+						minOccurs="0" maxOccurs="unbounded" />
+				</xsd:sequence>
+				<xsd:attribute name="id" type="xsd:string" />
+				<xsd:attribute name="type" type="xsd:string" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="Navigation">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Navigation
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="odatav2preview:NamedElement">
+				<xsd:attribute name="target" type="xsd:string" />
+				<xsd:attribute name="targetType" type="xsd:string" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	
+	<xsd:complexType abstract="true" name="NamedElement">
+		<xsd:attribute name="name" type="xsd:string" use="required" />
+	</xsd:complexType>
+
+</xsd:schema>
+
+--- ENTRY: model/testclass.xsd (1736 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema
+	xmlns:this="http:///adt.tools.cds_com.sap.adt.cds.servicebinding/model/testclass.xsd"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.sap.com/categories/testclass"
+	xmlns:tc="http://www.sap.com/categories/testclass"
+	ecore:package="com.sap.adt.cds.testclass.model"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	ecore:nsPrefix="testclass">
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Service Binding
+			Author:
+			SAP SE
+			Copyright (c) 2018 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="testClass" type="tc:TestClass" />
+
+
+	<xsd:complexType name="TestClass">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Service
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="testElement" type="tc:TestElement"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+		<xsd:attribute name="serviceBinding" type="xsd:string" />
+		<xsd:attribute name="serviceName" type="xsd:string" />
+		<xsd:attribute name="serviceVersion" type="xsd:string" />
+	</xsd:complexType>
+
+	<xsd:complexType name="TestElement">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Test Element
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="testElementName" type="xsd:string" />
+		<xsd:attribute name="testElementType" type="tc:TestElementType" />
+	</xsd:complexType>
+	
+	<xsd:simpleType name="TestElementType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="entitySet" />
+			<xsd:enumeration value="navigation" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+</xsd:schema>
+--- ENTRY: model/odatav2.xsd (3105 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core"
+	targetNamespace="http://www.sap.com/categories/odatav2"
+	ecore:nsPrefix="odatav2"
+	xmlns:odatav2="http://www.sap.com/categories/odatav2"
+	ecore:package="com.sap.adt.cds.odatav2.model"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:serviceInfo="http://www.sap.com/categories/serviceinformation"
+	xmlns:applicationDetails="http://www.sap.com/categories/applicationdetails">
+
+	<xsd:import namespace="http://www.w3.org/2005/Atom"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/atom.xsd" />
+	<xsd:import
+		namespace="http://www.sap.com/categories/serviceinformation"
+		schemaLocation="serviceinformation.xsd" />
+		
+	<xsd:import
+		namespace="http://www.sap.com/categories/applicationdetails"
+		schemaLocation="applicationdetails.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			RAP based OData V2
+			SAP SE
+			Copyright (c) 2017 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="serviceList" type="odatav2:ServiceList" />
+
+	<xsd:complexType name="ServiceList">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Service
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="services" type="odatav2:Services"
+				minOccurs="1" maxOccurs="1" />
+			<xsd:element ref="atom:link" minOccurs="0"
+				maxOccurs="unbounded" ecore:name="links" />
+		</xsd:sequence>
+		<xsd:attribute name="publishName" type="xsd:string"
+			default="" />
+		<xsd:attribute name="published" type="xsd:boolean"
+			use="optional" default="false" />
+	</xsd:complexType>
+
+	<xsd:complexType name="Services">
+		<xsd:sequence>
+			<xsd:element name="ServiceInformation"
+				type="serviceInfo:ServiceInformation" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="ApplicationDetails"
+				type="applicationDetails:ApplicationDetails" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+		<xsd:attribute name="repositoryId" type="xsd:string" />
+		<xsd:attribute name="serviceId" type="xsd:string" />
+		<xsd:attribute name="serviceVersion" type="xsd:string" />
+		<xsd:attribute name="serviceUrl" type="xsd:string" />
+		<xsd:attribute name="annotationUrl" type="xsd:string" />
+		<xsd:attribute name="published" type="xsd:boolean"
+			use="optional" default="false" />
+		<xsd:attribute name="created" type="xsd:boolean"
+			use="optional" />
+		<xsd:attribute name="allowedAction" type="xsd:string"
+			use="optional" />
+		<xsd:attribute name="publicationMessage" type="xsd:string"
+			use="optional" />
+		<xsd:attribute name="publicationMessageType" type="xsd:string"
+			use="optional" />
+		<xsd:attribute name="deletable" type="xsd:boolean"
+			use="optional" default="false" />
+		<xsd:attribute name="deletabilityMessage"
+			type="xsd:string" use="optional" />
+		<xsd:attribute name="deletabilityMessageType"
+			type="xsd:string" use="optional" />
+	</xsd:complexType>
+</xsd:schema>
+
+--- ENTRY: model/odatav4.xsd (2717 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema xmlns:adtcore="http://www.sap.com/adt/core"
+	targetNamespace="http://www.sap.com/categories/odatav4"
+	ecore:nsPrefix="odatav4"
+	xmlns:odatav4="http://www.sap.com/categories/odatav4"
+	ecore:package="com.sap.adt.cds.odatav4.model"
+	elementFormDefault="qualified" attributeFormDefault="qualified"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:Q1="http://www.w3.org/2005/Atom"
+	xmlns:serviceInfo="http://www.sap.com/categories/serviceinformation"
+	xmlns:applicationDetails="http://www.sap.com/categories/applicationdetails">
+
+
+	<xsd:import namespace="http://www.sap.com/adt/core"
+		schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:import
+		namespace="http://www.sap.com/categories/serviceinformation"
+		schemaLocation="serviceinformation.xsd" />
+	<xsd:import
+		namespace="http://www.sap.com/categories/applicationdetails"
+		schemaLocation="applicationdetails.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			RAP based OData V4
+			SAP SE
+			Copyright (c) 2017 by SAP SE
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="serviceGroup"
+		type="odatav4:ServiceGroup" />
+
+	<xsd:complexType name="ServiceGroup">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+				Service Group
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="adtcore:AdtMainObject">
+				<xsd:sequence>
+					<xsd:element name="services" type="odatav4:Service"
+						minOccurs="1" maxOccurs="1" />
+				</xsd:sequence>
+				<xsd:attribute name="published" type="xsd:boolean"
+					use="optional" default="false" />
+				<xsd:attribute name="serviceUrlPrefix"
+					type="xsd:string" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="Service">
+		<xsd:sequence>
+			<xsd:element name="ServiceInformation"
+				type="serviceInfo:ServiceInformation" minOccurs="1" maxOccurs="1" />
+			<xsd:element name="ApplicationDetails"
+				type="applicationDetails:ApplicationDetails" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+		<xsd:attribute name="repositoryId" type="xsd:string" />
+		<xsd:attribute name="serviceId" type="xsd:string" />
+		<xsd:attribute name="serviceVersion" type="xsd:string" />
+		<xsd:attribute name="serviceUrl" type="xsd:string" />
+		<xsd:attribute name="annotationUrl" type="xsd:string" />
+		<xsd:attribute name="created" type="xsd:boolean"
+			use="optional" />
+		<xsd:attribute name="publicationMessage"
+			type="xsd:string" use="optional" />
+		<xsd:attribute name="publicationMessageType"
+			type="xsd:string" use="optional" />
+	</xsd:complexType>
+</xsd:schema>
+
+
+--- ENTRY: plugin.xml (10484 bytes) ---
+  /sap/bc/adt/businessservices/bindings
+  objectType="SRVB"
+=== JAR: com.sap.adt.oo_3.62.1.jar ===
+--- ENTRY: model/classes.xsd (3607 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema
+	xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:abapsource="http://www.sap.com/adt/abapsource"
+	xmlns:abapoo="http://www.sap.com/adt/oo"
+	xmlns:class="http://www.sap.com/adt/oo/classes"
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	ecore:nsPrefix="class"
+	ecore:package="com.sap.adt.oo.model.abapoo.classes"
+	targetNamespace="http://www.sap.com/adt/oo/classes"
+	elementFormDefault="qualified"
+	attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core"	schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/oo" schemaLocation="abapoo.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+
+	<xsd:element name="abapClass" type="class:AbapClass" />
+	<xsd:element name="abapClassInclude" type="class:AbapClassInclude" />
+
+	<xsd:complexType name="AbapClass">
+		<xsd:complexContent>
+			<xsd:extension base="abapoo:AbapOoObject">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" maxOccurs="unbounded" name="include" ecore:name="includes" type="class:AbapClassInclude" />
+					<xsd:element minOccurs="0" maxOccurs="1" name="superClassRef" type="adtcore:AdtObjectReference" />
+					<xsd:element minOccurs="0" maxOccurs="1" name="messageClassRef" type="adtcore:AdtObjectReference" />
+					<xsd:element minOccurs="0" maxOccurs="1" name="rootEntityRef" type="adtcore:AdtObjectReference" />
+                </xsd:sequence>
+				<xsd:attribute name="category" type="xsd:string"/>
+				<xsd:attribute name="final" type="xsd:boolean"/>
+				<xsd:attribute name="state" type="xsd:string"/>
+				<xsd:attribute name="abstract" type="xsd:boolean"/>
+				<xsd:attribute name="visibility" type="abapsource:AbapSourceObjectVisibility"/>
+				<xsd:attribute name="sharedMemoryEnabled" type="xsd:boolean"/>
+				<xsd:attribute name="constructorGenerated" type="xsd:boolean"/>
+				<xsd:attribute name="hasTests" type="xsd:boolean"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="AbapClassInclude">
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceObject">
+				<xsd:attribute name="includeType" type="class:AbapClassIncludeType" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:simpleType name="AbapClassCategory">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="generalObjectType"/>
+			<xsd:enumeration value="exceptionClass" />
+			<xsd:enumeration value="testClass" />
+			<xsd:enumeration value="exitClass" />
+			<xsd:enumeration value="areaClass" />
+			<xsd:enumeration value="factoryClass" />
+			<xsd:enumeration value="persistentClass" />
+			<xsd:enumeration value="bspClass" />
+			<xsd:enumeration value="staticTypedLcpClass" />
+			<xsd:enumeration value="behaviorPool" />
+			<xsd:enumeration value="rfcProxyClass" />
+			<xsd:enumeration value="entityEventHandler" />
+			<xsd:enumeration value="communicationConnectionClass" />
+			<xsd:enumeration value="others" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+	<xsd:simpleType name="AbapClassIncludeType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="main" />
+			<xsd:enumeration value="definitions" />
+			<xsd:enumeration value="implementations" />
+			<xsd:enumeration value="macros" />
+			<xsd:enumeration value="testclasses" />
+			<xsd:enumeration value="localtypes" />
+		</xsd:restriction>
+	</xsd:simpleType>
+	
+</xsd:schema>
+
+--- ENTRY: model/interfaces.xsd (1344 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema 
+	xmlns:abapsource="http://www.sap.com/adt/abapsource"
+	xmlns:abapoo="http://www.sap.com/adt/oo"
+	xmlns:intf="http://www.sap.com/adt/oo/interfaces" 
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	targetNamespace="http://www.sap.com/adt/oo/interfaces"
+	ecore:nsPrefix="intf" 
+	ecore:package="com.sap.adt.oo.model.abapoo.interfaces"
+	elementFormDefault="qualified" 
+	attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/oo" schemaLocation="abapoo.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for an ABAP Interface
+
+			Author: SAP AG
+			Copyright (c) 2009 by SAP AG
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:element name="abapInterface" type="intf:AbapInterface"/>
+  
+	<xsd:complexType name="AbapInterface">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+			Representation of an ABAP interface
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension  base="abapoo:AbapOoObject">			    
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>
+
+--- ENTRY: model/abapoo.xsd (1587 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema 
+	xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:abapsource="http://www.sap.com/adt/abapsource"
+	xmlns:abapoo="http://www.sap.com/adt/oo"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.sap.com/adt/oo"
+	ecore:nsPrefix="abapoo"
+	ecore:package="com.sap.adt.oo.model.abapoo"
+	elementFormDefault="qualified"
+	attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for an ABAP Interface
+
+			Author: SAP AG
+			Copyright (c) 2009 by SAP AG
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:complexType name="AbapOoObject">
+		<xsd:annotation>
+			<xsd:documentation xml:lang="en">
+			Representation of the super class for ABAP interfaces and ABAP classes
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension  base="abapsource:AbapSourceMainObject">
+			    <xsd:sequence>
+			    	<xsd:element name="interfaceRef" type="adtcore:AdtObjectReference"  minOccurs="0" maxOccurs="unbounded" ecore:name="interfaceRefs" />
+			    </xsd:sequence>
+			    <xsd:attribute name="modeled" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>
+
+--- ENTRY: plugin.xml (18049 bytes) ---
+  /sap/bc/adt/oo/classes/.+)
+  /sap/bc/adt/oo/interfaces/.+)
+  /sap/bc/adt/oo/interfaces
+  /sap/bc/adt/oo/classes
+  objectType="CLAS"
+  objectType="INTF"
+=== JAR: com.sap.adt.functions_3.62.1.jar ===
+--- ENTRY: model/groups.xsd (1328 bytes) ---
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xsd:schema 
+	xmlns:abapsource="http://www.sap.com/adt/abapsource" 
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" 
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	elementFormDefault="qualified" 
+	attributeFormDefault="qualified" 
+	ecore:nsPrefix="group"
+	ecore:package="com.sap.adt.functions.model.groups" 
+	targetNamespace="http://www.sap.com/adt/functions/groups" 
+	xmlns:group="http://www.sap.com/adt/functions/groups">
+
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="abapFunctionGroup" type="group:AbapFunctionGroup" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for an ABAP function group
+
+			Author: SAP AG
+			Copyright (c) 2014 by SAP AG
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:complexType name="AbapFunctionGroup">
+		<xsd:annotation>
+			<xsd:documentation>
+				Representation of an ABAP function group
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceMainObject">
+				<xsd:attribute name="lockedByEditor" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>
+
+--- ENTRY: model/fmodules.xsd (3419 bytes) ---
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema 
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	xmlns:abapsource="http://www.sap.com/adt/abapsource" 
+	xmlns:fmodule="http://www.sap.com/adt/functions/fmodules"
+	targetNamespace="http://www.sap.com/adt/functions/fmodules"
+	ecore:nsPrefix="fmodule" 
+	ecore:package="com.sap.adt.functions.model.fmodules"
+	elementFormDefault="qualified" 
+	attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="abapFunctionModule" type="fmodule:AbapFunctionModule" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for a
+			ABAP function module
+
+			Author: SAP AG
+			Copyright (c) 2010 by SAP AG
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:complexType name="AbapFunctionModule">
+		<xsd:annotation>
+			<xsd:documentation>
+				A representation of a ABAP function module.
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceObject">
+				<xsd:attribute name="processingType" type="fmodule:ProcessingType" />
+				<xsd:attribute name="basXMLEnabled" type="xsd:boolean" />
+				<xsd:attribute name="abapFromJava" type="xsd:boolean" /> 
+                <xsd:attribute name="javaFromAbap" type="xsd:boolean" /> 
+                <xsd:attribute name="javaRemote" type="xsd:boolean" />   
+				<xsd:attribute name="updateTaskKind" type="fmodule:UpdateTaskKind" />
+				<xsd:attribute name="releaseState" type="fmodule:ReleaseState" />
+				<xsd:attribute name="releaseDate" type="xsd:date" />
+				<xsd:attribute name="global" type="xsd:boolean" />
+				<xsd:attribute name="rfcScope" type="fmodule:RfcScope" />
+				<xsd:attribute name="rfcVersion" type="fmodule:RfcVersion" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:simpleType name="ReleaseState">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="notReleased" />
+			<xsd:enumeration value="internal" />
+			<xsd:enumeration value="external" />
+			<xsd:enumeration value="obsolete" />
+			<xsd:enumeration value="markedForRelease" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="ProcessingType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="normal" />
+			<xsd:enumeration value="rfc" />
+			<xsd:enumeration value="update" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="UpdateTaskKind">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="startImmediate" />
+			<xsd:enumeration value="immediateStartNoRestart" />
+			<xsd:enumeration value="startDelayed" />
+			<xsd:enumeration value="collectiveRun" />
+			<xsd:enumeration value="unsupportedKind" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="RfcScope">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="notClassified" />
+			<xsd:enumeration value="fromSameClientAndUser" />
+			<xsd:enumeration value="fromSameSystem" />
+			<xsd:enumeration value="fromAnySystem" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:simpleType name="RfcVersion">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="any" />
+			<xsd:enumeration value="fastSerializationRequired" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+</xsd:schema>
+--- ENTRY: model/fincludes.xsd (1658 bytes) ---
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	xmlns:abapsource="http://www.sap.com/adt/abapsource"
+	xmlns:finclude="http://www.sap.com/adt/functions/fincludes" 
+	targetNamespace="http://www.sap.com/adt/functions/fincludes"
+	ecore:nsPrefix="finclude" 
+	ecore:package="com.sap.adt.functions.model.fincludes"
+	elementFormDefault="qualified" 
+	attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="abapFunctionGroupInclude" type="finclude:AbapFunctionGroupInclude" />
+
+	<xsd:annotation>
+		<xsd:documentation xml:lang="en">
+			Schema definition for a ABAP embedded include
+
+			Author: SAP AG
+			Copyright (c) 2010 by SAP AG
+		</xsd:documentation>
+	</xsd:annotation>
+
+	<xsd:complexType name="AbapFunctionGroupInclude">
+		<xsd:annotation>
+			<xsd:documentation>
+				A representation of a ABAP function group include.
+				The function group include has a containment relationship to its function group. 
+				As a consequence it is implicitly deleted in case the function group will be deleted. 
+				Function group includes do not have an entry in the TADIR (?) and therefore "inherit" the corresponding 
+				behaviour from their parent, e.g. responsible, master language, package, etc..
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceObject">
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>
+--- ENTRY: plugin.xml (15952 bytes) ---
+  /sap/bc/adt/functions/groups/.+)
+  /sap/bc/adt/functions/groups/
+  objectType="FUGR"
+=== JAR: com.sap.adt.programs_3.62.1.jar ===
+--- ENTRY: model/includes.xsd (1367 bytes) ---
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema
+	xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:abapsource="http://www.sap.com/adt/abapsource"
+	xmlns:include="http://www.sap.com/adt/programs/includes"
+	targetNamespace="http://www.sap.com/adt/programs/includes"
+	ecore:nsPrefix="include"
+	ecore:package="com.sap.adt.programs.model.includes"
+	elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="abapInclude" type="include:AbapInclude" />
+
+	<xsd:complexType name="AbapInclude">
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceMainObject">
+				<xsd:sequence>
+					<xsd:element name="contextRef" type="adtcore:AdtObjectReference" minOccurs="0" maxOccurs="1"/>
+				</xsd:sequence>
+				
+				<xsd:attribute name="contextRefCount" type="xsd:int" use="optional"/>
+				<xsd:attribute name="lockedByEditor" type="xsd:boolean" />
+
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+</xsd:schema>
+--- ENTRY: model/programs.xsd (2301 bytes) ---
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema 
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+	xmlns:adtcore="http://www.sap.com/adt/core"
+	xmlns:abapsource="http://www.sap.com/adt/abapsource"
+	xmlns:program="http://www.sap.com/adt/programs/programs"
+	targetNamespace="http://www.sap.com/adt/programs/programs"
+	ecore:package="com.sap.adt.programs.model.programs" ecore:nsPrefix="program"
+	elementFormDefault="qualified" attributeFormDefault="qualified">
+
+	<xsd:import namespace="http://www.sap.com/adt/core" schemaLocation="platform:/plugin/com.sap.adt.tools.core.base/model/adtcore.xsd" />
+	<xsd:import namespace="http://www.sap.com/adt/abapsource" schemaLocation="platform:/plugin/com.sap.adt.tools.abapsource/model/abapsource.xsd" />
+
+	<!-- Top level element -->
+	<xsd:element name="abapProgram" type="program:AbapProgram" />
+
+	<xsd:complexType name="AbapProgram">
+
+		<xsd:complexContent>
+			<xsd:extension base="abapsource:AbapSourceMainObject">
+				<xsd:sequence>
+					<xsd:element minOccurs="0" maxOccurs="1" name="logicalDatabase" type="program:LogicalDatabase" />
+					<xsd:element minOccurs="0" maxOccurs="1" name="authorizationGroup" type="program:AuthorizationGroup" />
+				</xsd:sequence>
+
+				<xsd:attribute name="programType" type="program:AbapProgramType" />
+				<xsd:attribute name="startUsingVariant" type="xsd:boolean" />
+				<xsd:attribute name="lockedByEditor" type="xsd:boolean" />
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+
+	<xsd:complexType name="LogicalDatabase">
+		<xsd:sequence>
+			<xsd:element name="ref" type="adtcore:AdtObjectReference" maxOccurs="1" minOccurs="0" />
+		</xsd:sequence>
+		<xsd:attribute name="selectionScreen" type="xsd:string" />
+	</xsd:complexType>
+
+	<xsd:complexType name="AuthorizationGroup">
+		<xsd:sequence>
+			<xsd:element name="ref" type="adtcore:AdtObjectReference" maxOccurs="1" minOccurs="0" />
+		</xsd:sequence>
+		<xsd:attribute name="application" type="xsd:string" />
+	</xsd:complexType>
+
+	<xsd:simpleType name="AbapProgramType">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="executableProgram" />
+			<xsd:enumeration value="modulePool" />
+			<xsd:enumeration value="subroutinePool" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+</xsd:schema>
+--- ENTRY: plugin.xml (12526 bytes) ---
+  /sap/bc/adt/programs/programs
+  /sap/bc/adt/programs/includes
+  /sap/bc/adt/programs/programs/.+)
+  /sap/bc/adt/programs/includes/.+)
+  objectType="PROG"
