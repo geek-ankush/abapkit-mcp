@@ -4,7 +4,7 @@ Persistent technical memory for AI coding agents working on **`abapkit-mcp`**. K
 
 ## Status & Verification
 - TypeScript/Node.js stdio MCP server (`dist/src/index.js`).
-- **125 tools** in `ALL_TOOLS` (`52` in `CORE_TOOL_NAMES` + `3` in `META_TOOLS` in `--lean` mode).
+- **139 tools** in `ALL_TOOLS` (`59` in `CORE_TOOL_NAMES` + `3` in `META_TOOLS` in `--lean` mode).
 - Last verified: `npm run build && npm test` → **16 / 16 passing**.
 - Reference specs extracted from Eclipse ADT 3.62.1 live in `docs/rea-reference/` (`eclipse_all_wizards.txt`, `re_ddic_raw.txt`, `re_cds_rap_oo_raw.txt`, `re_blues_raw.txt`).
 

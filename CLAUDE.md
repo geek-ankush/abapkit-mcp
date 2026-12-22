@@ -1,6 +1,6 @@
 # CLAUDE.md — ABAPKIT MCP Server (`abapkit-mcp`)
 
-Local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server in TypeScript/Node.js. Exposes **127 SAP ADT tools** (or **59 core + 3 meta-tools** with `--lean` / `ABAPKIT_LEAN_TOOLS=true`) plus **6 documentation / web / lint tools** in `src/web/` that need no SAP connection (SAP Help search and fetch, SAP Community search, generic allowlisted web fetch, ABAP feature matrix, local abaplint lint).
+Local-only, clean-room **SAP ADT Model Context Protocol (MCP)** server in TypeScript/Node.js. Exposes **139 SAP ADT tools** (or **59 core + 3 meta-tools** with `--lean` / `ABAPKIT_LEAN_TOOLS=true`) plus **6 documentation / web / lint tools** in `src/web/` that need no SAP connection (SAP Help search and fetch, SAP Community search, generic allowlisted web fetch, ABAP feature matrix, local abaplint lint).
 
 ## Git Workflow (always)
 
@@ -27,7 +27,7 @@ Entry point: `dist/src/index.js` (stdio MCP server).
 - `src/adt/xml.ts` — ADT XML builders (classes, programs, includes, DDIC, CDS, BDEF, SRVD with `srvd:srvdSourceType="S"`, SRVB UI `category="0"` / Web API `category="1"`, DDLX, DCLS, `<del:checkRequest>` / `<del:deletionRequest>`)
 - `src/adt/parsers.ts` — structured parsers for `CheckSyntax`, `RunAtcCheck` (incl. `worklistRun` + `FINDING_STATS`), `RunUnitTests`, `CodeSearch`, `ListBreakpoints`, `CallStack`, `Variables`
 - `src/adt/client.ts` — all ADT operations: discovery (`DiscoverObjectTypes`, `CreateGenericAdtObject`), CRUD (incl. `CreatePackage`, `GetObjectProperties`, `ReleaseTransport`, `DeleteTransport`), `lockObject`/`unlockObject`/`putSourceWithLock` (with `Accept` headers, stale-lock cleanup & auto-retry), `BuildAndVerify`, `Publish`/`Unpublish`/`DeleteServiceBinding`, `CheckReleaseContract`, `GetDumpFullDetail`, `StepDebugger`, `AnalyzeRuntimeError`
-- `src/tools/catalog.ts` — JSON schemas for all 125 tools + 52 `CORE_TOOL_NAMES` + 3 `META_TOOLS`
+- `src/tools/catalog.ts` — JSON schemas for all 139 tools + 59 `CORE_TOOL_NAMES` + 3 `META_TOOLS`; `docs/TOOLS.md` is the generated reference (regenerate after catalog changes)
 - `src/tools/dispatcher.ts` — alias normalization, `applyPatches` (literal `$` replacer + uniqueness check), `replaceMethodBody`, loop guard after 3 identical errors
 
 ## SAP ADT & Clean Core Conventions
@@ -51,5 +51,5 @@ Entry point: `dist/src/index.js` (stdio MCP server).
 
 - Keep all naming under **AbapKit** (`ABAPKIT_*` / `ZCL_AK_*` / `Z_AK_*`).
 - Do **not** add external proprietary cloud calls or telemetry.
-- Update `test/unit.test.ts` and run `npm run build && npm test` after every change.
+- Update `test/unit.test.ts` and run `npm run build && npm test` after every change. Keep `docs/TOOLS.md` in sync with the catalog.
 - See `AGENTS.md` for full AI session memory, known audit bugs, and the pending Eclipse ADT 3.62.1 roadmap (`docs/rea-reference/`).

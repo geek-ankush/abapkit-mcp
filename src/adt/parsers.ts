@@ -324,3 +324,132 @@ export function parseVariables(xml: string): string {
   });
   return `Variables (${vars.length}):\n${lines.join("\n")}`;
 }
+
+/** Decode the XML entities that ADT uses in attribute values and text. */
+function decodeXmlEntities(value: string): string {
+  return value
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+export interface RuntimeFeedEntry {
+  id: string;
+  title: string;
+  published: string;
+  author: string;
+  category: string;
+  link: string;
+}
+
+/**
+ * Parses an ADT runtime Atom feed (dumps or system messages). Accepts prefixed
+ * (`atom:entry`) and default-namespace (`entry`) feeds. `nextTo` is the `to`
+ * cursor of the feed's `rel="next"` link (the dump feed pages by time).
+ */
+export function parseRuntimeFeed(xml: string): { entries: RuntimeFeedEntry[]; nextTo: string | null } {
+  const entries: RuntimeFeedEntry[] = [];
+  for (const m of xml.matchAll(/<(?:atom:)?entry\b[^>]*>([\s\S]*?)<\/(?:atom:)?entry>/gi)) {
+    const body = m[1];
+    const links = [...body.matchAll(/<(?:atom:)?link\b([^>]*?)\/?>/gi)].map((l) => l[1]);
+    const selfLink = links.find((a) => !/rel="next"/i.test(a)) ?? links[0] ?? "";
+    const href = decodeXmlEntities(extractAttr(selfLink, "href") ?? "");
+    const rawId = (extractTag(body, "id") ?? "").trim();
+    const id = href ? decodeURIComponent(href.replace(/\/+$/, "").split("/").pop() ?? "") : rawId;
+    entries.push({
+      id: id || rawId,
+      title: decodeXmlEntities((extractTag(body, "title") ?? "").replace(/\s+/g, " ").trim()),
+      published: (extractTag(body, "published") ?? extractTag(body, "updated") ?? "").trim(),
+      author: decodeXmlEntities((extractTag(body, "name") ?? "").trim()),
+      category: decodeXmlEntities(extractAttr(body.match(/<(?:atom:)?category\b[^>]*>/i)?.[0] ?? "", "term") ?? ""),
+      link: href,
+    });
+  }
+  let nextTo: string | null = null;
+  for (const l of xml.matchAll(/<(?:atom:)?link\b([^>]*?)\/?>/gi)) {
+    if (!/rel="next"/i.test(l[1])) continue;
+    const href = decodeXmlEntities(extractAttr(l[1], "href") ?? "");
+    const cursor = /[?&]to=(\d{14})/.exec(href);
+    if (cursor) nextTo = cursor[1];
+  }
+  return { entries, nextTo };
+}
+
+export interface PackageNode {
+  objectType: string;
+  name: string;
+  uri: string;
+  expandable: boolean;
+  description: string;
+}
+
+/** Parses the repository node structure (`nodestructure`) into child nodes. */
+export function parseNodeStructure(xml: string): PackageNode[] {
+  const nodes: PackageNode[] = [];
+  for (const m of xml.matchAll(/<SEU_ADT_REPOSITORY_OBJ_NODE>([\s\S]*?)<\/SEU_ADT_REPOSITORY_OBJ_NODE>/g)) {
+    const block = m[1];
+    const name = decodeXmlEntities(extractTag(block, "OBJECT_NAME") ?? extractTag(block, "TECH_NAME") ?? "");
+    if (!name) continue;
+    const expandable = (extractTag(block, "EXPANDABLE") ?? "").trim().toUpperCase();
+    nodes.push({
+      objectType: (extractTag(block, "OBJECT_TYPE") ?? "").trim(),
+      name,
+      uri: decodeXmlEntities((extractTag(block, "OBJECT_URI") ?? "").trim()),
+      expandable: expandable === "X" || expandable === "TRUE",
+      description: decodeXmlEntities((extractTag(block, "DESCRIPTION") ?? "").trim()),
+    });
+  }
+  return nodes;
+}
+
+export interface ObjectStructureNode {
+  name: string;
+  type: string;
+  visibility: string;
+  uri: string;
+  depth: number;
+}
+
+/**
+ * Parses an object structure (`objectstructure`) document. Nested
+ * `objectStructureElement` nodes are flattened in document order with a depth.
+ */
+export function parseObjectStructure(xml: string): ObjectStructureNode[] {
+  const out: ObjectStructureNode[] = [];
+  let depth = 0;
+  const re = /<(\/?)(?:[a-zA-Z0-9_-]+:)?objectStructureElement\b([^>]*?)(\/?)>/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(xml)) !== null) {
+    const closing = m[1] === "/";
+    if (closing) {
+      depth = Math.max(0, depth - 1);
+      continue;
+    }
+    const attrs = m[2];
+    out.push({
+      name: decodeXmlEntities(extractAttr(attrs, "adtcore:name") ?? extractAttr(attrs, "name") ?? ""),
+      type: extractAttr(attrs, "adtcore:type") ?? extractAttr(attrs, "type") ?? "",
+      visibility: extractAttr(attrs, "visibility") ?? "",
+      uri: decodeXmlEntities(extractAttr(attrs, "adtcore:uri") ?? extractAttr(attrs, "uri") ?? ""),
+      depth,
+    });
+    if (m[3] !== "/") depth += 1;
+  }
+  return out;
+}
+
+/**
+ * Parses an ADT name-check (`validation`) checklist response. An `E` message
+ * means the name is not usable; warnings and infos do not block it.
+ */
+export function parseNameCheckMessages(xml: string): { valid: boolean; messages: Array<{ type: string; text: string }> } {
+  const messages: Array<{ type: string; text: string }> = [];
+  for (const m of xml.matchAll(/<(?:[a-zA-Z0-9_-]+:)?msg\b([^>]*?)>([\s\S]*?)<\/(?:[a-zA-Z0-9_-]+:)?msg>/g)) {
+    const type = (extractAttr(m[1], "type") ?? "").toUpperCase();
+    const text = decodeXmlEntities((extractTag(m[2], "shortText") ?? extractTag(m[2], "text") ?? "").replace(/\s+/g, " ").trim());
+    messages.push({ type, text });
+  }
+  return { valid: !messages.some((x) => x.type === "E"), messages };
+}

@@ -24,7 +24,14 @@ import {
   parseCallStack,
   parseCheckRunMessages,
   parseCodeSearchResults,
+  parseNameCheckMessages,
+  parseNodeStructure,
+  parseObjectStructure,
+  parseRuntimeFeed,
   parseVariables,
+  type ObjectStructureNode,
+  type PackageNode,
+  type RuntimeFeedEntry,
 } from "./parsers.js";
 import {
   buildActivationXml,
@@ -54,6 +61,30 @@ import {
   formatTableContents,
   parseObjectReferences,
 } from "./xml.js";
+
+/** Host part of a configured SAP URL for display (no credentials, no path). */
+function hostOf(url: string | undefined): string {
+  if (!url) return "(not set)";
+  try {
+    return new URL(url).host;
+  } catch {
+    return "(invalid URL)";
+  }
+}
+
+/** Plain text from an HTML/XML dump document: drops style/script, tags and collapses whitespace. */
+function htmlToPlainText(body: string): string {
+  return body
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 export interface LockResult {
   lockHandle: string;
@@ -1939,6 +1970,134 @@ export class ADTClient {
     });
     this.assertOk(resp, `GetActiveSource(${objectUri})`);
     return resp.body;
+  }
+
+  // --- Runtime diagnostics, navigation, enhancements, name check, session (read-only) ---
+
+  async listRuntimeDumps(params: { user?: string; top?: number; to?: string } = {}): Promise<{
+    entries: RuntimeFeedEntry[];
+    nextTo: string | null;
+  }> {
+    const parts: string[] = [];
+    if (params.user) parts.push(`$query=${encodeURIComponent(`and( equals( user, ${params.user} ) )`)}`);
+    if (params.top) parts.push(`$top=${params.top}`);
+    if (params.to) parts.push(`to=${params.to}`);
+    const path = `/sap/bc/adt/runtime/dumps${parts.length ? `?${parts.join("&")}` : ""}`;
+    const resp = await this.request("GET", path, undefined, { Accept: "application/atom+xml;type=feed" });
+    this.assertOk(resp, "ListRuntimeDumps");
+    return parseRuntimeFeed(resp.body);
+  }
+
+  async getRuntimeDumpById(dumpId: string): Promise<string> {
+    const resp = await this.request("GET", `/sap/bc/adt/runtime/dump/${encodeURIComponent(dumpId)}`, undefined, {
+      Accept: "text/html, text/plain, application/xml, */*",
+    });
+    this.assertOk(resp, `GetRuntimeDumpById(${dumpId})`);
+    return htmlToPlainText(resp.body).slice(0, 20000);
+  }
+
+  async listRuntimeSystemMessages(): Promise<RuntimeFeedEntry[]> {
+    const resp = await this.request("GET", "/sap/bc/adt/runtime/systemmessages", undefined, {
+      Accept: "application/atom+xml;type=feed",
+    });
+    this.assertOk(resp, "ListRuntimeSystemMessages");
+    return parseRuntimeFeed(resp.body).entries;
+  }
+
+  /** Direct children of a repository node (DEVC/K = package): subpackages and objects. */
+  async getNodeChildren(parentType: string, parentName: string): Promise<PackageNode[]> {
+    const path =
+      `/sap/bc/adt/repository/nodestructure?parent_type=${encodeURIComponent(parentType)}` +
+      `&parent_name=${encodeURIComponent(parentName)}&withShortDescriptions=true`;
+    const resp = await this.request("POST", path, "", { Accept: "application/xml, */*", "Content-Type": "application/xml" });
+    this.assertOk(resp, `GetPackageContents(${parentName})`);
+    return parseNodeStructure(resp.body);
+  }
+
+  async getObjectStructure(objectUri: string): Promise<ObjectStructureNode[]> {
+    const clean = objectUri.replace(/\/+$/, "");
+    const resp = await this.request("GET", `${clean}/objectstructure`, undefined, { Accept: "application/xml, */*" });
+    this.assertOk(resp, `GetObjectStructure(${objectUri})`);
+    return parseObjectStructure(resp.body);
+  }
+
+  /** Object search filtered by ADT object type (e.g. CLAS/OC, PROG/P); the query is a name pattern. */
+  async listObjectsByType(objectType: string, query: string, maxResults: number): Promise<Array<{ name: string; type: string; uri: string; packageName?: string; description?: string }>> {
+    const uri =
+      `/sap/bc/adt/repository/informationsystem/search?operation=quickSearch` +
+      `&query=${encodeURIComponent(query)}&objectType=${encodeURIComponent(objectType)}&maxResults=${maxResults}`;
+    const resp = await this.request("GET", uri, undefined, { Accept: "application/xml, */*" });
+    this.assertOk(resp, `ListObjectsByType(${objectType})`);
+    return parseObjectReferences(resp.body);
+  }
+
+  /** Reads one historical source version from the content link of GetObjectRevisions. */
+  async getObjectVersionSource(versionUri: string): Promise<string> {
+    const resp = await this.request("GET", versionUri, undefined, { Accept: "text/plain, */*" });
+    this.assertOk(resp, `GetObjectVersionSource(${versionUri})`);
+    return resp.body;
+  }
+
+  async getEnhancementSpot(spotName: string): Promise<string> {
+    const resp = await this.request("GET", `/sap/bc/adt/enhancements/enhsxsb/${encodeURIComponent(spotName)}`, undefined, {
+      Accept: "application/vnd.sap.adt.enhancements.v1+xml, application/xml, */*",
+    });
+    this.assertOk(resp, `GetEnhancementSpot(${spotName})`);
+    return resp.body;
+  }
+
+  async getEnhancementImplementation(spotName: string, implName: string): Promise<string> {
+    const resp = await this.request(
+      "GET",
+      `/sap/bc/adt/enhancements/${encodeURIComponent(spotName)}/${encodeURIComponent(implName)}/source/main`,
+      undefined,
+      { Accept: "text/plain, application/xml, */*" },
+    );
+    this.assertOk(resp, `GetEnhancementImplementation(${spotName}/${implName})`);
+    return resp.body;
+  }
+
+  /** ADT name check before creation. Returns validity plus the checklist messages. */
+  async validateObjectName(params: {
+    objectType: "CLAS" | "INTF" | "PROG";
+    name: string;
+    packageName?: string;
+    description?: string;
+  }): Promise<{ valid: boolean; messages: Array<{ type: string; text: string }>; httpStatus: number }> {
+    const q = new URLSearchParams({ objname: params.name.toUpperCase() });
+    if (params.packageName) q.set("packagename", params.packageName.toUpperCase());
+    if (params.description) q.set("description", params.description);
+    const base = params.objectType === "PROG" ? "/sap/bc/adt/programs/validation" : "/sap/bc/adt/oo/validation/objectname";
+    if (params.objectType !== "PROG") q.set("objtype", params.objectType === "INTF" ? "INTF/OI" : "CLAS/OC");
+    const resp = await this.request("GET", `${base}?${q.toString()}`, undefined, {
+      Accept: "application/xml, application/vnd.sap.adt.checklist+xml, */*",
+    });
+    const parsed = parseNameCheckMessages(resp.body);
+    if (resp.status >= 200 && resp.status < 300) return { ...parsed, httpStatus: resp.status };
+    if (parsed.messages.length === 0) {
+      return { valid: false, messages: [{ type: "E", text: `HTTP ${resp.status}: ${resp.body.slice(0, 300)}` }], httpStatus: resp.status };
+    }
+    return { ...parsed, valid: false, httpStatus: resp.status };
+  }
+
+  /** Current session context. Never returns the password. Probes the discovery endpoint once. */
+  async getSessionInfo(): Promise<string> {
+    const lines = [
+      `User: ${this.config.user}`,
+      `Client: ${this.config.client}`,
+      `Language: ${this.config.language}`,
+      `Auth mode: ${this.config.authMode}`,
+      `Host: ${hostOf(this.config.url)}`,
+    ];
+    const transport = this.getTransportStatus();
+    lines.push(`Transport: ${transport.mode}${transport.rfcConnected ? " (RFC connected)" : ""}`);
+    try {
+      const resp = await this.request("GET", "/sap/bc/adt/discovery", undefined, { Accept: "application/xml, */*" });
+      lines.push(`Session probe (/sap/bc/adt/discovery): HTTP ${resp.status}`);
+    } catch (err) {
+      lines.push(`Session probe failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    return lines.join("\n");
   }
 
   async cleanup(): Promise<void> {

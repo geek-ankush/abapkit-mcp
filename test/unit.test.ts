@@ -24,6 +24,10 @@ import {
   parseCallStack,
   parseCheckRunMessages,
   parseCodeSearchResults,
+  parseNameCheckMessages,
+  parseNodeStructure,
+  parseObjectStructure,
+  parseRuntimeFeed,
   parseVariables,
 } from "../src/adt/parsers.js";
 import { deriveSysnrFromUrl, detectAuthMode, loadConfig, resolveHelperPackage } from "../src/config.js";
@@ -70,7 +74,7 @@ describe("config & auth detection", () => {
 
 describe("tool catalog & aliases", () => {
   it("contains 127 SAP tools with dead cloud stubs removed and new tools added", () => {
-    assert.equal(ALL_TOOLS.length, 127);
+    assert.equal(ALL_TOOLS.length, 139);
     assert.equal(CORE_TOOL_NAMES.length, 59);
     assert.equal(META_TOOLS.length, 3);
     const names = new Set(ALL_TOOLS.map((t) => t.name));
@@ -482,5 +486,298 @@ describe("ADT discovery media types", () => {
   it("returns an empty list when no collection matches or the hint is blank", () => {
     assert.deepEqual(parseDiscoveryAcceptTypes(discovery, "srvb"), []);
     assert.deepEqual(parseDiscoveryAcceptTypes(discovery, "  "), []);
+  });
+});
+
+describe("runtime, navigation and name-check parsers (fixtures modelled on the MCP reference repo)", () => {
+  it("parses the runtime dump feed (default namespace) with the next cursor", () => {
+    const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>DUMPID123</id>
+    <title type="text">Division by zero</title>
+    <updated>2026-04-17T08:15:00Z</updated>
+    <link href="/sap/bc/adt/runtime/dump/DUMPID123"/>
+    <author><name>TESTUSER</name></author>
+    <category term="ABAP Runtime Error"/>
+  </entry>
+  <link rel="next" href="/sap/bc/adt/runtime/dumps?$top=100&amp;to=20261114154628"/>
+</feed>`;
+    const parsed = parseRuntimeFeed(feed);
+    assert.equal(parsed.entries.length, 1);
+    assert.deepEqual(parsed.entries[0], {
+      id: "DUMPID123",
+      title: "Division by zero",
+      published: "2026-04-17T08:15:00Z",
+      author: "TESTUSER",
+      category: "ABAP Runtime Error",
+      link: "/sap/bc/adt/runtime/dump/DUMPID123",
+    });
+    assert.equal(parsed.nextTo, "20261114154628");
+  });
+
+  it("parses prefixed atom feeds and decodes entities in system messages", () => {
+    const feed = `<atom:feed xmlns:atom="http://www.w3.org/2005/Atom">
+  <atom:entry>
+    <atom:id>SM_01</atom:id>
+    <atom:title>Downtime &amp; patch window</atom:title>
+    <atom:author><atom:name>BASIS</atom:name></atom:author>
+    <atom:category term="warning"/>
+  </atom:entry>
+</atom:feed>`;
+    const parsed = parseRuntimeFeed(feed);
+    assert.equal(parsed.entries.length, 1);
+    assert.equal(parsed.entries[0].title, "Downtime & patch window");
+    assert.equal(parsed.entries[0].author, "BASIS");
+    assert.equal(parsed.entries[0].category, "warning");
+    assert.equal(parsed.nextTo, null);
+  });
+
+  it("parses repository node structure children and expandable flags", () => {
+    const xml = `<?xml version="1.0" encoding="utf-8"?>
+<asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+ <asx:values><DATA><TREE_CONTENT>
+  <SEU_ADT_REPOSITORY_OBJ_NODE>
+   <OBJECT_TYPE>DEVC/K</OBJECT_TYPE><OBJECT_NAME>ZMY_SUB</OBJECT_NAME><TECH_NAME>ZMY_SUB</TECH_NAME>
+   <OBJECT_URI>/sap/bc/adt/packages/zmy_sub</OBJECT_URI><EXPANDABLE>X</EXPANDABLE><DESCRIPTION>Sub package</DESCRIPTION>
+  </SEU_ADT_REPOSITORY_OBJ_NODE>
+  <SEU_ADT_REPOSITORY_OBJ_NODE>
+   <OBJECT_TYPE>CLAS/OC</OBJECT_TYPE><OBJECT_NAME>ZCL_MY_CLASS</OBJECT_NAME><TECH_NAME>ZCL_MY_CLASS</TECH_NAME>
+   <OBJECT_URI>/sap/bc/adt/oo/classes/zcl_my_class</OBJECT_URI><EXPANDABLE></EXPANDABLE><DESCRIPTION>Demo &amp; test</DESCRIPTION>
+  </SEU_ADT_REPOSITORY_OBJ_NODE>
+ </TREE_CONTENT></DATA></asx:values>
+</asx:abap>`;
+    const nodes = parseNodeStructure(xml);
+    assert.equal(nodes.length, 2);
+    assert.equal(nodes[0].objectType, "DEVC/K");
+    assert.equal(nodes[0].expandable, true);
+    assert.equal(nodes[1].name, "ZCL_MY_CLASS");
+    assert.equal(nodes[1].expandable, false);
+    assert.equal(nodes[1].description, "Demo & test");
+  });
+
+  it("flattens nested object structure with depth", () => {
+    const xml = `<abapsource:objectStructure xmlns:abapsource="http://www.sap.com/adt/abapsource" xmlns:adtcore="http://www.sap.com/adt/core">
+  <abapsource:objectStructureElement adtcore:name="ZCL_MY_CLASS" adtcore:type="CLAS/OC" visibility="public">
+    <abapsource:objectStructureElement adtcore:name="PUBLIC SECTION" adtcore:type="CLAS/OP" visibility="public">
+      <abapsource:objectStructureElement adtcore:name="RUN" adtcore:type="CLAS/OM" visibility="public" adtcore:uri="/sap/bc/adt/oo/classes/zcl_my_class/source/main#type=CLAS/OM;name=RUN"/>
+    </abapsource:objectStructureElement>
+    <abapsource:objectStructureElement adtcore:name="PRIVATE SECTION" adtcore:type="CLAS/OP" visibility="private"/>
+  </abapsource:objectStructureElement>
+</abapsource:objectStructure>`;
+    const nodes = parseObjectStructure(xml);
+    assert.deepEqual(
+      nodes.map((n) => [n.depth, n.name, n.type, n.visibility]),
+      [
+        [0, "ZCL_MY_CLASS", "CLAS/OC", "public"],
+        [1, "PUBLIC SECTION", "CLAS/OP", "public"],
+        [2, "RUN", "CLAS/OM", "public"],
+        [1, "PRIVATE SECTION", "CLAS/OP", "private"],
+      ],
+    );
+    assert.equal(nodes[2].uri, "/sap/bc/adt/oo/classes/zcl_my_class/source/main#type=CLAS/OM;name=RUN");
+  });
+
+  it("treats error messages as blocking and warnings as non-blocking in name checks", () => {
+    const blocked = parseNameCheckMessages(
+      `<chkl:messages><chkl:msg type="E"><chkl:shortText>Object ZCL_EXISTS already exists</chkl:shortText></chkl:msg></chkl:messages>`,
+    );
+    assert.equal(blocked.valid, false);
+    assert.deepEqual(blocked.messages, [{ type: "E", text: "Object ZCL_EXISTS already exists" }]);
+
+    const warned = parseNameCheckMessages(
+      `<chkl:messages><chkl:msg type="W"><chkl:shortText>Name is long</chkl:shortText></chkl:msg></chkl:messages>`,
+    );
+    assert.equal(warned.valid, true);
+    assert.equal(parseNameCheckMessages("<chkl:messages/>").valid, true);
+  });
+});
+
+describe("new read-only tools: catalog and argument validation", () => {
+  const NEW_TOOLS = [
+    "ListRuntimeDumps",
+    "GetRuntimeDumpById",
+    "ListRuntimeSystemMessages",
+    "GetPackageContents",
+    "GetPackageTree",
+    "GetObjectStructure",
+    "ListObjectsByType",
+    "GetObjectVersionSource",
+    "GetEnhancementSpot",
+    "GetEnhancementImplementation",
+    "ValidateObjectName",
+    "GetSessionInfo",
+  ];
+
+  it("registers every new tool with a schema and keeps them out of the lean core set", () => {
+    const names = new Set(ALL_TOOLS.map((t) => t.name));
+    for (const tool of NEW_TOOLS) {
+      assert.ok(names.has(tool), `missing ${tool}`);
+      assert.ok(!CORE_TOOL_NAMES.includes(tool), `${tool} must not be a lean core tool`);
+      const def = ALL_TOOLS.find((t) => t.name === tool)!;
+      assert.equal(def.inputSchema.type, "object");
+      assert.match(def.description, /read-only/);
+    }
+    assert.equal(CORE_TOOL_NAMES.length, 59);
+  });
+
+  it("returns isError for bad input without sending any request", async () => {
+    let requests = 0;
+    const stub = new Proxy({}, { get: () => () => { requests += 1; return Promise.resolve(""); } }) as unknown as ADTClient;
+    const cases: Array<[string, Record<string, unknown>]> = [
+      ["ListRuntimeDumps", { user: "BAD USER!" }],
+      ["ListRuntimeDumps", { to: "2026" }],
+      ["GetRuntimeDumpById", {}],
+      ["GetPackageContents", {}],
+      ["GetPackageTree", { package_name: "a;b" }],
+      ["GetObjectStructure", { object_uri: "https://evil.example/x" }],
+      ["ListObjectsByType", { object_type: "CL;AS" }],
+      ["GetObjectVersionSource", { version_uri: "/sap/bc/adt/../secret" }],
+      ["GetEnhancementSpot", {}],
+      ["ValidateObjectName", { object_type: "DDLS", name: "ZX" }],
+      ["ValidateObjectName", { object_type: "CLAS" }],
+    ];
+    for (const [tool, args] of cases) {
+      const res = await dispatchTool(stub, tool, args);
+      assert.equal(res.isError, true, `${tool} ${JSON.stringify(args)} should be refused`);
+    }
+    assert.equal(requests, 0);
+  });
+});
+
+describe("new read-only tools against a mocked ADT server", () => {
+  let server: http.Server;
+  let client: ADTClient;
+  const seen: string[] = [];
+
+  before(async () => {
+    server = http.createServer((req, res) => {
+      const url = new URL(req.url ?? "/", "http://127.0.0.1");
+      seen.push(`${req.method} ${url.pathname}${url.search}`);
+      const chunks: Buffer[] = [];
+      req.on("data", (c: Buffer) => chunks.push(c));
+      req.on("end", () => {
+        if (url.pathname === "/sap/bc/adt/discovery") {
+          res.writeHead(200, { "X-CSRF-Token": "tok", "Content-Type": "application/xml" });
+          res.end("<service/>");
+          return;
+        }
+        if (url.pathname === "/sap/bc/adt/runtime/dumps") {
+          res.writeHead(200, { "Content-Type": "application/atom+xml" });
+          res.end(`<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry><id>D1</id><title>Division by zero</title><link href="/sap/bc/adt/runtime/dump/D1"/><author><name>DEVUSER</name></author><category term="CX_SY_ZERODIVIDE"/></entry>
+  <link rel="next" href="/sap/bc/adt/runtime/dumps?to=20261114154628"/>
+</feed>`);
+          return;
+        }
+        if (url.pathname === "/sap/bc/adt/runtime/dump/D1") {
+          res.writeHead(200, { "Content-Type": "text/html" });
+          res.end("<html><style>p{}</style><body><h1>Short dump D1</h1><p>Runtime error &amp; detail</p></body></html>");
+          return;
+        }
+        if (url.pathname === "/sap/bc/adt/repository/nodestructure") {
+          const parent = url.searchParams.get("parent_name");
+          const node = (type: string, name: string, expandable: string) =>
+            `<SEU_ADT_REPOSITORY_OBJ_NODE><OBJECT_TYPE>${type}</OBJECT_TYPE><OBJECT_NAME>${name}</OBJECT_NAME><EXPANDABLE>${expandable}</EXPANDABLE><DESCRIPTION>d</DESCRIPTION></SEU_ADT_REPOSITORY_OBJ_NODE>`;
+          const body =
+            parent === "ZMY_PKG"
+              ? node("DEVC/K", "ZMY_SUB", "X") + node("CLAS/OC", "ZCL_TOP", "")
+              : parent === "ZMY_SUB"
+                ? node("PROG/P", "ZLEAF", "")
+                : "";
+          res.writeHead(200, { "Content-Type": "application/xml" });
+          res.end(`<asx:abap><asx:values><DATA><TREE_CONTENT>${body}</TREE_CONTENT></DATA></asx:values></asx:abap>`);
+          return;
+        }
+        if (url.pathname === "/sap/bc/adt/oo/validation/objectname") {
+          const name = url.searchParams.get("objname");
+          if (name === "ZCL_EXISTS") {
+            res.writeHead(400, { "Content-Type": "application/xml" });
+            res.end(`<chkl:messages><chkl:msg type="E"><chkl:shortText>Class ZCL_EXISTS already exists</chkl:shortText></chkl:msg></chkl:messages>`);
+            return;
+          }
+          res.writeHead(200, { "Content-Type": "application/xml" });
+          res.end("<chkl:messages/>");
+          return;
+        }
+        if (url.pathname === "/sap/bc/adt/oo/classes/zcl_demo/versions/1/content") {
+          res.writeHead(200, { "Content-Type": "text/plain" });
+          res.end("CLASS zcl_demo DEFINITION.\nENDCLASS.");
+          return;
+        }
+        res.writeHead(404);
+        res.end(`Unhandled ${req.method} ${url.pathname}`);
+      });
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const addr = server.address();
+    assert.ok(addr && typeof addr === "object");
+    const cfg = loadConfig(
+      { SAP_URL: `http://127.0.0.1:${addr.port}`, SAP_USER: "dev", SAP_PASSWORD: "pw", SAP_CLIENT: "100", ABAPKIT_SKIP_BOOT_PROBE: "1" },
+      [],
+    );
+    client = new ADTClient(cfg, new Logger(cfg));
+  });
+
+  after(async () => {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  });
+
+  it("lists dumps with a user filter and returns the next cursor", async () => {
+    const res = await dispatchTool(client, "ListRuntimeDumps", { user: "devuser", top: 10 });
+    assert.equal(res.isError, undefined);
+    assert.match(res.content[0].text, /D1 \| Division by zero \| CX_SY_ZERODIVIDE \| DEVUSER/);
+    assert.match(res.content[0].text, /next_to: 20261114154628/);
+    const listed = seen.find((s) => s.startsWith("GET /sap/bc/adt/runtime/dumps?"));
+    assert.ok(listed);
+    assert.match(decodeURIComponent(listed!), /\$query=and\( equals\( user, DEVUSER \) \)/);
+    assert.match(listed!, /\$top=10/);
+  });
+
+  it("returns dump text without markup", async () => {
+    const res = await dispatchTool(client, "GetRuntimeDumpById", { dump_id: "D1" });
+    assert.equal(res.isError, undefined);
+    assert.match(res.content[0].text, /Short dump D1 Runtime error & detail/);
+    assert.doesNotMatch(res.content[0].text, /<|p\{\}/);
+  });
+
+  it("walks a package tree and stops at the requested depth", async () => {
+    const res = await dispatchTool(client, "GetPackageTree", { package_name: "zmy_pkg", max_depth: 2 });
+    assert.equal(res.isError, undefined);
+    assert.match(res.content[0].text, /ZMY_PKG \(DEVC\/K\)/);
+    assert.match(res.content[0].text, /  - DEVC\/K ZMY_SUB/);
+    assert.match(res.content[0].text, /    - PROG\/P ZLEAF/);
+    assert.match(res.content[0].text, /- CLAS\/OC ZCL_TOP/);
+  });
+
+  it("filters package contents by object type", async () => {
+    const res = await dispatchTool(client, "GetPackageContents", { package_name: "ZMY_PKG", object_type: "CLAS/OC" });
+    assert.equal(res.isError, undefined);
+    assert.match(res.content[0].text, /1 item\(s\)/);
+    assert.doesNotMatch(res.content[0].text, /ZMY_SUB/);
+  });
+
+  it("reports an existing name as invalid and a free name as valid", async () => {
+    const taken = await dispatchTool(client, "ValidateObjectName", { object_type: "CLAS", name: "zcl_exists" });
+    assert.equal(taken.isError, undefined);
+    assert.match(taken.content[0].text, /ZCL_EXISTS \(CLAS\): INVALID/);
+    assert.match(taken.content[0].text, /already exists/);
+    const free = await dispatchTool(client, "ValidateObjectName", { object_type: "CLAS", name: "zcl_free" });
+    assert.match(free.content[0].text, /ZCL_FREE \(CLAS\): VALID/);
+  });
+
+  it("reads a historical version source through the content URI", async () => {
+    const res = await dispatchTool(client, "GetObjectVersionSource", {
+      version_uri: "/sap/bc/adt/oo/classes/zcl_demo/versions/1/content",
+    });
+    assert.equal(res.isError, undefined);
+    assert.match(res.content[0].text, /CLASS zcl_demo DEFINITION/);
+  });
+
+  it("reports the session context without the password", async () => {
+    const res = await dispatchTool(client, "GetSessionInfo", {});
+    assert.match(res.content[0].text, /User: dev/);
+    assert.match(res.content[0].text, /Client: 100/);
+    assert.doesNotMatch(res.content[0].text, /pw/);
   });
 });
